@@ -112,7 +112,13 @@ Si no hi ha l'enllaç `.opencode` → `.agents`, crea'l (sessió 02, secció 9).
 
 ## Tasca T5 · Projecte «Lliuraments»
 
-La T5 és el resultat dels passos 1 i 2 de la pràctica. Comparteix el full «Lliuraments» amb el professor (només lectura), comprova amb `git status` que `.secrets/` no hi apareix i tanca la tasca:
+La T5 és el resultat dels passos 1 i 2 de la pràctica. Comparteix el full «Lliuraments» amb el professor (només lectura) i comprova amb `git status` que `.secrets/` no hi apareix. Abans de tancar la tasca, actualitza `AGENTS.md`:
+
+```text
+Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
+```
+
+I tanca la tasca:
 
 ```text
 Fes un commit de tots els canvis, crea l'etiqueta t5 i fes push de la branca main i de les etiquetes.

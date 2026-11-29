@@ -116,7 +116,15 @@ Consulta el RAG local i escriu docs/normativa.md amb el que diu la normativa del
 
 **Comprova-ho:** obre el document original i busca-hi les cites de `docs/normativa.md`.
 
-### T6.2 · Commit, etiqueta i push
+### T6.2 · Actualitza `AGENTS.md`
+
+```text
+Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
+```
+
+**Comprova-ho:** `AGENTS.md` documenta el que has afegit en aquesta tasca i la resta no ha canviat.
+
+### T6.3 · Commit, etiqueta i push
 
 ```text
 Fes un commit de tots els canvis, crea l'etiqueta t6 i fes push de la branca main i de les etiquetes.

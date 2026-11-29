@@ -8,9 +8,17 @@ La T5 **és el resultat de la pràctica** de Google Sheets (seccions 1 i 2): com
 
 1. Comprova que el full «Lliuraments» té una fila per alumne i que els números són correctes.
 2. Comparteix el full amb el professor (només lectura).
-3. Demana a l'agent el commit, l'etiqueta `t5` i el push (sessió 01, apartat 17). Comprova abans amb `git status` que `.secrets/` no hi apareix.
+3. **Actualitza `AGENTS.md`.** Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents. Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
-**Lliurable:** enllaç al full i enllaç a l'etiqueta `t5` de `lliuraments`, amb l'MCP de Google Sheets a `opencode.json` i la seva línia a la secció `# MCPs` d'`AGENTS.md`.
+   ```text
+   Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
+   ```
+
+   Comprova que hi surt l'MCP de Google Sheets a la secció `# MCPs` i quin full fa servir el projecte.
+
+4. Demana a l'agent el commit, l'etiqueta `t5` i el push (sessió 01, apartat 17). Comprova abans amb `git status` que `.secrets/` no hi apareix.
+
+**Lliurable:** enllaç al full i enllaç a l'etiqueta `t5` de `lliuraments`, amb l'MCP de Google Sheets a `opencode.json` i la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
 
 **Ampliació (opcional):**
 

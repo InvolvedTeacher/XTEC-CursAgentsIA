@@ -12,15 +12,13 @@
 | Explicació · què és MCP (§1) | 10 min |
 | Explicació · presentació de cada bloc: GitHub, Playwright i `task-contract` | 15 min |
 | Explicació · MCP d'escriptori `computer-use`, com a demostració del professor (§5) | 15 min |
-| Activitat · token i instal·lació dels MCPs (§2) | 30 min |
-| Activitat · MCP de GitHub: crear issues (§3) | 15 min |
-| Activitat · MCP de Playwright (§4) | 20 min |
-| Activitat · MCP propi `task-contract` (§6) | 30 min |
-| Activitat · tasca T4 | 20 min |
-| **Total a classe** | **2 h 35 min** (40 min d'explicació i 1 h 55 min d'activitat) |
+| Guiat · token i instal·lació dels MCPs (§2): el docent ho projecta i cada alumne ho fa alhora, a `lliuraments` | 30 min |
+| Guiat · demostració del docent: sis issues i un bug reproduït amb Playwright (§3–4) | 15 min |
+| Activitat · tasca T4, cada alumne pel seu compte: una issue, una captura i l'MCP `task-contract` | 70 min |
+| **Total a classe** | **2 h 35 min** (40 min d'explicació, 45 min de treball guiat i 1 h 10 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T4 |
 
-> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-04-mcp.md`](assets/prompts-04-mcp.md). Hi ha els de la pràctica i els de la T4. Són en català, però demanen en **anglès** el codi, els noms de fitxers i funcions i el contingut dels fitxers que crea l'agent.
+> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-04-mcp.md`](assets/prompts-04-mcp.md). Hi ha els de l'activitat guiada i els de la demostració. Els de la T4 són al seu enunciat. Són en català, però demanen en **anglès** el codi, els noms de fitxers i funcions i el contingut dels fitxers que crea l'agent.
 
 ---
 
@@ -44,7 +42,7 @@ flowchart LR
   P --> M4[MCP propi]
 ```
 
-### Tool o MCP?
+### Eina pròpia o MCP?
 
 | | Eina pròpia (plugin a `.agents/plugins/`) | MCP |
 |---|---|---|
@@ -73,7 +71,7 @@ Catàlegs: el registre oficial <https://registry.modelcontextprotocol.io/> i <ht
 
 ## 2. Token i instal·lació dels MCPs
 
-> **Repositori de la sessió:** crea a GitHub un repositori nou i buit `ia-04-mcp`, clona'l i obre-hi OpenCode (`cd ia-04-mcp` i `opencode`), com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el mateix prompt d'aquella sessió. Tota la pràctica (MCPs, issues, Playwright, `computer-use` i `task-contract`) es fa en aquesta carpeta.
+> **Activitat guiada.** Aquest apartat es fa amb el docent: ell ho projecta i cada alumne ho fa alhora al seu ordinador, amb OpenCode obert a l'arrel del projecte `lliuraments` (`cd lliuraments` i `opencode`). No cal cap repositori nou: els MCP de GitHub i Playwright s'instal·len globalment, i la secció `# MCPs` queda a l'`AGENTS.md` del projecte.
 
 ### Token d'accés
 
@@ -82,7 +80,7 @@ Catàlegs: el registre oficial <https://registry.modelcontextprotocol.io/> i <ht
 | Classic | `ghp_…` | Per *scopes* generals, a tots els teus repositoris | **Al curs**: un sol token serveix per a tots els repositoris, també els de pràctiques que crearàs més endavant |
 | Fine-grained | `github_pat_…` | Per repositori i per permís, molt personalitzables | En un projecte real: només els repositoris i els permisos que calen |
 
-**Classic**: *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token (classic)*. Marca només els *scopes* `repo`, `workflow` i `read:org`. Així el mateix token serveix per a `ia-04-mcp`, per a `lliuraments` i per als repositoris de les sessions següents, sense haver-lo de tocar cada vegada que en crees un.
+**Classic**: *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token (classic)*. Marca només els *scopes* `repo`, `workflow` i `read:org`. Així el mateix token serveix per a `lliuraments` i per als repositoris de les sessions següents, sense haver-lo de tocar cada vegada que en crees un.
 
 > ⚠️ És un token de **proves**: qui el tingui pot llegir i modificar tots els teus repositoris, també els privats. Posa-hi una caducitat curta (per exemple, 30 dies), no el comparteixis mai i **revoca'l** en acabar el curs. En un projecte real, fes servir un token *fine-grained* amb *Only select repositories* i només els permisos que calguin.
 
@@ -174,7 +172,9 @@ L'MCP no sap quina és «aquesta carpeta»: l'agent primer llegeix el `remote` d
 
 ## 3. MCP de GitHub: crear issues
 
-`todo-app.html` és la pàgina inicial de la pràctica: una llista de tasques amb sis errors introduïts a propòsit. Abans del prompt, crea la carpeta `webs/` a `ia-04-mcp` i copia-hi [`assets/todo-app.html`](assets/todo-app.html).
+> **Demostració del docent.** Els apartats 3 i 4 els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T4, cadascú crea una issue i fa una captura al seu projecte.
+
+`todo-app.html` és la pàgina de la demostració: una llista de tasques amb sis errors introduïts a propòsit. Abans del prompt, crea la carpeta `webs/` al repositori de la demostració i copia-hi [`assets/todo-app.html`](assets/todo-app.html).
 
 Executa aquest prompt a OpenCode dins del projecte:
 ```text
@@ -195,7 +195,7 @@ Comprova a GitHub que s'han creat. El número de cada issue (`#1`, `#2`…) no t
 
 ## 4. MCP de Playwright
 
-Playwright no obre URL `file://` (i els mòduls ES, `<script type="module">`, tampoc no funcionen des de `file://`). Cal servir la carpeta per HTTP. En un **altre terminal**, des de `ia-04-mcp`:
+Playwright no obre URL `file://` (i els mòduls ES, `<script type="module">`, tampoc no funcionen des de `file://`). Cal servir la carpeta per HTTP. En un **altre terminal**, des del repositori de la demostració:
 
 ```bash
 npx serve webs
@@ -329,25 +329,9 @@ Un MCP propi permet obligar els agents a retornar una **estructura validada**. P
 └── reports.jsonl      (el crea el servidor amb el primer informe)
 ```
 
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea un servidor MCP senzill amb Node.js anomenat task-contract a .agents/mcp/task-contract/, amb package.json, server.js, server.test.js i README.md.
-- Mòduls ES ("type": "module"). Les úniques dependències permeses són l'SDK oficial @modelcontextprotocol/sdk i zod. Escriu en anglès el codi, els noms, els comentaris i el README.
-- Ha d'exposar una sola eina, submit_task_report, amb:
-  - taskId: string obligatori
-  - status: "done", "failed" o "blocked"
-  - changedFiles: array de strings
-  - verification: array de strings
-  - notes: string opcional
-- Si l'entrada és vàlida, afegeix-la com una línia JSON a reports.jsonl i retorna un missatge d'èxit. Si no, retorna un error clar que digui quin camp falla.
-- Calcula la ruta de reports.jsonl a partir de la carpeta de server.js (import.meta.url), no del directori actual: OpenCode arrenca l'MCP des d'una altra carpeta.
-- Separa la validació en una funció exportada i prova-la a server.test.js amb node:test i node:assert (un informe vàlid i un d'invàlid). Afegeix a package.json l'script "test": "node --test".
-- Executa npm --prefix .agents/mcp/task-contract install i npm --prefix .agents/mcp/task-contract test.
-- Registra'l a opencode.json com a MCP local amb l'ordre ["node", ".agents/mcp/task-contract/server.js"], sense tocar els altres MCPs.
-Crea només els fitxers de l'MCP; no modifiquis l'app.
-```
+El servidor es crea amb un sol prompt, que és al pas 4 de l'[enunciat de la T4](../enunciats/04%20-%20Tasca%20T4.md): fixa les dependències permeses, l'eina que exposa, on desa els informes i com es prova.
 
-Reinicia OpenCode i comprova amb `opencode mcp list` que `task-contract` surt connectat. `node_modules/` ja és al `.gitignore` de la sessió 01 (la regla val per a qualsevol carpeta).
+Després de crear-lo cal reiniciar OpenCode i comprovar amb `opencode mcp list` que `task-contract` surt connectat. `node_modules/` ja és al `.gitignore` de la sessió 01 (la regla val per a qualsevol carpeta).
 
 El `README.md` d'un MCP ha d'explicar: què fa, quines eines exposa, com es fan servir i com es proven.
 
@@ -361,14 +345,11 @@ Run tests:
     npm --prefix .agents/mcp/task-contract test
 ```
 
-Prova'l amb un prompt:
-```text
-Fes servir l'eina submit_task_report de l'MCP task-contract per enviar un informe de prova: taskId "T00", status "done", changedFiles ["webs/todo-app.html"], verification ["manual check"]. Després envia'n un amb status "finished" i explica quin error retorna.
-```
+Per provar-lo s'envia un informe vàlid i un d'invàlid (pas 5 de l'enunciat): el primer queda a `reports.jsonl` i el segon torna un error que diu quin camp falla.
 
 **Estats de l'informe i de la tasca.** A `docs/tasks.json` una tasca només és `pending` o `done`. L'informe diu per què: `done` vol dir que la tasca passa a `done`; `failed` (els criteris no es compleixen) i `blocked` (falta alguna cosa externa) volen dir que es queda `pending`.
 
-Al repositori `ia-04-mcp` no hi ha arnès SDD: fer que el `reviewer` cridi `submit_task_report` en acabar cada tasca és una ampliació opcional de la T4, al repositori `lliuraments`.
+A la T4 l'MCP es crea i es prova al projecte `lliuraments`. Fer que el `reviewer` cridi `submit_task_report` en acabar cada tasca n'és l'ampliació opcional.
 
 Altres idees de MCP propi: `safe-edit` (edicions controlades i verificables), `sqlite-browser` (consultes segures a SQLite), `spreadsheet-reader` (llegir fulls de càlcul amb una interfície estable).
 

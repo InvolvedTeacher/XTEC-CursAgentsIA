@@ -39,6 +39,8 @@ Reinicia OpenCode i comprova que a `/models` surten el model del proxy (`ieti-ag
 
 ### T8.4 · La tasca de prova
 
+`/next-task` fa sempre la primera tasca pendent de `docs/tasks.json`. Si encara hi tens pendent la T02 o la T03 de la T2, salta't aquest prompt i fes-la servir com a tasca de prova. Si no en queda cap, crea'n una de nova:
+
 ```text
 Afegeix a docs/tasks.json una tasca nova, amb el següent número lliure i el mateix format que les altres: "Afegir el total de lliuraments tard a la capçalera de la web". Ha de tenir criteris d'acceptació i un test a npm test. No la implementis.
 Fes un commit amb el missatge "chore: add model comparison task".

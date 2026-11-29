@@ -1,10 +1,10 @@
 # Prompts · Sessió 03 · Eina CMD amb function calling
 
-Prompts de la Pràctica 1 de [03 - Function calling i models locals](../03%20-%20Function%20calling%20i%20models%20locals.md), en ordre i preparats per copiar i enganxar.
+Prompts de la demostració del docent de [03 - Function calling i models locals](../03%20-%20Function%20calling%20i%20models%20locals.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
-- El repositori `ia-03-function-calling` comença **buit**: no es copia cap projecte. Tot el codi el genera OpenCode amb aquests prompts.
+- És l'eina de la demostració, al repositori de proves del docent (`ia-03-function-calling`). El repositori comença **buit**: no es copia cap projecte. Tot el codi el genera OpenCode amb aquests prompts.
 - Obre OpenCode dins `ia-03-function-calling` i enganxa **un prompt cada vegada**, en ordre.
 - Els blocs `text` van a **OpenCode**. Els blocs `bash` i `powershell` van al **terminal**.
 - Els prompts són en català, però demanen en **anglès** el codi, els noms de funcions, variables i fitxers, els comentaris i els logs: així el codi coincideix amb la teoria. Els noms que ja surten als prompts (`app.js`, `get_student_by_name`, `TOOL_DEFINITIONS`…) i els textos entre cometes no es tradueixen.
@@ -270,51 +270,6 @@ Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després `
 
 # Tasca T3 · Projecte «Lliuraments»
 
-Al repositori `lliuraments`, amb l'agent `build` i sense `/next-task`.
+La T3 és la pràctica de la sessió: l'eina de línia de comandes `cli/` de `lliuraments`, construïda pas a pas sobre les dades del projecte. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-## T3.1 · Copia l'eina de la pràctica (terminal)
-
-Des de `lliuraments`, amb `ia-03-function-calling` a la carpeta del costat:
-
-```bash
-cp -R ../ia-03-function-calling/app cli
-git check-ignore -v cli/settings.env
-```
-
-```powershell
-Copy-Item -Recurse ..\ia-03-function-calling\app cli
-git check-ignore -v cli/settings.env
-```
-
-**Comprova-ho:** `git check-ignore` mostra la regla `*.env`: la clau no es pujarà.
-
-## T3.2 · Una funció sobre les dades del projecte
-
-```text
-La carpeta cli/ és una eina de línia de comandes amb function calling copiada d'un altre projecte. Adapta-la a aquest projecte:
-- Esborra cli/data/ i les funcions d'alumnes, tasques i incidències de cli/src/tools.js.
-- Afegeix-hi una sola funció, get_student_summary({ name }): llegeix data/lliuraments.json de l'arrel del repositori (ruta a partir de import.meta.url, a cada crida), busca l'alumne pel nom sense distingir majúscules i minúscules i retorna { student: { id, name, group }, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard i quantes no ha lliurat. Si name no és un string no buit o l'alumne no existeix, retorna { error: "..." }. No llança mai excepcions.
-- Actualitza TOOLS i TOOL_DEFINITIONS perquè només continguin aquesta funció, amb una description clara en anglès.
-- Canvia SYSTEM_MESSAGE de cli/src/app.js per aquest text: "You are an assistant for a teacher using a command-line tool about assignment deliveries. Always answer in the same language as the user. You cannot access the data directly. You can only request the available functions. Never invent data."
-- No canviïs cli/src/llm.js ni el bucle de cli/src/app.js.
-Escriu en anglès el codi, els noms i els comentaris.
-```
-
-## T3.3 · Prova-ho (terminal)
-
-Canvia el nom pel d'un alumne del teu `data/lliuraments.json`:
-
-```bash
-cd cli
-npm start -- "Quantes pràctiques té pendents la Júlia?"
-```
-
-Desa a `docs/cli-exemple.md` la pregunta, la resposta i el model que has fet servir.
-
-## T3.4 · Commit, etiqueta i push
-
-```text
-Fes un commit de tots els canvis, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
-```
-
-**Ampliació (opcional):** afegeix `get_practices()` i `get_pending_students({ practicaId })`, un test per funció a `tests/`, i prova l'eina amb Ollama canviant `cli/settings.env`.
+👉 [enunciats/03 - Tasca T3.md](../../enunciats/03%20-%20Tasca%20T3.md)

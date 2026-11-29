@@ -4,22 +4,18 @@ Prompts de [04 - MCPs GitHub, Playwright i MCP propi](../04%20-%20MCPs%20GitHub,
 
 **Com fer-los servir**
 
-- Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori (`ia-04-mcp` per a la pràctica, `lliuraments` per a la tasca). Els blocs `bash` van al **terminal**.
+- Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori (`lliuraments`; el docent fa la demostració en un repositori seu de proves). Els blocs `bash` van al **terminal**.
 - Enganxa **un prompt cada vegada**, en ordre, i fes la comprovació abans de passar al següent.
 - Els prompts són en català, però demanen en **anglès** el codi, els noms de fitxers i funcions i el contingut dels fitxers que es creen. Els noms que ja surten als prompts (`submit_task_report`, `opencode.json`, `"done"`…) no es tradueixen.
 - Després de canviar `opencode.json` o els agents, surt d'OpenCode i torna-hi a entrar.
 
 ---
 
-## Pràctica · Repositori `ia-04-mcp`
+## Activitat guiada · Token i MCP globals
 
-### Pas 0 · `.gitignore`
+Es fa amb el docent, amb OpenCode obert a l'arrel del projecte `lliuraments`.
 
-El mateix de la sessió 01.
-
-```text
-Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, node_modules/ i .DS_Store. Després fes-ne commit amb el missatge "chore: add .gitignore" i fes push.
-```
+### Pas 0 · El token de GitHub
 
 Guarda el token de GitHub **fora del projecte**, a `~/.secrets/github_token` (només el valor, una sola línia). A macOS, amb el token copiat:
 
@@ -69,6 +65,12 @@ OpenCode et demanarà permís per escriure fora del projecte: accepta-ho només 
 Fes servir l'MCP de GitHub per obtenir les metadades del repositori git al qual pertany aquesta carpeta.
 ```
 
+---
+
+## Demostració del docent · Issues, Playwright i `computer-use`
+
+Els passos 3 a 5 els fa el docent en un repositori seu de proves; els alumnes miren.
+
 ### Pas 3 · Sis issues
 
 Abans, crea `webs/` i copia-hi [`todo-app.html`](todo-app.html).
@@ -89,7 +91,7 @@ No modifiquis el codi ni creïs cap pull request.
 
 ### Pas 4 · Playwright
 
-En un altre terminal, des de `ia-04-mcp` (port 3000):
+En un altre terminal, des del repositori de la demostració (port 3000):
 
 ```bash
 npx serve webs
@@ -127,100 +129,10 @@ Fes una captura del resultat, llegeix el número que mostra i comprova que és c
 
 **Comprova-ho:** el resultat és 4736. Demana-li que obri el navegador: ha de dir que no té permís. Quan acabis, posa `"disabled": true` a `computer-use` i reinicia OpenCode.
 
-### Pas 6 · MCP propi `task-contract`
-
-```text
-Crea un servidor MCP senzill amb Node.js anomenat task-contract a .agents/mcp/task-contract/, amb package.json, server.js, server.test.js i README.md.
-- Mòduls ES ("type": "module"). Les úniques dependències permeses són l'SDK oficial @modelcontextprotocol/sdk i zod. Escriu en anglès el codi, els noms, els comentaris i el README.
-- Ha d'exposar una sola eina, submit_task_report, amb:
-  - taskId: string obligatori
-  - status: "done", "failed" o "blocked"
-  - changedFiles: array de strings
-  - verification: array de strings
-  - notes: string opcional
-- Si l'entrada és vàlida, afegeix-la com una línia JSON a reports.jsonl i retorna un missatge d'èxit. Si no, retorna un error clar que digui quin camp falla.
-- Calcula la ruta de reports.jsonl a partir de la carpeta de server.js (import.meta.url), no del directori actual: OpenCode arrenca l'MCP des d'una altra carpeta.
-- Separa la validació en una funció exportada i prova-la a server.test.js amb node:test i node:assert (un informe vàlid i un d'invàlid). Afegeix a package.json l'script "test": "node --test".
-- Executa npm --prefix .agents/mcp/task-contract install i npm --prefix .agents/mcp/task-contract test.
-- Registra'l a opencode.json com a MCP local amb l'ordre ["node", ".agents/mcp/task-contract/server.js"], sense tocar els altres MCPs.
-Crea només els fitxers de l'MCP; no modifiquis l'app.
-```
-
-**Comprova-ho:** `npm --prefix .agents/mcp/task-contract test` passa, i després de reiniciar OpenCode `opencode mcp list` mostra `task-contract` connectat.
-
-### Pas 7 · Prova `task-contract`
-
-```text
-Fes servir l'eina submit_task_report de l'MCP task-contract per enviar un informe de prova: taskId "T00", status "done", changedFiles ["webs/todo-app.html"], verification ["manual check"]. Després envia'n un amb status "finished" i explica quin error retorna.
-```
-
-**Comprova-ho:** `.agents/mcp/task-contract/reports.jsonl` té una línia (la de `T00`) i el segon informe s'ha rebutjat per `status`.
-
 ---
 
 # Tasca T4 · Projecte «Lliuraments»
 
-Al repositori `lliuraments`. El token de GitHub i els MCPs de GitHub i Playwright ja són globals.
+La T4 és la pràctica de la sessió: una issue, una captura amb Playwright i l'MCP propi `task-contract`, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-### T4.1 · Comprova els MCPs i documenta'ls
-
-Al terminal, des de `lliuraments`: `opencode mcp list` ha de mostrar `github` i `playwright` connectats. Després, a OpenCode:
-
-```text
-Afegeix a l'AGENTS.md d'aquest projecte (crea'l si no existeix) aquesta secció, exactament en anglès:
-# MCPs
-- GitHub MCP: configured globally; the token is read from ~/.secrets/github_token. Never write the token in any file.
-- Playwright MCP: available to inspect, debug and interact with websites.
-```
-
-### T4.2 · Una issue
-
-```text
-Fes servir l'MCP de GitHub per crear una issue al repositori actual amb aquesta funcionalitat nova: "Filtrar la taula per alumne".
-Escriu el títol i la descripció en català, amb una llista de criteris d'acceptació que es puguin comprovar.
-No modifiquis el codi ni creïs cap pull request.
-```
-
-**Comprova-ho:** la issue surt a la pestanya *Issues* de GitHub.
-
-### T4.3 · Playwright
-
-En un altre terminal, des de `lliuraments` (l'arrel, no `webs/`):
-
-```bash
-npx serve .
-```
-
-Canvia `<pàgina>` pel nom de la teva pàgina (el que fixa `PLAN.md`):
-
-```text
-Fes servir l'MCP de Playwright per obrir http://localhost:3000/webs/<pàgina>. Comprova que es veu la llista de pràctiques ordenada per data límit i desa una captura de pantalla a docs/captures/lliuraments.png.
-```
-
-### T4.4 · Commit, etiqueta i push
-
-```text
-Fes un commit de tots els canvis, crea l'etiqueta t4 i fes push de la branca main i de les etiquetes.
-```
-
-### Ampliació (opcional)
-
-Dues issues més:
-
-```text
-Fes servir l'MCP de GitHub per crear dues issues més al repositori actual, amb títol, descripció i criteris d'acceptació en català: "Marcar la pràctica més propera a vèncer" i "Exportar el resum per alumne a CSV". No modifiquis el codi.
-```
-
-El `reviewer` amb Playwright i `task-contract`. Primer, al terminal, des de `lliuraments`:
-
-```bash
-mkdir -p .agents/mcp && cp -R ../ia-04-mcp/.agents/mcp/task-contract .agents/mcp/
-rm -rf .agents/mcp/task-contract/node_modules .agents/mcp/task-contract/reports.jsonl
-```
-
-```text
-Instal·la l'MCP de .agents/mcp/task-contract (npm --prefix .agents/mcp/task-contract install) i registra'l a l'opencode.json d'aquest projecte com a MCP local amb l'ordre ["node", ".agents/mcp/task-contract/server.js"], sense tocar la resta.
-Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000/webs/ (el servidor l'engego jo) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot.
-Afegeix a la secció # MCPs d'AGENTS.md aquesta línia, exactament en anglès:
-- task-contract MCP: the reviewer submits the final report of every task with submit_task_report.
-```
+👉 [enunciats/04 - Tasca T4.md](../../enunciats/04%20-%20Tasca%20T4.md)

@@ -9,10 +9,10 @@
 |---|---|
 | Explicació · part A: agents basats en LLMs (§1–7) | 30 min |
 | Explicació · part B: OpenCode (§8–17) | 25 min |
-| Activitat · instal·lar OpenCode i connectar-lo al servidor IETI (§9–10) | 20 min |
-| Activitat · pràctica: prompts *one-shot* | 60 min |
-| Activitat · tasca T1 | 30 min |
-| **Total a classe** | **2 h 45 min** (55 min d'explicació i 1 h 50 min d'activitat) |
+| Guiat · instal·lar OpenCode i connectar-lo al servidor IETI (§9–10): el docent ho projecta i cada alumne ho fa alhora | 20 min |
+| Guiat · prompts *one-shot*: el docent en fa un en directe i cada alumne el segueix | 45 min |
+| Activitat · tasca T1, cada alumne pel seu compte | 45 min |
+| **Total a classe** | **2 h 45 min** (55 min d'explicació, 1 h 5 min de treball guiat i 45 min d'activitat) |
 
 Material de consulta, que no s'explica a classe: la taula de claus d'`opencode.json` (§11), les opcions d'`opencode run` (§16) i els exemples de branques de git (§17).
 
@@ -228,9 +228,8 @@ El servidor **IETI Agents** és el servidor de models del curs, de l'**Institut 
 <https://opencode.ai/zen> ofereix models gratuïts amb límit de consultes per hora.
 
 1. Crea una API key a ZEN i guarda-la en un lloc segur:
-   - [OpenCode ZEN](https://www.opencode.ai/zen)
-   - User Account (botó de dalt a la dreta, i opció "Account")
-   - Personal API Keys (opció "Add API Key")
+   - Entra a [OpenCode ZEN](https://www.opencode.ai/zen) i inicia la sessió.
+   - Ves a **Account › Personal › Personal API Keys** (*Account* és el botó de dalt a la dreta) i prem *Add API Key*.
 2. A OpenCode escriu `/connect` i escull **OpenCode ZEN**.
 3. Enganxa la clau.
 4. Escull un model *Free* (per exemple *Big Pickle*).
@@ -516,7 +515,7 @@ Fes que la branca "bug-estil-verd" parteixi de l'últim commit de "main".
 
 #### Un projecte nou a GitHub per a cada sessió
 
-La pràctica de cada sessió comença en un **repositori nou i buit**: així cap prova arrossega arxius, configuració o arnès de la sessió anterior. Els noms segueixen el patró `ia-<sessió>-<tema>` (per exemple `ia-01-one-shot`). El projecte «Lliuraments», en canvi, es fa tot en un sol repositori, `lliuraments`, amb una etiqueta per tasca (ho expliquem al final d'aquest apartat).
+Les proves i pràctiques que no són del projecte es fan en un **repositori nou i buit**: així cap prova arrossega arxius, configuració o arnès de la sessió anterior. Els noms segueixen el patró `ia-<sessió>-<tema>` (per exemple `ia-01-one-shot`). El projecte «Lliuraments», en canvi, es fa tot en un sol repositori, `lliuraments`, amb una etiqueta per tasca (ho expliquem al final d'aquest apartat).
 
 **Des de la web de GitHub:** *New repository* → nom del repositori → marca *Add a README file* (així el repositori ja té la branca `main`) → *Create repository*. Després, a la terminal:
 
@@ -555,37 +554,39 @@ Les pràctiques continuen en repositoris `ia-<sessió>-<tema>` a part, excepte l
 
 ---
 
-## Pràctica
+## Activitat guiada: instal·lació i prompts *one-shot*
 
-**Objectiu:** comprovar què fa un agent amb una sola petició (*one-shot*) i quantes correccions calen perquè el resultat sigui l'esperat.
+Aquesta part **es fa amb el docent**: ell ho projecta i cada alumne ho va fent alhora al seu ordinador. No es lliura. La feina que cadascú fa pel seu compte és la T1, que ja forma part del projecte del curs.
 
-1. Instal·la OpenCode i connecta't al **servidor IETI** amb l'script de [agents.ieti.site](https://agents.ieti.site) (apartat 10). És una configuració global: només cal fer-ho un cop. Comprova amb `/models` que surten els models `ieti-agents`.
-2. Crea a GitHub un repositori nou i buit `ia-01-one-shot`, clona'l i obre-hi OpenCode (apartat 17). Demana a l'agent el `.gitignore` i una carpeta `webs/` buida. Tria un model del servidor IETI.
-3. Obre l'arxiu [one-shot-prompts.md](assets/one-shot-prompts.md) i tria'n **com a mínim tres**:
-   - un dels que tenen correccions d'exemple (rellotge, snake o trencaclosques);
-   - un que hagi de buscar a internet (el temps, guia de viatge, museus, pescamines…);
-   - un joc o editor amb canvas (paint, marcianets, asteroides…).
-4. Per a cada prompt:
-   - Obre una sessió nova (`/new`) i enganxa'l **tal qual** amb l'agent `build`.
-   - Obre el resultat al navegador i prova'l. Fes una **captura del primer resultat**, abans de corregir res: `captures/<nom>-1.png`.
-   - Si no fa el que demanava el prompt, demana la correcció a l'agent, com les línies `modify` de l'arxiu. No toquis el codi a mà.
-   - Repeteix fins que funcioni com s'esperava i fes una **captura del resultat final**: `captures/<nom>-final.png`.
-   - Mira les estadístiques de la sessió: tokens i percentatge de context.
-5. Escriu `INFORME.md` amb una secció per prompt:
+**Objectiu:** deixar OpenCode funcionant i comprovar què fa un agent amb una sola petició (*one-shot*) i quantes correccions calen perquè el resultat sigui l'esperat.
 
-   | Camp | Què hi poses |
-   |---|---|
-   | Model | El model del servidor IETI que has fet servir |
-   | Prompt | El prompt inicial |
-   | Primer resultat | Captura `-1` i què funcionava i què no |
-   | Correccions | Cada prompt de correcció, per ordre, i què ha arreglat (o espatllat) |
-   | Resultat final | Captura `-final`, i si s'ha aconseguit del tot |
-   | Cost | Nombre de prompts, tokens i % de context |
+### 1 · Instal·lar i connectar (20 min)
 
-   Acaba amb una valoració curta: quins prompts han sortit bé a la primera, quins no, i per què creus que ha estat així (prompt ambigu, cerca web, massa coses alhora…).
-6. Fes servir `!git status` i després demana a l'agent que faci el commit de `webs/`, `captures/` i `INFORME.md` i el push a `main`.
+1. Instal·la OpenCode (apartat 9).
+2. Connecta't al **servidor IETI** amb l'script de [agents.ieti.site](https://agents.ieti.site) (apartat 10). És una configuració global: només cal fer-ho un cop.
+3. Obre OpenCode i comprova amb `/models` que surten els models `ieti-agents`.
 
-**Lliurable:** enllaç al repositori `ia-01-one-shot` de GitHub, amb les webs, les captures i `INFORME.md`.
+No es continua fins que tothom té un model que respon.
+
+### 2 · El primer prompt, tots alhora (25 min)
+
+1. Crea a GitHub un repositori nou i buit `ia-01-one-shot`, clona'l i obre-hi OpenCode (apartat 17). És un repositori de proves: no és el del projecte.
+2. Demana a l'agent el `.gitignore` i una carpeta `webs/` buida. El prompt és a [prompts-01-agents-opencode.md](assets/prompts-01-agents-opencode.md).
+3. Obre [one-shot-prompts.md](assets/one-shot-prompts.md) i enganxa **el del rellotge**, tal qual, en una sessió nova (`/new`) i amb l'agent `build`.
+4. Obre el resultat al navegador i prova'l. Què funciona i què no?
+5. Si no fa el que demanava el prompt, demana la correcció a l'agent, com les línies `modify` de l'arxiu. No toquis el codi a mà. Repeteix fins que funcioni.
+6. Mira les estadístiques de la sessió: nombre de prompts, tokens i percentatge de context.
+
+Comenteu-ho junts: a tothom li ha sortit igual? Quantes correccions ha calgut?
+
+### 3 · Un altre prompt, a triar (20 min)
+
+Cadascú tria un altre prompt de [one-shot-prompts.md](assets/one-shot-prompts.md) i repeteix els passos 3 a 6, encara amb el docent resolent dubtes:
+
+- un que hagi de buscar a internet (el temps, guia de viatge, museus, pescamines…), o
+- un joc o editor amb canvas (paint, marcianets, asteroides…).
+
+En acabar, poseu en comú quins han sortit bé a la primera, quins no, i per què (prompt ambigu, cerca web, massa coses alhora…). Aquest repositori es conserva: a la sessió 02 compararem el rellotge amb el que fa un equip d'agents.
 
 ## Tasca de la sessió · Projecte «Lliuraments» (T1)
 

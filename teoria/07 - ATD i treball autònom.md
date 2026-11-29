@@ -15,10 +15,9 @@
 | Explicació · part A: ATD i format de tasques (§1–8) | 30 min |
 | Explicació · part B: bucles agèntics (§9–11) | 12 min |
 | Explicació · part C: tasques programades, i part D: continuar més tard | 13 min |
-| Activitat · pràctica 1: Sudoku, arnès i tasques | 45 min |
-| Activitat · pràctica 2: `/next-md-task` i `/run-tasks 3` | 30 min |
-| Activitat · tasca T7 | 45 min |
-| **Total a classe** | **2 h 55 min** (55 min d'explicació i 2 h d'activitat) |
+| Guiat · demostració del docent: el Sudoku, de les tasques en Markdown al bucle `/run-tasks` | 20 min |
+| Activitat · tasca T7, cada alumne pel seu compte: una tasca en Markdown, `/next-md-task` i el bucle, a `lliuraments` | 1 h 40 min |
+| **Total a classe** | **2 h 55 min** (55 min d'explicació, 20 min de demostració i 1 h 40 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T7 |
 
 La tasca programada de la part C només s'explica: fer-la és una ampliació opcional de la T7.
@@ -219,11 +218,11 @@ Comença amb **SDD** si les tasques són petites i el model és bo. Passa a **Ma
 
 ---
 
-## Pràctica 1 · Sudoku amb tasques en Markdown
+## Demostració del docent · Sudoku amb tasques en Markdown
 
-Objectiu: un Sudoku en HTML fet amb ATD, amb una tasca per fitxer.
+Objectiu: veure un Sudoku en HTML fet amb ATD, amb una tasca per fitxer.
 
-> **Repositori de la sessió:** crea a GitHub un repositori nou i buit `ia-07-sudoku`, clona'l i obre-hi OpenCode (`cd ia-07-sudoku` i `opencode`), com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el mateix prompt d'aquella sessió. Totes dues pràctiques i la part C es fan en aquesta carpeta.
+> **Demostració.** Aquesta part i la de les comandes (més avall) les fa el docent, en un repositori seu de proves (`ia-07-sudoku`, nou i buit, amb el `.gitignore` de la sessió 01). Convé portar-lo preparat fins al pas 4 i fer en directe només el bucle. Els alumnes miren; després, a la T7, fan el mateix recorregut al seu projecte. Els prompts es deixen aquí per a qui vulgui repetir-ho pel seu compte.
 
 Copia [`assets/prompt-sudoku.md`](assets/prompt-sudoku.md) a `prompts/` i revisa'l. Després executa aquests quatre prompts a OpenCode, **un per un**: espera que acabi cada un abans d'enganxar el següent.
 
@@ -265,7 +264,7 @@ Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasqu
 
 Revisa les tasques **abans** d'implementar-les: cada una té una sola responsabilitat? Es pot validar amb un test? Diu què no ha de fer? Les dependències de `PLAN.md` són correctes? Corregeix els fitxers a mà si cal: són teus.
 
-> El prompt d'implementació (`prompt-sudoku-implementa.md`) no l'executis encara: a la pràctica 2 la implementació la portarà el bucle.
+> El prompt d'implementació (`prompt-sudoku-implementa.md`) no s'executa: la implementació la porta el bucle, a la demostració següent.
 
 ---
 
@@ -323,9 +322,9 @@ Cal poder treure la revisió humana, amb tests o amb avaluacions fetes per subag
 | Verificació | tests, build, linter, typecheck, validador propi, Playwright |
 | Aïllament | `git worktree add ../project-task-123 -b task-123` (una carpeta i una branca per tasca) |
 
-## Pràctica 2 · Les comandes de tasca i de bucle
+## Demostració del docent · Les comandes de tasca i de bucle
 
-Al projecte `ia-07-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
+Al repositori de la demostració, `ia-07-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
 
 ```text
 Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Si l'orquestrador no pot editar PLAN.md o fer git commit, ajusta-li els permisos només per a això.
@@ -368,7 +367,7 @@ Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do no
 - At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 ```
 
-A classe, executa `/run-tasks 3` (tres tasques com a màxim) i segueix `PLAN.md` i `git log` mentre treballa. Quan s'aturi, obre el Sudoku a `http://localhost:3000`. La resta de tasques les pots fer a casa amb `/run-tasks`.
+A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segueixen `PLAN.md` i `git log` mentre treballa. Quan s'atura, s'obre el Sudoku a `http://localhost:3000`. A la T7 cada alumne crea aquestes dues comandes al seu projecte i executa el bucle amb les seves tasques.
 
 > El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 

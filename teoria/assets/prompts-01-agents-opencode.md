@@ -6,11 +6,11 @@ Prompts de [01 - Agents IA i OpenCode](../01%20-%20Agents%20IA%20i%20OpenCode.md
 
 - Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori on treballes. Els blocs `bash` van al **terminal**.
 - Enganxa **un prompt cada vegada** i revisa el resultat abans del següent.
-- Els prompts *one-shot* de la pràctica són a un altre arxiu: [one-shot-prompts.md](one-shot-prompts.md). Es fan servir en anglès, tal com es van provar.
+- Els prompts *one-shot* de l'activitat guiada són a un altre arxiu: [one-shot-prompts.md](one-shot-prompts.md). Es fan servir en anglès, tal com es van provar.
 
 ---
 
-## Pràctica · Repositori `ia-01-one-shot`
+## Activitat guiada · Repositori `ia-01-one-shot`
 
 ### `.gitignore`
 
@@ -24,7 +24,7 @@ Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, 
 
 ### Prompts *one-shot*
 
-Tria'n com a mínim tres de [one-shot-prompts.md](one-shot-prompts.md). Cada un en una sessió nova (`/new`) i amb l'agent `build`.
+Primer el del rellotge, tots alhora amb el docent. Després, un altre a triar de [one-shot-prompts.md](one-shot-prompts.md). Cada un en una sessió nova (`/new`) i amb l'agent `build`.
 
 ---
 
@@ -41,30 +41,38 @@ Crea un arxiu opencode.json en aquest projecte amb "$schema": "https://opencode.
 No hi afegeixis res més: el model i el servidor IETI ja són a la meva configuració global d'OpenCode.
 ```
 
-**Comprova-ho:** `opencode.json` només té `$schema`, `default_agent` i `permissions`. Al push de la T1.4, OpenCode t'ha de demanar confirmació.
+**Comprova-ho:** `opencode.json` només té `$schema`, `default_agent` i `permissions`. Al push de la T1.5, OpenCode t'ha de demanar confirmació.
 
 ### T1.2 · `PLAN.md` (agent `plan`)
 
 Canvia a l'agent **`plan`** amb MAJ + TAB.
 
 ```text
-Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json.
-Escriu PLAN.md amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. No implementis res.
+Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
+Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. No implementis res.
 ```
 
-**Comprova-ho:** `PLAN.md` té les quatre parts. Corregeix el que no t'agradi abans de continuar.
+**Comprova-ho:** el pla té les quatre parts. L'agent `plan` no modifica el projecte: el pla queda a la conversa. Demana-li els canvis que calguin abans de continuar.
 
-### T1.3 · Dades (agent `build`)
+### T1.3 · Desa el pla (agent `build`)
 
-Canvia a l'agent **`build`** amb MAJ + TAB.
+Canvia a l'agent **`build`** amb MAJ + TAB, a la mateixa conversa.
 
 ```text
-Crea data/lliuraments.json amb dades inventades: 3 pràctiques (id, title, dueDate), 5 alumnes (id, name, group) i una llista de lliuraments (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Inclou algun lliurament fora de termini i alguna pràctica no lliurada.
+Desa el pla que acabes de fer a PLAN.md, a l'arrel d'aquest projecte, sense canviar-ne el contingut. No implementis res més.
+```
+
+**Comprova-ho:** `PLAN.md` és a l'arrel de `lliuraments`.
+
+### T1.4 · Dades (agent `build`)
+
+```text
+Crea data/lliuraments.json amb dades inventades, seguint el model de dades de PLAN.md: 3 pràctiques a practices (id, title, dueDate), 5 alumnes a students (id, name, group) i una llista de lliuraments a deliveries (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Inclou algun lliurament fora de termini i alguna pràctica no lliurada.
 ```
 
 **Comprova-ho:** el JSON té 3 pràctiques, 5 alumnes, algun lliurament amb `date` posterior a `dueDate` i alguna combinació alumne–pràctica sense lliurament.
 
-### T1.4 · Commit, etiqueta i push
+### T1.5 · Commit, etiqueta i push
 
 ```text
 Fes un commit amb opencode.json, .gitignore, PLAN.md i data/lliuraments.json, crea l'etiqueta t1 i fes push de la branca main i de les etiquetes.

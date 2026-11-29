@@ -1,7 +1,7 @@
 # 02 · Harness Engineering
 
 > **Objectius de la sessió**
-> - Entendre les peces d'un arnès: `AGENTS.md`, agents, skills, commands i tools.
+> - Entendre les peces d'un arnès: `AGENTS.md`, agents, skills, commands, eines pròpies i MCP.
 > - Veure un equip d'agents en marxa (`/implement`) i compartir l'arnès amb `.agents/`.
 > - Construir un arnès SDD mínim que implementa i valida una tasca cada cop (`/next-task`).
 
@@ -9,11 +9,10 @@
 |---|---|
 | Explicació · les peces de l'arnès (§1–9) | 45 min |
 | Explicació · l'arnès d'exemple en marxa, guiat (§10) | 15 min |
-| Activitat · pràctica: arnès SDD, passos 0–5 (§11) | 60 min |
-| Activitat · pràctica: validació, tasques i un `/next-task`, passos 6–8 (§11) | 25 min |
-| Activitat · tasca T2 | 30 min |
+| Activitat · T2, primer bloc: muntar l'arnès a `lliuraments`, passos 1–7 (§11) | 80 min |
+| Activitat · T2, segon bloc: tasques i un `/next-task`, passos 8–10 (§11) | 35 min |
 | **Total a classe** | **2 h 55 min** (1 h d'explicació i 1 h 55 min d'activitat) |
-| Fora de classe | Res. Opcional: la resta de tasques de la pràctica i de la T2 |
+| Fora de classe | Res. Opcional: la T02 i la T03 |
 
 ## 1. Què és l'arnès
 
@@ -53,6 +52,7 @@ L'objectiu no és escriure molt, sinó escriure **el mínim necessari i ben orga
 
 ```text
 AGENTS.md              instruccions generals del projecte
+CLAUDE.md → AGENTS.md  enllaç simbòlic: Claude Code llegeix CLAUDE.md (secció 9)
 opencode.json          configuració d'OpenCode (models, MCPs)
 .opencode → .agents    enllaç simbòlic (secció 9)
 .agents/
@@ -63,7 +63,14 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 └── mcp/               servidors MCP propis (sessió 04)
 ```
 
-OpenCode busca les peces a `.opencode/`; altres eines fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i les altres eines també. A la secció 9 veurem com es crea l'enllaç i què es pot compartir entre eines.
+OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A la secció 9 veurem com es crea l'enllaç i què es pot compartir entre programes.
+
+Els dos enllaços es creen un sol cop, des de l'arrel del projecte (els detalls i les ordres de Windows són a la secció 9):
+
+```bash
+ln -s .agents .opencode      # OpenCode busca agents i commands a .opencode/
+ln -s AGENTS.md CLAUDE.md    # Claude Code llegeix CLAUDE.md; OpenCode, AGENTS.md
+```
 
 Agents, skills i commands són arxius Markdown amb una **capçalera YAML** (*frontmatter*) que com a mínim inclou una `description`. Les eines pròpies, en canvi, són plugins escrits en TypeScript o JavaScript.
 
@@ -103,7 +110,14 @@ Afegeix a `AGENTS.md` que cal actualitzar `ARCHITECTURE.md` a cada canvi d'arqui
 
 ## 4. Agents (`.agents/agents/`)
 
-Cada fitxer descriu un **rol**. L'agent principal pot delegar feina a subagents especialitzats, com un equip: un programa, un altre revisa, un altre comprova la seguretat.
+Cada arxiu de `.agents/agents/` és un agent i descriu un **rol**: `.agents/agents/code_reviewer.md` és l'agent `code_reviewer`. El nom de l'arxiu és el nom de l'agent.
+
+Un agent **primari** és el que parla amb l'usuari (com `build` o `plan`). Un **subagent** no es tria amb MAJ + TAB: el crida un altre agent quan li cal aquell rol, com en un equip: un programa, un altre revisa, un altre comprova la seguretat.
+
+Dins de cada arxiu hi ha dues parts:
+
+- La **capçalera YAML**, entre dos `---`: `description`, `mode` i `permissions`.
+- El **cos** en Markdown: les instruccions del rol (què ha de fer, què no pot fer i en quin format ha de respondre).
 
 ```text
 .agents/agents/
@@ -223,7 +237,9 @@ Cada lliçó té tres arxius: la teoria de la lliçó, `exercises` (activitats p
 
 ## 5. Skills (`.agents/skills/`)
 
-Les skills donen **experiència en un camp concret** del projecte. L'agent decideix *quan i per què* aplicar una skill; la skill defineix *les normes, passos o criteris*.
+Les skills donen **experiència en un camp concret** del projecte: com es revisa un canvi, com han de ser les webs, quin format tenen els commits. L'agent decideix *quan i per què* aplicar una skill; la skill defineix *les normes, passos o criteris*.
+
+Una skill no fa res sola i no és sempre al context. OpenCode només n'anuncia la `description` a l'agent; el contingut es carrega quan l'agent decideix que la tasca ho demana. Així el context es manté curt.
 
 Cada skill és una carpeta amb un arxiu `SKILL.md`. Exemples d'aquesta carpeta, a [`.agents/skills/`](.agents/skills/):
 
@@ -234,18 +250,26 @@ Cada skill és una carpeta amb un arxiu `SKILL.md`. Exemples d'aquesta carpeta, 
 └── commit-message/SKILL.md   format dels missatges de commit
 ```
 
-Una skill pot tenir: objectiu, quan es fa servir, procediment i resultat esperat. Les tres d'exemple segueixen aquest esquema.
+El `SKILL.md` comença amb la capçalera i continua amb el contingut en Markdown:
 
-```yaml
+```markdown
 ---
 name: static-web
 description: Rules for small static websites in the webs/ folder (plain HTML, CSS and JavaScript, no build step). Use it when creating, modifying or reviewing a page in webs/.
 ---
+
+## Rules
+- Plain HTML, CSS and JavaScript: no frameworks, no build step.
+- …
 ```
+
+Al cos s'hi espera: l'objectiu, quan es fa servir, el procediment o les normes, i el resultat esperat. Les tres d'exemple segueixen aquest esquema.
 
 L'identificador de la skill és el **nom de la carpeta** (en minúscules i guions); `name` només és l'etiqueta que es mostra, i convé que sigui igual. L'atribut imprescindible és `description`: sense ella, la skill no s'anuncia al model. La `description` és l'única part que l'agent veu abans de carregar la skill: ha de dir **de què tracta i quan s'ha de fer servir**.
 
-Relació agent ↔ skill: l'agent diu *quan* cal la skill, i els permisos limiten *quines* pot carregar. A [`code_reviewer`](.agents/agents/code_reviewer.md):
+### Relació agent ↔ skill
+
+El subagent [`code_reviewer`](.agents/agents/code_reviewer.md) fa les dues coses que lliguen un agent amb una skill. A la capçalera, els permisos limiten *quines* skills pot carregar:
 
 ```yaml
 permissions:
@@ -261,6 +285,8 @@ permissions:
     effect: allow
 ```
 
+I al cos, les instruccions diuen *quan* les ha de carregar. `code-review` és la carpeta de la skill: `.agents/skills/code-review/SKILL.md`.
+
 ```text
 - Load the `code-review` skill and follow its checklist.
 - If the change touches HTML, CSS or JavaScript, also load the `static-web` skill and check its rules.
@@ -272,7 +298,11 @@ Altres idees: `localstorage-review`, `responsive-layout`, `form-validation`, `js
 
 ## 6. Commands (`.agents/commands/`)
 
-Ordres que l'usuari executa amb `/nom` i que encapsulen un procediment repetit. El nom de l'arxiu és el nom de la comanda. Exemples d'aquesta carpeta, a [`.agents/commands/`](.agents/commands/):
+Una comanda és un **prompt desat**: un procediment que es repeteix igual cada vegada i que l'usuari executa amb `/nom`. Cada comanda és un arxiu Markdown a `.agents/commands/`, i el nom de l'arxiu és el nom de la comanda: `review.md` és `/review`.
+
+La diferència amb una skill és qui la posa en marxa: una comanda l'executa **l'usuari**; una skill la carrega **un agent**.
+
+Exemples d'aquesta carpeta, a [`.agents/commands/`](.agents/commands/):
 
 | Comanda | Què fa | Agent |
 |---|---|---|
@@ -299,7 +329,7 @@ Diff:
 !`git diff HEAD`
 ```
 
-Atribut obligatori: `description`. `agent` és opcional: si no s'indica, la comanda s'executa amb l'agent actual; si és un subagent, s'executa en una sessió filla, en segon pla (`subagent: true` ho força, encara que l'agent sigui primari). El cos de l'arxiu és el prompt que s'envia, i pot fer servir:
+L'arxiu té la mateixa estructura que un agent: capçalera YAML i cos. Atribut recomanat: `description` (és el text que surt a la llista de comandes). `agent` és opcional: si no s'indica, la comanda s'executa amb l'agent actual; si és un subagent, s'executa en una sessió filla, en segon pla (`subagent: true` ho força, encara que l'agent sigui primari). El cos de l'arxiu és el prompt que s'envia, i pot fer servir:
 
 | Marca | Què fa | Exemple |
 |---|---|---|
@@ -309,7 +339,34 @@ Atribut obligatori: `description`. `agent` és opcional: si no s'indica, la coma
 
 Amb `` !`git diff HEAD` `` el revisor rep el diff ja fet, i per això pot treballar sense permís de `shell`. `git diff` no mostra els arxius nous que encara no són a git: per això la comanda també enganxa la llista de `git status`, amb `--untracked-files=all`, i el revisor els llegeix amb `read`. Dins d'una comanda desada, `@arxiu` no s'expandeix: és text normal. Si cal el contingut d'un arxiu, demana a l'agent que el llegeixi o enganxa'l amb `` !`cat arxiu` ``.
 
-Cadena completa:
+### Com es fan servir
+
+**Dins d'OpenCode.** Escriu `/` i tria la comanda de la llista; el que escrius a continuació són els arguments:
+
+```text
+/review
+/explain com es desen les notes
+/commit
+```
+
+**Des del terminal.** `opencode run` (sessió 01, apartat 16) no executa comandes `/nom`: envia el text tal com l'escrius, sense expandir-lo (comprovat amb OpenCode 2.2.7). Per fer servir una comanda en un script, adjunta-li l'arxiu:
+
+```bash
+opencode run --file .agents/commands/review.md "Segueix les instruccions de l'arxiu adjunt"
+```
+
+Així l'agent rep el text de la comanda, però les marques `$ARGUMENTS` i `` !`ordre` `` no s'expandeixen. A la sessió 07 farem servir aquesta manera de treballar per a les tasques programades.
+
+### La comanda `/review`
+
+Revisa els canvis que encara no tenen commit. Es pot escriure sola o seguida d'un text en llenguatge natural que diu en què s'ha de fixar el revisor; la comanda l'afegeix al prompt amb `$ARGUMENTS`:
+
+```text
+/review
+/review fixa't sobretot en l'accessibilitat
+```
+
+La cadena completa del que passa:
 
 ```mermaid
 flowchart LR
@@ -321,51 +378,42 @@ flowchart LR
 
 Altres idees: `/review-current-task`, `/check-harness`, `/generate-tasks`, `/verify-app`, `/update-readme`.
 
-## 7. Eines pròpies (`.agents/plugins/`)
+### La comanda `/implement`
 
-Eines pròpies que l'agent pot cridar com qualsevol altra eina. A OpenCode 2 les registra un **plugin**: un arxiu **TypeScript o JavaScript** dins de `.agents/plugins/` (OpenCode el veu a `.opencode/plugins/` i el carrega sol). El plugin defineix cada eina amb un nom, una descripció, l'esquema dels arguments (JSON Schema, com a la sessió 03) i una funció `execute`.
+`/implement` és la comanda que ho recull tot. Després de la comanda s'escriu la petició en llenguatge natural: què s'ha d'implementar.
 
 ```text
-.agents/plugins/
-├── validate-json.ts     valida arxius .json
-└── code-stats.ts
+/implement Afegeix un mode fosc a clock.html
 ```
 
-```ts
-import { Plugin } from "@opencode/plugin"
-import { readFile } from "node:fs/promises"
+S'executa amb el `coordinator` (agent primari), que planifica i delega: l'`implementer` fa el canvi carregant la skill `static-web`, i el `code_reviewer` el revisa amb `code-review`. Si el revisor troba problemes, el `coordinator` els torna a l'`implementer`. La veurem en marxa a la secció 10.
 
-export default Plugin.define({
-  id: "validate-json",
-  async setup(ctx) {
-    await ctx.tool.transform((editor) => {
-      editor.add({
-        name: "validate_json",
-        description: "Validate that a JSON file parses correctly",
-        input: {
-          type: "object",
-          properties: { path: { type: "string", description: "Path to the JSON file" } },
-          required: ["path"],
-          additionalProperties: false,
-        },
-        async execute(input) {
-          const { path } = input as { path: string }
-          JSON.parse(await readFile(path, "utf8"))
-          return { content: `${path} is valid JSON` }
-        },
-      })
-    })
-  },
-})
-```
+## 7. Eines i MCP
 
-> A OpenCode 1 les eines pròpies eren arxius a `.opencode/tools/` fets amb el helper `tool()` de `@opencode-ai/plugin`. Aquell format no funciona a OpenCode 2: cal passar-les a un plugin com el de dalt.
+### Eines
 
-Un script qualsevol (`scripts/check.sh`) no es registra com a eina: l'agent el pot executar amb `shell`, però llavors depèn dels permisos de `shell`.
+Una **eina** és una acció que el model pot cridar: llegir un arxiu, executar una ordre, obrir una pàgina.
 
-Idees: `validate-tasks-json`, `html-checker`, `css-stats`, `link-checker`, `file-size-checker`.
+- **Integrades.** OpenCode ja en porta: `read`, `edit`, `shell`, `webfetch`… Són les que surten a `action` als permisos.
+- **Pròpies.** N'hi podem afegir amb petits programes en TypeScript o JavaScript a `.agents/plugins/`. Un exemple complet és a [`assets/plugin-validate-json.ts`](assets/plugin-validate-json.ts).
 
-Per a eines més complexes o que s'han de poder fer servir des d'altres agents, millor un **MCP** (sessió 04).
+**Les eines no són compatibles entre programes.** OpenCode, Claude Code o Codex defineixen les eines cadascun a la seva manera, i les d'un no serveixen per a un altre. Per això no hi entrem en detall: al curs en farem servir molt poques de pròpies.
+
+### MCP
+
+**MCP** (*Model Context Protocol*) és un protocol comú per oferir eines a qualsevol programa d'arnès. Resol justament el problema anterior:
+
+- **És compatible entre programes.** El mateix servidor MCP serveix per a OpenCode, Claude Code o Codex.
+- **Són servidors.** Un MCP és un programa que s'engega al nostre sistema (o en un servei a internet) i ofereix les seves eines a l'agent que s'hi connecta.
+- **Molts ja estan fets.** GitHub, Playwright (navegador), Google Sheets… Només cal connectar-los.
+
+Els servidors es connecten a `opencode.json`, i el codi d'un MCP propi es guarda a `.agents/mcp/`. Hi dedicarem tota la sessió 04: instal·lació, tokens, els MCP de GitHub i Playwright, i un MCP propi (`task-contract`).
+
+| | Eina pròpia | MCP |
+|---|---|---|
+| Què és | Un arxiu petit | Un servidor |
+| Qui el pot fer servir | Només OpenCode | Qualsevol programa d'arnès |
+| Quan | Una comprovació concreta del projecte | Un servei que ja existeix fet, o que han de compartir diversos programes |
 
 ## 8. Resum de les peces
 
@@ -375,11 +423,12 @@ Per a eines més complexes o que s'han de poder fer servir des d'altres agents, 
 | agent | L'usuari (MAJ + TAB) o un altre agent | Quan cal un rol concret |
 | skill | Un agent | Quan la tasca toca aquell camp |
 | command | L'usuari (`/nom`) | Procediments repetits |
-| tool / MCP | Un agent | Accions concretes i verificables |
+| eina pròpia | Un agent | Comprovacions petites del projecte |
+| MCP | Un agent | Serveis externs o compartits (sessió 04) |
 
-## 9. Compartir l'arnès amb altres eines (`.agents/`)
+## 9. Compartir l'arnès amb altres programes (`.agents/`)
 
-Si fas servir més d'un agent (OpenCode, Claude Code, Codex…), no vols mantenir dues còpies de les mateixes instruccions. `.agents/` és una carpeta neutra, no lligada a cap eina, on es poden guardar les peces comunes.
+Si fas servir més d'un agent (OpenCode, Claude Code, Codex…), no vols mantenir dues còpies de les mateixes instruccions. `.agents/` és una carpeta neutra, no lligada a cap programa, on es poden guardar les peces comunes.
 
 ### Què llegeix OpenCode sense fer res
 
@@ -392,11 +441,14 @@ Si fas servir més d'un agent (OpenCode, Claude Code, Codex…), no vols manteni
 | Plugins (eines pròpies) | Només `.opencode/plugins/` | Sí (i només els entén OpenCode) |
 | MCPs, `opencode.json` | `opencode.json` a l'arrel | No: són configuració pròpia d'OpenCode |
 
-Proposta del curs: **tot l'arnès viu a `.agents/`** (agents, commands, skills, plugins) i `.opencode` és només un **enllaç simbòlic** a `.agents`. Així hi ha una sola còpia, OpenCode la veu com a `.opencode/` i les altres eines la troben a `.agents/`.
+Proposta del curs: **tot l'arnès viu a `.agents/`** (agents, commands, skills, plugins) i `.opencode` és només un **enllaç simbòlic** a `.agents`. Així hi ha una sola còpia, OpenCode la veu com a `.opencode/` i els altres programes la troben a `.agents/`.
+
+Amb les instruccions passa el mateix: OpenCode llegeix `AGENTS.md` i Claude Code llegeix `CLAUDE.md`. En lloc de mantenir dos arxius, `CLAUDE.md` és un **enllaç simbòlic** a `AGENTS.md`.
 
 ```text
 projecte/
 ├── AGENTS.md
+├── CLAUDE.md → AGENTS.md ← enllaç
 ├── opencode.json
 ├── .agents/            ← carpeta real
 │   ├── agents/
@@ -415,7 +467,8 @@ Executa-ho des de l'arrel del projecte. Si un projecte ja té un `.opencode/` re
 ```bash
 mv .opencode .agents          # si ja existeix .opencode/; si no: mkdir .agents
 ln -s .agents .opencode
-ls -l                         # ha de mostrar: .opencode -> .agents
+ln -s AGENTS.md CLAUDE.md     # quan ja existeixi AGENTS.md
+ls -l                         # ha de mostrar: .opencode -> .agents i CLAUDE.md -> AGENTS.md
 ```
 
 L'ordre és `ln -s DESTÍ NOM_DE_L_ENLLAÇ`: primer la carpeta real, després el nom de l'enllaç. La ruta del destí és relativa a la carpeta on es crea l'enllaç; com que totes dues són a l'arrel, n'hi ha prou amb `.agents`, i l'enllaç continua funcionant si mous o clones el projecte.
@@ -425,7 +478,8 @@ L'ordre és `ln -s DESTÍ NOM_DE_L_ENLLAÇ`: primer la carpeta real, després el
 ```powershell
 Rename-Item .opencode .agents          # si ja existeix .opencode\; si no: New-Item -ItemType Directory .agents
 cmd /c mklink /D .opencode .agents
-Get-Item .opencode | Select-Object LinkType, Target
+cmd /c mklink CLAUDE.md AGENTS.md      # sense /D: és un arxiu, no una carpeta
+Get-Item .opencode, CLAUDE.md | Select-Object Name, LinkType, Target
 ```
 
 Fem servir `mklink` (a través de `cmd /c`) perquè desa la ruta relativa tal com l'escrius, igual que `ln -s`. Amb `New-Item -ItemType SymbolicLink`, Windows PowerShell 5.1 resol la ruta relativa respecte a la carpeta actual i la desa com a absoluta.
@@ -441,13 +495,13 @@ A Windows, crear enllaços simbòlics necessita el **mode de desenvolupador** ac
 
 ### Què no és fiable
 
-- **El format dels agents no és el mateix a totes les eines.** A OpenCode la capçalera fa servir `mode`, `permissions` i `model` amb noms de proveïdor d'OpenCode; Claude Code, per exemple, fa servir `tools` i altres noms de model. Un agent compartit pot funcionar a una eina i a l'altra perdre els permisos sense avisar. Comparteix agents només si fas servir els camps comuns (`description` i el text de les instruccions) i deixa els permisos a cada eina.
-- **Els commands** tenen el mateix problema: `agent`, `subagent` o els arguments (`$ARGUMENTS`) no s'interpreten igual a totes les eines.
+- **El format dels agents no és el mateix a tots els programes.** A OpenCode la capçalera fa servir `mode`, `permissions` i `model` amb noms de proveïdor d'OpenCode; Claude Code, per exemple, fa servir `tools` i altres noms de model. Un agent compartit pot funcionar en un programa i en un altre perdre els permisos sense avisar. Comparteix agents només si fas servir els camps comuns (`description` i el text de les instruccions) i deixa els permisos a cada programa.
+- **Els commands** tenen el mateix problema: `agent`, `subagent` o els arguments (`$ARGUMENTS`) no s'interpreten igual a tots els programes.
 - **Els enllaços simbòlics no estan documentats a OpenCode.** Avui funcionen perquè el sistema operatiu els resol, però no hi ha cap garantia. Si un agent o una skill no apareix, comprova primer l'enllaç (`ls -l` o `Get-Item`).
 - **Cada skill es troba dues vegades.** OpenCode busca skills a `.opencode/skills/` i també a `.agents/skills/`, i amb l'enllaç són la mateixa carpeta. Són el mateix arxiu, de manera que el contingut no pot ser diferent, però no està documentat si OpenCode les compta un cop o dues. Si veus una skill repetida o un avís de nom duplicat, és per això.
 - **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (secció 7), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 04 també viu aquí (`.agents/mcp/task-contract/`).
-- **Les altres eines veuen agents amb format d'OpenCode.** Vegeu el primer punt: és el preu de tenir una sola carpeta.
-- **`CLAUDE.md` no es llegeix.** OpenCode 1 el feia servir si no hi havia `AGENTS.md`; OpenCode 2 només llegeix `AGENTS.md`. Posa-hi les instruccions comunes i no esperis que es combinin amb les d'un altre arxiu.
+- **Els altres programes veuen agents amb format d'OpenCode.** Vegeu el primer punt: és el preu de tenir una sola carpeta.
+- **OpenCode no llegeix `CLAUDE.md`.** OpenCode 1 el feia servir si no hi havia `AGENTS.md`; OpenCode 2 només llegeix `AGENTS.md`. Per això l'arxiu real és `AGENTS.md` i `CLAUDE.md` n'és l'enllaç, i no al revés. Posa les instruccions comunes a `AGENTS.md` i no esperis que es combinin amb les d'un altre arxiu.
 
 ---
 
@@ -455,37 +509,35 @@ A Windows, crear enllaços simbòlics necessita el **mode de desenvolupador** ac
 
 Fins ara hem vist les peces per separat. Ara les fem treballar juntes en un projecte real: demanem una web i observem com el `coordinator` delega, com els subagents carreguen skills i com el revisor torna el canvi si no és correcte.
 
-Aquest repositori és el mateix que farem servir a la pràctica (secció 11).
-
 > **Quin repositori?** En aquesta sessió en fas servir dos, i no es barregen mai:
 >
 > | Repositori | Què hi va |
 > |---|---|
-> | `ia-02-harness-sdd` (nou) | L'exemple (secció 10) i la pràctica de la calculadora de notes (secció 11) |
-> | `lliuraments` (el de la T1) | La tasca T2 |
+> | `ia-02-harness-sdd` (nou) | Només l'exemple del rellotge (secció 10) |
+> | `lliuraments` (el de la T1) | La tasca T2 (secció 11): l'arnès del projecte del curs |
 >
 > Obre sempre OpenCode dins de la carpeta del repositori on vols treballar.
 
 ### Pas 1 · Repositori nou i buit
 
-Crea a GitHub un repositori nou i buit `ia-02-harness-sdd`, clona'l i obre OpenCode **dins de la carpeta del repositori** (`cd ia-02-harness-sdd` i `opencode`), com a la sessió 01 (apartat 17). Tot el que fem a partir d'ara (l'exemple i la pràctica) s'executa en aquesta carpeta. Demana a l'agent el `.gitignore` amb el mateix prompt de la sessió 01.
+Crea a GitHub un repositori nou i buit `ia-02-harness-sdd`, clona'l i obre OpenCode **dins de la carpeta del repositori** (`cd ia-02-harness-sdd` i `opencode`), com a la sessió 01 (apartat 17). L'exemple s'executa en aquesta carpeta. Demana a l'agent el `.gitignore` amb el mateix prompt de la sessió 01.
 
 ### Pas 2 · Copia l'arnès d'exemple
 
-Copia la carpeta [`.agents/`](.agents/) del material del curs a l'arrel del repositori i crea l'enllaç (secció 9):
+L'arnès d'exemple és la carpeta [`teoria/.agents`](.agents/) del repositori del curs (la que hi ha al costat d'aquests apunts, no cap altra). Copia-la a l'arrel del teu repositori i crea l'enllaç (secció 9):
 
 ```bash
-cp -R <material-del-curs>/.agents .
+cp -R <repositori-del-curs>/teoria/.agents .
 ln -s .agents .opencode
 ```
 
-A PowerShell: `Copy-Item -Recurse <material-del-curs>\.agents .` i `cmd /c mklink /D .opencode .agents`.
+A PowerShell: `Copy-Item -Recurse <repositori-del-curs>\teoria\.agents .` i `cmd /c mklink /D .opencode .agents`.
 
 Surt d'OpenCode i torna-hi a entrar perquè carregui l'arnès. Amb MAJ + TAB hauria d'aparèixer l'agent `coordinator`; escrivint `/` hi ha d'haver `/implement`, `/review`, `/explain` i `/commit`.
 
 ### Pas 3 · Demana una implementació
 
-Executa aquest prompt a OpenCode dins del projecte (`ia-02-harness-sdd`). El tens també a [prompts-02-harness.md](assets/prompts-02-harness.md):
+Escriu `/implement` i, a continuació, la petició: el prompt del rellotge suís. Fes-ho a OpenCode, dins del projecte (`ia-02-harness-sdd`). El tens sencer, a punt per copiar, a [prompts-02-harness.md](assets/prompts-02-harness.md):
 ```text
 /implement Crea un fitxer nou anomenat clock.html a la carpeta webs que mostri un rellotge analògic circular, dibuixat en un canvas i actualitzat cada segon. Ha de semblar un rellotge de les estacions de tren suïsses: busca a internet com són. Escriu el codi, els noms i els comentaris en anglès.
 ```
@@ -523,9 +575,9 @@ Obre `webs/clock.html` al navegador. Compara-ho amb el resultat de la sessió 01
 2. `/commit`: proposa un missatge seguint la skill `commit-message` i el mostra abans de fer el commit.
 3. Demana el push a `main`.
 
-## 11. Pràctica: arnès SDD mínim
+## 11. Tasca T2: arnès SDD a «Lliuraments»
 
-**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió construïm l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 07 farem que treballi sol, amb les tasques en fitxers Markdown (`tasks/T*.md`).
+**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió es munta l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 07 farem que treballi sol, amb les tasques en fitxers Markdown (`tasks/T*.md`).
 
 ```mermaid
 flowchart LR
@@ -536,212 +588,38 @@ flowchart LR
   R -->|falla| F["Queda pending<br/>+ informe"]
 ```
 
-### Què desenvoluparem
+### La pràctica és la tasca
 
-**L'app:** una calculadora de notes web (`webs/grades.html` i `webs/grades.js`). L'usuari afegeix assignatures amb una nota de 0 a 10, veu la llista, la mitjana amb un decimal i si aprova (Aprovat o Suspès), i les notes es desen a `localStorage`.
+En aquesta sessió no hi ha una pràctica a part: l'activitat és la **T2**, i es fa directament al repositori `lliuraments`, el del projecte del curs. Cada alumne munta de zero l'arnès del seu projecte, peça a peça, amb un prompt per a cada una. El docent va marcant el ritme i resol dubtes, però no la fa per ells.
 
-**Com s'organitza:** l'app no la programes tu. Tu prepares l'arnès i els agents fan l'app, tasca a tasca, tot al repositori `ia-02-harness-sdd`.
+👉 Tots els passos i els prompts són a l'enunciat: [enunciats/02 - Tasca T2.md](../enunciats/02%20-%20Tasca%20T2.md).
 
-| Quan | Passos | Què fas |
+| Quan | Passos | Què es fa |
 |---|---|---|
-| A classe, primer bloc (60 min) | 0–5 | Muntes l'arnès SDD: estructura, agents, `/next-task`, skills i `AGENTS.md` |
-| A classe, segon bloc (25 min) | 6–8 | Hi afegeixes la validació amb `npm test`, crees les 5 tasques amb un prompt i executes `/next-task` un cop (T01). La resta de tasques són opcionals |
+| Primer bloc (80 min) | 1–7 | L'arnès: enllaç `.opencode`, estructura, agents, `/next-task`, skills, validació amb `npm test` i `AGENTS.md` |
+| Segon bloc (35 min) | 8–10 | Les tres tasques a `docs/tasks.json`, una execució de `/next-task` (la T01), i commit amb l'etiqueta `t2` |
 
-> 📋 **Tots els prompts, a punt per copiar:** [prompts-02-harness.md](assets/prompts-02-harness.md). Hi ha els de l'exemple, els passos 1–8 i la T2 ja adaptada.
+El que es munta aquí no és un exercici que es llença: les tasques següents el fan créixer. La T4 hi afegeix els MCP i Playwright, la T7 una segona comanda amb tasques en Markdown, i la T8 el fa servir per comparar models.
 
-> **Els prompts s'executen a OpenCode, dins el projecte.** Els blocs `text` dels passos 1–7 són prompts: copia'ls i enganxa'ls a OpenCode, obert a la carpeta del repositori `ia-02-harness-sdd`. No són ordres del terminal ni s'enganxen a un xat web: és l'agent d'OpenCode qui crea i modifica els arxius del projecte on l'has obert.
->
-> ```bash
-> cd ia-02-harness-sdd
-> opencode
-> ```
->
-> Només les ordres dels blocs `bash` i `powershell` (com les del pas 0) s'executen al terminal.
+### Revisar no és validar
 
-### Pas 0 · El repositori de l'exemple (`ia-02-harness-sdd`), sense l'arnès d'exemple
-
-Continua al repositori `ia-02-harness-sdd` de la secció 10. L'arnès SDD el construeixes tu des de zero, així que buida la carpeta `.agents/` (l'arnès d'exemple el tens al material del curs i a l'historial de git). L'enllaç `.opencode` es queda i continua apuntant a `.agents/`, de manera que no cal tornar-lo a crear. El rellotge de `webs/` també es queda:
-
-A Linux/MacOS:
-```bash
-rm -r .agents/*
-```
-
-A Windows Powershell:
-```powershell
-Remove-Item -Recurse .agents\*
-```
-
-Surt d'OpenCode i torna-hi a entrar: si no, continua tenint carregats els agents i les comandes de l'arnès d'exemple.
-
-### Pas 1 · Estructura
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Aquest repositori encara no té cap arnès d'OpenCode. Crea un arnès bàsic d'OpenCode amb aquestes carpetes buides, cadascuna amb un fitxer .gitkeep perquè git les conservi:
-./.agents/agents
-./.agents/commands
-./.agents/skills
-./.agents/plugins
-./docs
-./webs
-```
-
-L'enllaç `.opencode` ja hi és des del pas 0: comprova amb `ls -l` o `Get-Item .opencode` que apunta a `.agents`. Si no hi és, crea'l tu mateix (secció 9): `ln -s .agents .opencode` a Linux/macOS o `cmd /c mklink /D .opencode .agents` a PowerShell de Windows. Sense l'enllaç, OpenCode no veu els agents ni les comandes.
-
-### Pas 2 · Agents
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea tres fitxers d'agent per a aquest projecte de Spec Driven Development: .agents/agents/orchestrator.md, .agents/agents/programmer.md i .agents/agents/reviewer.md.
-L'orchestrator ha de llegir docs/tasks.json, trobar la primera tasca pendent, demanar al programmer que la implementi, demanar al reviewer que la verifiqui, i només marcar-la com a feta quan tots els criteris d'acceptació es compleixin.
-El programmer ha d'implementar només la tasca actual, fer canvis petits, no fer servir dependències i informar dels fitxers que ha canviat.
-El reviewer ha de revisar els fitxers canviats, verificar els criteris d'acceptació, comprovar que el projecte continua funcionant, comprovar l'accessibilitat bàsica i informar de si la tasca es pot marcar com a feta.
-Cada fitxer ha de tenir una capçalera d'OpenCode 2 amb description, mode i permissions: l'orchestrator té mode primary; el programmer i el reviewer, mode subagent. permissions és una llista de regles amb action, resource i effect (allow, ask o deny); les accions són read, grep, glob, edit, shell, subagent i skill. No facis servir el format antic (permission, bash, task, tools). Guanya l'última regla que coincideix: posa primer la regla que ho denega tot (action "*", resource "*", effect deny) i després el que cada agent sí que pot fer. Si cal, busca a la documentació d'OpenCode 2.
-Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
-Encara no implementis l'app web. Crea només el flux d'agents.
-```
-
-Comprova les capçaleres: han de fer servir `permissions` (no `permission`), i el `reviewer` no ha de tenir cap regla que li permeti `edit`.
-
-### Pas 3 · Comanda `/next-task`
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea només aquest fitxer: .agents/commands/next-task.md, amb agent: orchestrator a la capçalera.
-Quan s'executa /next-task, l'orchestrator coordina el flux, delega la implementació al programmer i la verificació al reviewer, i és l'únic rol que pot actualitzar docs/tasks.json.
-Flux:
-- Llegeix docs/tasks.json i troba la primera tasca amb "status": "pending". Si no n'hi ha cap, informa'n i atura't.
-- Passa al programmer només el títol i els criteris d'acceptació d'aquesta tasca.
-- No et saltis tasques i no implementis més d'una tasca. Fes canvis petits.
-- Passa la tasca i els fitxers canviats al reviewer, que verifica cada criteri d'acceptació.
-- Si es compleixen tots els criteris, canvia només l'estat d'aquesta tasca a "done". Si no, deixa-la "pending" i informa del que falta.
-Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
-Ara no implementis cap tasca del projecte.
-```
-
-Valida que la capçalera és correcta:
-
-```yaml
----
-description: Find the first pending task in docs/tasks.json, implement it, verify every acceptance criterion, and mark it done or keep it pending.
-agent: orchestrator
----
-```
-
-### Pas 4 · Skills
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea una skill nova d'OpenCode anomenada project-design a .agents/skills/project-design/SKILL.md.
-Serveix per millorar el disseny visual d'interfícies i pàgines. L'agent ha de crear una interfície neta, minimalista i fàcil d'usar:
-disseny senzill, espaiat suficient, mides de lletra llegibles, botons fàcils de veure i de clicar, colors coherents.
-Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
-Crea només el fitxer de la skill. No modifiquis el codi de l'app.
-```
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea una skill nova d'OpenCode anomenada code-review a .agents/skills/code-review/SKILL.md.
-Serveix per revisar canvis de codi en una app web estàtica senzilla a webs/, feta amb HTML, CSS i JavaScript. Ha de comprovar:
-els criteris d'acceptació de la tasca actual, que les funcionalitats existents no s'han trencat, que l'HTML, el CSS i el JS són senzills i llegibles, i que localStorage es fa servir de manera segura. Ha d'evitar refactoritzacions grans i preferir correccions petites i concretes.
-Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
-Crea només el fitxer de la skill. No modifiquis el codi de l'app.
-```
-
-Compara el resultat amb la skill d'exemple del material del curs [`.agents/skills/code-review/SKILL.md`](.agents/skills/code-review/SKILL.md): té objectiu, quan es fa servir, procediment i resultat?
-
-Després, executa aquest prompt a OpenCode dins del projecte:
-```text
-Llegeix la carpeta de skills i explica als agents com fer-les servir. Assegura't que cada agent sap quina skill ha de fer servir. Escriu en anglès el que afegeixis als fitxers dels agents. No creïs skills noves.
-```
-
-### Pas 5 · `AGENTS.md`
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea AGENTS.md documentant l'arnès d'OpenCode d'aquest projecte.
-Deixa clar que el flux de tasques només s'executa quan faig servir /next-task o demano explícitament continuar el desenvolupament de tasques. Amb els prompts normals (salutacions, preguntes, depuració) respon amb normalitat i no toquis docs/tasks.json.
-Inclou-hi:
-- docs/tasks.json és la font de veritat de les tasques.
-- /next-task tria la primera tasca pendent, implementa només aquesta tasca, verifica els criteris d'acceptació i la marca com a feta només si tots es compleixen.
-- l'orchestrator coordina, el programmer implementa i el reviewer verifica.
-- Skills disponibles: project-design, code-review.
-Escriu AGENTS.md en anglès.
-Ara no implementis l'aplicació.
-```
-
-### Pas 6 · Validació real
-
-> Els passos 6–8 són el segon bloc de la pràctica a classe (25 min). La T2 repeteix el mateix flux al projecte «Lliuraments».
-
-> **On s'executa OpenCode:** sempre a la carpeta del repositori `ia-02-harness-sdd`. L'agent crea i modifica els arxius de la carpeta on l'has obert, així que abans de cada prompt comprova que hi ets:
->
-> ```bash
-> cd ia-02-harness-sdd
-> opencode
-> ```
-
-Sense proves, el reviewer només pot *revisar* el codi: no el pot *validar*. Abans de crear les tasques, preparem l'arnès perquè cada tasca es pugui comprovar amb tests.
+Sense proves, el reviewer només pot *revisar* el codi: llegir-lo i dir si és coherent. No el pot *validar*. Per això, abans de crear les tasques, l'arnès es prepara perquè cada tasca es pugui comprovar amb proves automàtiques: la lògica de l'app són funcions pures a `webs/lliuraments.js`, les proves són a `tests/lliuraments.test.mjs`, i una tasca només és `done` si `npm test` passa.
 
 > **Per què `npm test`?** No cal instal·lar res: el *test runner* `node:test` ja ve amb Node. El `package.json` no té dependències, només defineix `"test": "node --test"`. Així `npm test` és sempre la mateixa ordre, la que executa el reviewer i la que farem servir als projectes següents.
 
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Actualitza l'arnès perquè cada tasca es pugui validar, no només revisar:
-- El programmer manté la lògica de l'app com a funcions pures a webs/grades.js (un mòdul ES), separada del codi del DOM, i afegeix tests a tests/grades.test.mjs amb node:test i node:assert. La lògica que fa servir localStorage el rep com a paràmetre, perquè els tests puguin passar-ne un de fals.
-- Afegeix un package.json mínim sense dependències, amb "type": "module" i l'script "test": "node --test".
-- El reviewer pot executar npm test (regla amb action shell, resource "npm test *" i effect allow), n'ha d'incloure la sortida a l'informe, i una tasca només és "done" si els tests passen.
-- Afegeix a AGENTS.md una secció "Validation" amb aquestes regles.
-Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
-Ara no implementis cap funcionalitat de l'app.
-```
+L'enunciat explica què són Node, `package.json` i les proves per a qui no hi hagi treballat mai.
 
-Comprova que el `reviewer` continua sense poder editar i que ara pot executar `npm test`.
+### Les tasques
 
-### Pas 7 · Les tasques, amb un prompt
+L'app es divideix en tasques petites, cadascuna amb una funció que es pot provar. Així cada `/next-task` té un criteri clar: `npm test` passa i inclou la prova de la funció.
 
-L'app de la pràctica és una **calculadora de notes** (`webs/grades.html`): l'alumne afegeix assignatures amb una nota de 0 a 10 i veu la llista, la mitjana i si aprova. Es pot dividir en cinc tasques petites, cadascuna amb una funció que es pot provar:
-
-| Tasca | Què fa | Funció amb test |
+| Tasca | Què fa | Funció amb prova |
 |---|---|---|
-| T01 | Formulari (assignatura, nota, botó *Afegeix*) i llista de notes | `addGrade(list, subject, grade)` |
-| T02 | Només accepta notes de 0 a 10 i mostra un error si no | `isValidGrade(value)` |
-| T03 | Mostra la mitjana amb un decimal | `average(list)` |
-| T04 | Mostra *Aprovat* si la mitjana és 5 o més, i *Suspès* si no | `result(avg)` |
-| T05 | Desa les notes a `localStorage` i les recupera en recarregar | `saveGrades(storage, list)`, `loadGrades(storage)` |
+| T01 | Llista de pràctiques ordenada per data límit | `sortByDueDate(practices)` |
+| T02 | Per a cada pràctica, taula d'alumnes amb l'estat: lliurat, tard o pendent | `isLate(date, dueDate)` |
+| T03 | Resum per alumne: quantes en té de lliurades, tard i pendents | `summary(student, practices, deliveries)` |
 
-`docs/tasks.json` encara no existeix: el crea l'agent amb aquest prompt.
-
-Executa aquest prompt a OpenCode dins del projecte:
-```text
-Crea docs/tasks.json per a aquest projecte de Spec Driven Development: un array JSON on cada tasca té id, title, status i acceptance (una llista de comprovacions que es poden verificar).
-L'app és una calculadora de notes: webs/grades.html i webs/grades.js, HTML, CSS i JavaScript sense backend ni dependències. L'usuari afegeix assignatures amb una nota de 0 a 10 i veu la llista i la mitjana.
-Crea exactament aquestes cinc tasques, en aquest ordre, totes amb status "pending":
-T01 Pàgina amb un formulari (assignatura, nota, botó Afegeix) i la llista de notes. Funció addGrade(list, subject, grade).
-T02 Rebutja les notes que no siguin números de 0 a 10 i mostra un missatge d'error. Funció isValidGrade(value).
-T03 Mostra la mitjana amb un decimal. Funció average(list).
-T04 Mostra "Aprovat" si la mitjana és 5 o més, i "Suspès" si no. Funció result(avg).
-T05 Desa les notes a localStorage i les recupera en recarregar. Funcions saveGrades(storage, list) i loadGrades(storage).
-Cada tasca ha d'incloure el criteri "npm test passes and includes a test for <its function>".
-Escriu els títols i els criteris en anglès, excepte els textos "Aprovat" i "Suspès", que són els que veu l'usuari.
-Ara no implementis l'app.
-```
-
-Obre `docs/tasks.json` i comprova que hi ha les cinc tasques `pending`, cadascuna amb criteris que es poden comprovar.
-
-### Pas 8 · Executar
-
-1. Surt d'OpenCode i torna-hi a entrar perquè carregui l'arnès actualitzat.
-2. Executa `/next-task`: l'orchestrator ha de triar la T01 i delegar-la al programmer i al reviewer.
-3. Comprova `docs/tasks.json`: la T01 ha passat a `done`? L'informe del reviewer inclou la sortida de `npm test`?
-4. Opcional: repeteix `/next-task` fins que les cinc tasques siguin `done`. A la sessió 07 automatitzarem aquest bucle. Per veure l'app, serveix el projecte per HTTP: en un altre terminal, des de `ia-02-harness-sdd`, executa `npx serve .` i obre `http://localhost:3000/webs/grades.html`. Com que `grades.js` és un mòdul ES, obrir l'HTML amb doble clic (`file://`) no funciona.
-5. Si una tasca queda `pending`, llegeix l'informe del reviewer i decideix si cal corregir la tasca o l'arnès.
-6. Demana a l'agent el commit i el push a `main`. Lliura l'enllaç al repositori `ia-02-harness-sdd`.
-
-## Tasca de la sessió · Projecte «Lliuraments» (T2)
-
-L'enunciat de la T2 és a [enunciats/02 - Tasca T2.md](../enunciats/02%20-%20Tasca%20T2.md).
+A classe només s'executa `/next-task` un cop, per fer la T01. La T02 i la T03 són l'ampliació.
 
 ## Resum
 

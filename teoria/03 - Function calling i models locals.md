@@ -9,10 +9,9 @@
 |---|---|
 | Explicació · part A: function calling (§1–8) | 30 min |
 | Explicació · part B: models locals (§9) | 10 min |
-| Activitat · pràctica 1: eina CMD (`app/`), passos 1–8 | 60 min |
-| Activitat · l'eina CMD amb Ollama (part B) | 15 min |
-| Activitat · tasca T3 | 25 min |
-| **Total a classe** | **2 h 20 min** (40 min d'explicació i 1 h 40 min d'activitat) |
+| Guiat · demostració del docent: una eina CMD ja feta, pregunta a pregunta, llegint els logs | 15 min |
+| Activitat · tasca T3, cada alumne pel seu compte: l'eina `cli/` de `lliuraments`, amb el proxy i amb Ollama | 1 h 25 min |
+| **Total a classe** | **2 h 20 min** (40 min d'explicació, 15 min de demostració i 1 h 25 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T3 |
 
 Abans de classe: instal·la Ollama i descarrega el model (`ollama pull granite4.1:3b`, uns 2 GB).
@@ -273,7 +272,9 @@ L'error torna al model com a missatge `tool`: pot corregir la crida o explicar-h
 
 ---
 
-## Pràctica 1 · Eina CMD amb function calling (`ia-03-function-calling`)
+## Demostració del docent · Eina CMD amb function calling (`ia-03-function-calling`)
+
+> **Demostració.** Aquesta eina la porta feta el docent, en un repositori seu de proves, i n'ensenya el funcionament: fa les preguntes del final i llegeix els logs amb el grup. Els vuit passos amb què s'ha construït es deixen aquí com a referència. A la T3 cada alumne en construeix una d'igual, pas a pas, sobre les dades del seu projecte: els prompts són a l'[enunciat de la T3](../enunciats/03%20-%20Tasca%20T3.md).
 
 Crea a GitHub un repositori nou i buit `ia-03-function-calling`, clona'l i obre-hi OpenCode, com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el prompt del pas 0 del [fitxer de prompts](assets/prompts-03-function-calling.md) (el mateix de la sessió 01): ignora `*.env` i `node_modules/`.
 
@@ -492,7 +493,7 @@ ollama pull granite4.1:3b
 ollama list
 ```
 
-Fem servir l'eina CMD de la Pràctica 1. Edita `app/settings.env`: comenta les línies del proxy i activa les d'Ollama (sense clau). No cal canviar cap línia de codi: el format de la petició és el mateix.
+A la T3 ho faràs amb la teva eina, a `cli/settings.env`. A la demostració, amb l'eina de dalt: edita `app/settings.env`: comenta les línies del proxy i activa les d'Ollama (sense clau). No cal canviar cap línia de codi: el format de la petició és el mateix.
 
 ```ini
 # Proxy del curs

@@ -10,7 +10,7 @@ Prompts de [07 - ATD i treball autònom](../07%20-%20ATD%20i%20treball%20autòno
 
 ---
 
-## Pràctica 1 · Repositori `ia-07-sudoku`
+## Demostració del docent · Repositori `ia-07-sudoku`
 
 Copia `assets/prompt-sudoku.md` a `prompts/prompt-sudoku.md` i revisa'l.
 
@@ -54,7 +54,7 @@ Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasqu
 
 ---
 
-## Pràctica 2 · `/next-md-task` i `/run-tasks`
+## Demostració del docent · `/next-md-task` i `/run-tasks`
 
 ### Pas 5 · Comanda `/next-md-task`
 
@@ -152,66 +152,6 @@ tail -n 20 logs/resum-diari.log
 
 ## Tasca T7 · Projecte «Lliuraments»
 
-Al repositori `lliuraments`.
+La T7 és la pràctica de la sessió: una tasca en Markdown a partir de la issue de la T4, les comandes `/next-md-task` i `/run-tasks`, i dues tasques més fetes amb el bucle, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-### T7.1 · La tasca, a partir de la issue
-
-```text
-Fes servir l'MCP de GitHub per llegir la issue oberta d'aquest repositori (la de la T4). Redacta-la com una tasca a tasks/TXX-nom.md, on XX és el primer número que no faci servir docs/tasks.json, amb aquesta plantilla:
-# TXX · Títol
-Depèn de: —
-## Objectiu
-## Context
-## No facis
-## Criteris d'acceptació
-## Tests
-La tasca ha de tenir una sola responsabilitat i s'ha de poder validar amb npm test: la lògica va a webs/lliuraments.js com a funció pura, amb el seu test.
-Afegeix al final de PLAN.md una secció "## Tasques" amb una línia per a aquesta tasca i l'estat 1:[ready]. No toquis la resta de PLAN.md. No implementis res.
-```
-
-**Comprova-ho:** llegeix la tasca. Té una sola responsabilitat? Diu què no ha de fer? Corregeix-la a mà si cal.
-
-### T7.2 · La comanda `/next-md-task`
-
-Copia la comanda de la pràctica 2. Al terminal, des de `lliuraments`:
-
-```bash
-cp ../ia-07-sudoku/.agents/commands/next-md-task.md .agents/commands/
-```
-
-```text
-Adapta .agents/commands/next-md-task.md a aquest projecte, sense canviar-ne el flux:
-- Els agents són els de .agents/agents/: orchestrator, programmer i reviewer. No hi ha tester: el reviewer executa npm test.
-- A PLAN.md, les tasques i el seu estat només són a la secció "## Tasques".
-- La validació és npm test (tots els tests) i cada criteri d'acceptació. Fes servir l'MCP de Playwright a http://localhost:3000/webs/ només si el reviewer en té permís.
-- Si l'orchestrator no pot editar PLAN.md o fer git commit, ajusta-li els permisos només per a això.
-No toquis .agents/commands/next-task.md.
-```
-
-### T7.3 · Executa-la
-
-En un altre terminal, des de `lliuraments`: `npx serve .`. Surt d'OpenCode, torna-hi a entrar i executa:
-
-```text
-/next-md-task
-```
-
-Si la tasca falla, llegeix el motiu a la línia de sota a `PLAN.md`, corregeix la tasca o el codi i torna-la a executar.
-
-### T7.4 · Etiqueta i push
-
-La comanda ja ha fet el commit de la tasca.
-
-```text
-Crea l'etiqueta t7 i fes push de la branca main i de les etiquetes.
-```
-
-### Ampliació (opcional)
-
-- Més tasques i el bucle: redacta'n dues més amb el prompt T7.1, copia també `run-tasks.md` de la pràctica i executa `/run-tasks`.
-- Tasca programada: els passos 8 a 11 de la part C, ara dins de `lliuraments`.
-- Continuar més tard:
-
-```text
-Crea DECISIONS.md amb les decisions tècniques preses fins ara i una frase explicant-ne el motiu, i HANDOFF.md amb només la informació necessària perquè un altre agent pugui continuar des d'una conversa nova sense tornar a investigar el projecte.
-```
+👉 [enunciats/07 - Tasca T7.md](../../enunciats/07%20-%20Tasca%20T7.md)

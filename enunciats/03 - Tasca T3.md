@@ -1,44 +1,240 @@
 # T3 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 03. La teoria i la pràctica són a [03 - Function calling i models locals](../teoria/03%20-%20Function%20calling%20i%20models%20locals.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 03, que és també la pràctica de la sessió. La teoria és a [03 - Function calling i models locals](../teoria/03%20-%20Function%20calling%20i%20models%20locals.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
 
-**Objectiu:** que l'eina CMD de la pràctica respongui una pregunta sobre les dades del projecte «Lliuraments».
+**Objectiu:** construir, pas a pas, una eina de línia de comandes que respon preguntes sobre les dades del projecte amb *function calling*, i fer-la funcionar també amb un model local.
 
-**Repositori:** `lliuraments`. Obre-hi OpenCode (`cd lliuraments` i `opencode`). Fes-ho amb l'agent **`build`**, directament, sense `/next-task`: aquesta tasca no passa per l'arnès de la T2.
+**Repositori:** `lliuraments`. L'eina es crea a la carpeta `cli/`.
 
-> 📋 Els prompts de la T3 són a [prompts-03-function-calling.md](../teoria/assets/prompts-03-function-calling.md), apartat T3.
+**Temps:** 1 h 25 min a classe, en dos blocs. Primer bloc (passos 1–5, uns 40 min): l'eina sense model. Segon bloc (passos 6–11, uns 45 min): el bucle amb el model, Ollama i el lliurament.
 
-1. **Copia l'eina de la pràctica** a la carpeta `cli/` del projecte. Al terminal, des de `lliuraments` (les dues carpetes són de costat):
+Aquesta tasca es fa amb l'agent **`build`**, directament, sense `/next-task`: l'eina és un programa a part i no passa per l'arnès de la T2. Després de cada pas, **llegeix el codi generat**: és curt i és el que s'ha explicat a classe.
 
-   ```bash
-   cp -R ../ia-03-function-calling/app cli
-   ```
+> **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
-   A PowerShell: `Copy-Item -Recurse ..\ia-03-function-calling\app cli`. La còpia inclou `cli/settings.env`, amb la teva clau: comprova amb `git check-ignore -v cli/settings.env` que queda ignorat.
+## Punt de partida
 
-2. **Canvia les funcions** amb un sol prompt. El bucle i la crida al model no es toquen:
+| Què has de tenir | D'on surt |
+|---|---|
+| `data/lliuraments.json`, amb `practices`, `students` i `deliveries` | T1 |
+| El `.gitignore` amb la regla `*.env` | T1 |
+| La teva clau del servidor IETI | Sessió 01 |
+| Ollama instal·lat i el model `granite4.1:3b` descarregat | Abans de classe (secció 9) |
 
-   ```text
-   La carpeta cli/ és una eina de línia de comandes amb function calling copiada d'un altre projecte. Adapta-la a aquest projecte:
-   - Esborra cli/data/ i les funcions d'alumnes, tasques i incidències de cli/src/tools.js.
-   - Afegeix-hi una sola funció, get_student_summary({ name }): llegeix data/lliuraments.json de l'arrel del repositori (ruta a partir de import.meta.url, a cada crida), busca l'alumne pel nom sense distingir majúscules i minúscules i retorna { student: { id, name, group }, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard i quantes no ha lliurat. Si name no és un string no buit o l'alumne no existeix, retorna { error: "..." }. No llança mai excepcions.
-   - Actualitza TOOLS i TOOL_DEFINITIONS perquè només continguin aquesta funció, amb una description clara en anglès.
-   - Canvia SYSTEM_MESSAGE de cli/src/app.js per aquest text: "You are an assistant for a teacher using a command-line tool about assignment deliveries. Always answer in the same language as the user. You cannot access the data directly. You can only request the available functions. Never invent data."
-   - No canviïs cli/src/llm.js ni el bucle de cli/src/app.js.
-   Escriu en anglès el codi, els noms i els comentaris.
-   ```
+## Pas 1 · El projecte
 
-3. **Prova-ho** amb el nom d'un alumne del teu `data/lliuraments.json`:
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
-   ```bash
-   cd cli
-   npm start -- "Quantes pràctiques té pendents la Júlia?"
-   ```
+```text
+Crea un projecte mínim de línia de comandes amb Node.js a la carpeta cli/ d'aquest repositori.
+- Node.js 20 o superior, mòduls ES, sense dependències i sense servidor web.
+- És un programa a part de la web: no toquis webs/, tests/, .agents/ ni el package.json de l'arrel, i no creïs tests.
+- Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+Crea només aquests fitxers:
+- cli/package.json:
+{ "name": "lliuraments-cli", "version": "1.0.0", "description": "Function calling CLI for the Lliuraments data",
+  "main": "src/app.js", "type": "module", "scripts": { "start": "node ./src/app.js" } }
+- cli/settings.env amb exactament aquestes línies:
+OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
+OPENAI_API_KEY=""
+OPENAI_MODEL="active-model"
+TEMPERATURE=0
+MAX_TOKENS=800
+- cli/settings.env.example amb les mateixes variables i els mateixos valors (OPENAI_API_KEY es queda buida).
+- cli/src/app.js: defineix loadEnvSettings(), la crida i mostra "Lliuraments CLI".
+  loadEnvSettings() llegeix cli/settings.env (calcula la ruta a partir de import.meta.url, no del directori actual), ignora les línies buides i les que comencen per #, treu les cometes dels valors i desa cada VARIABLE=valor a process.env.
+- cli/README.md: com s'executa (cd cli, npm start).
+Encara no creïs src/llm.js ni src/tools.js: els creen els passos següents.
+Comprova que el .gitignore ignora cli/settings.env (la regla *.env ja ho fa) però no cli/settings.env.example.
+```
 
-   Desa a `docs/cli-exemple.md` la pregunta, la resposta i el model que has fet servir.
+**Comprova-ho** al terminal, des de `lliuraments`:
 
-4. Demana a l'agent el commit, l'etiqueta `t3` i el push (sessió 01, apartat 17).
+```bash
+cd cli
+npm start
+```
 
-**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb `cli/` funcionant i `docs/cli-exemple.md`.
+Ha de mostrar `Lliuraments CLI`. Comprova també que `git check-ignore -v cli/settings.env` mostra la regla `*.env`.
 
-**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practicaId })`, un test per funció a `tests/`, i prova l'eina amb Ollama canviant `cli/settings.env` (part B).
+## Pas 2 · Les funcions locals
+
+Són les accions que el model podrà demanar (secció 5). Encara no hi ha cap model.
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Crea cli/src/tools.js amb aquestes funcions locals. Cadascuna rep un sol objecte amb els arguments i retorna un objecte que es pugui convertir a JSON. No llancen mai excepcions: si hi ha un error, retornen { error: "message" }.
+Llegeixen data/lliuraments.json de l'arrel del repositori amb readFileSync. Calcula la ruta a partir de import.meta.url, no del directori actual, i llegeix el fitxer a cada crida. No hi escriuen mai. El fitxer té tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date).
+- get_student_by_name({ name }): busca l'alumne pel nom, sense distingir majúscules i minúscules, i acceptant només el nom de pila. Retorna l'alumne o { error: "student not found" }.
+- get_student_summary({ studentId }): retorna { studentId, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard (date posterior a dueDate) i quantes no ha lliurat.
+- get_pending_practices({ studentId }): retorna { studentId, practices } amb les pràctiques que l'alumne encara no ha lliurat (id, title, dueDate).
+Valida els arguments a cada funció: studentId ha de ser l'id enter d'un alumne que existeixi i name ha de ser un string no buit. Si alguna cosa no és vàlida, retorna { error: "..." }.
+Exporta totes les funcions i també TOOLS: un objecte que associa el nom de cada funció amb la seva funció.
+Actualitza cli/src/app.js (mantén loadEnvSettings) perquè cridi aquestes funcions directament, sense cap model, i mostri cada resultat: get_student_by_name amb el nom del primer alumne del fitxer, get_student_summary i get_pending_practices amb el seu id, i get_student_summary({ studentId: 999 }) per veure un error.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+```
+
+**Comprova-ho** des de `lliuraments/cli`: `npm start` mostra el resultat de cada funció i un `{ error: … }` per a l'alumne 999. Compara els números d'un alumne amb `data/lliuraments.json`.
+
+## Pas 3 · Les definicions de les eines
+
+El model no veu el codi: només llegeix aquesta descripció (secció 5).
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+A cli/src/tools.js, afegeix i exporta TOOL_DEFINITIONS: un array amb una entrada per funció, amb aquest format:
+{ type: "function", function: { name, description, parameters: { type: "object", additionalProperties: false, properties: { ... }, required: [ ... ] } } }
+Paràmetres:
+- get_student_by_name: name (string). Obligatori: name.
+- get_student_summary: studentId (integer). Obligatori: studentId.
+- get_pending_practices: studentId (integer). Obligatori: studentId.
+Escriu les description en anglès i clares: han de dir quan s'ha de fer servir cada funció i que studentId s'obté amb get_student_by_name.
+No canviïs les funcions locals ni cli/src/app.js.
+```
+
+**Comprova-ho:** obre `cli/src/tools.js` i mira que cada funció té la seva descripció.
+
+## Pas 4 · El missatge `system`
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+A cli/src/app.js, mantén el codi que hi ha i afegeix una constant SYSTEM_MESSAGE = { role: "system", content: "..." } amb exactament aquest contingut, en anglès:
+"You are an assistant for a teacher using a command-line tool about assignment deliveries. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access the data directly. You can only request the available functions. Use function calling when you need information about students, their deliveries or their pending assignments. Never invent data."
+Afegeix també:
+const messages = [ SYSTEM_MESSAGE, { role: "user", content: "How many assignments has the first student delivered late?" } ];
+Mostra messages amb JSON.stringify(messages, null, 2). Encara no cridis cap model.
+```
+
+**Comprova-ho:** `npm start` mostra l'array `messages` amb el missatge `system` i el de l'usuari.
+
+## Pas 5 · La crida al model
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Crea cli/src/llm.js, que exporti una funció async callModel(messages).
+- Llegeix OPENAI_BASE_URL, OPENAI_API_KEY, OPENAI_MODEL, TEMPERATURE i MAX_TOKENS de process.env dins de callModel, no al principi del fitxer (app.js carrega settings.env després dels imports).
+- Si falta OPENAI_BASE_URL o OPENAI_MODEL, llança un error clar.
+- OPENAI_BASE_URL ja és la URL completa (acaba en /v1/chat/completions): envia-hi la petició POST i no hi afegeixis cap ruta.
+- Capçaleres: Content-Type: application/json. Afegeix Authorization: Bearer <clau> només si OPENAI_API_KEY no és buida.
+- Body: { model: OPENAI_MODEL, messages, tools: TOOL_DEFINITIONS, tool_choice: "auto", temperature: Number(TEMPERATURE), max_tokens: Number(MAX_TOKENS) }. Importa TOOL_DEFINITIONS de ./tools.js.
+- Fes servir el fetch integrat de Node. Si la resposta no és ok, llança un error amb l'estat i el text de la resposta.
+- Mostra "REQUEST SENT TO MODEL" amb el body i "MODEL RESPONSE" amb el missatge retornat, tots dos amb JSON.stringify(..., null, 2).
+- Retorna data.choices[0].message.
+Encara no canviïs cli/src/app.js.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+```
+
+**Comprova-ho:** existeix `cli/src/llm.js`. Encara no es fa servir: el pas 7 la crida per primera vegada.
+
+## Pas 6 · La teva clau a `settings.env` (tu, a l'editor)
+
+Fins ara no s'ha cridat cap model. A partir del pas 7, sí, i l'eina necessita la teva clau del servidor IETI (`ieti_sk_…`), la mateixa de la sessió 01. Mostra-la al terminal:
+
+```bash
+cat ~/.config/ieti-agents/agents_server_key
+```
+
+```powershell
+Get-Content "$HOME\.config\ieti-agents\agents_server_key"
+```
+
+Si no hi és, la trobaràs a <https://agents.ieti.site>. Obre `cli/settings.env` amb l'editor i enganxa-la entre les cometes de `OPENAI_API_KEY`.
+
+- **Fes-ho tu, a l'editor.** No enganxis la clau al xat d'OpenCode.
+- **Només a `settings.env`.** A `settings.env.example` la línia es queda com `OPENAI_API_KEY=""`.
+- **Comprova que no es pujarà:** `git check-ignore -v cli/settings.env` ha de mostrar la regla `*.env`.
+
+## Pas 7 · Detectar i executar les crides
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Actualitza cli/src/app.js:
+- Esborra les crides directes temporals del pas 2 i la sortida de messages del pas 4. Mantén loadEnvSettings, SYSTEM_MESSAGE i messages.
+- Crida callModel(messages) una sola vegada, amb top-level await.
+- Si el missatge retornat té tool_calls, per a cada crida: mostra TOOL CALL DETECTED amb el nom i els arguments; converteix function.arguments amb JSON.parse (si falla, el resultat és { error: "invalid JSON arguments" }); executa TOOLS[name](args) (si el nom no és a TOOLS, el resultat és { error: "unknown function" }); mostra FUNCTION EXECUTED amb el resultat.
+- Encara no tornis els resultats al model.
+- Si no hi ha tool_calls, mostra message.content.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+```
+
+**Comprova-ho:** `npm start` mostra `REQUEST SENT TO MODEL`, `MODEL RESPONSE` i `TOOL CALL DETECTED`, i després el resultat de la funció.
+
+## Pas 8 · Tancar el bucle
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Actualitza cli/src/app.js per completar el bucle de function calling:
+1. Agafa el missatge de l'usuari de la línia de comandes: process.argv.slice(2).join(" "). Si és buit, mostra com s'utilitza el programa (npm start -- "question") i surt. Fes-lo servir en lloc de la pregunta fixa de messages.
+2. Crida callModel(messages).
+3. Si la resposta té tool_calls: afegeix a messages el missatge assistant una sola vegada, tal com ha arribat. Executa cada crida com al pas 7 i, per a cadascuna, afegeix { role: "tool", tool_call_id: <id d'aquesta crida>, content: JSON.stringify(result) }. Després torna al punt 2.
+4. La primera resposta sense tool_calls és la resposta final: mostra-la i acaba.
+Permet com a màxim 5 crides al model; si s'arriba al límit, mostra un error i acaba.
+Mostra aquests logs: USER MESSAGE, REQUEST SENT TO MODEL, MODEL RESPONSE, TOOL CALL DETECTED, FUNCTION EXECUTED, TOOL RESULT SENT BACK TO MODEL, FINAL MODEL RESPONSE.
+Fes el codi senzill: un sol bucle a app.js i cap fitxer nou.
+Actualitza cli/README.md perquè expliqui com es fa una pregunta: npm start -- "question".
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+```
+
+**Comprova-ho** des de `lliuraments/cli`, amb noms d'alumnes del teu `data/lliuraments.json` i una pregunta per execució:
+
+```bash
+npm start -- "Quantes pràctiques té pendents la Júlia?"
+```
+
+```bash
+npm start -- "Quines pràctiques els falten a la Júlia i al Marc?"
+```
+
+Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després una altra funció). La segona porta dues crides a cada resposta, una per alumne. Compara les respostes amb el fitxer de dades.
+
+## Pas 9 · El mateix, amb un model local
+
+No cal canviar cap línia de codi: el format de la petició és el mateix (secció 9). Edita `cli/settings.env`: comenta les línies del proxy i activa les d'Ollama, sense clau.
+
+```ini
+# Proxy del curs
+# OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
+# OPENAI_MODEL="active-model"
+# OPENAI_API_KEY="<la teva clau>"
+
+# Ollama local
+OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
+OPENAI_MODEL="granite4.1:3b"
+OPENAI_API_KEY=""
+```
+
+Torna a fer les dues preguntes i compara els logs. Un model petit pot trigar més, equivocar-se d'arguments o fer una volta de més: per això es validen els arguments i es limita el nombre de voltes.
+
+Desa a `docs/cli-exemple.md` una de les preguntes, la resposta de cada model i què has observat de diferent.
+
+## Pas 10 · Actualitza `AGENTS.md`
+
+Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents.
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
+```
+
+**Comprova-ho:** `AGENTS.md` diu que existeix la carpeta `cli/`, què fa l'eina, com s'executa i que no passa pel flux de `/next-task`.
+
+## Pas 11 · Commit, etiqueta i push
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Fes un commit de tots els canvis, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
+```
+
+Abans de confirmar el push, comprova amb `git status` que `cli/settings.env` no hi surt.
+
+**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb `cli/` funcionant, `docs/cli-exemple.md` amb la comparació dels dos models i `AGENTS.md` actualitzat.
+
+**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practicaId })`, amb les seves definicions, i un test per funció.
