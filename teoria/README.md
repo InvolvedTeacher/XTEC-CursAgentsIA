@@ -18,7 +18,16 @@ El detall de cada sessió (minuts d'explicació, activitat guiada i tasca) és a
 
 - Als apunts i a les diapositives, «sessió 01»…«sessió 08» és el **número de tema**. Els temes 06 i 07 es fan el mateix dia.
 - Cada tasca té una **ampliació opcional** per a qui vagi més de pressa o vulgui continuar a casa.
-- Abans del primer dia: Node.js 24.22 o superior (el demanen els temes 06 i 07) i `git`. Abans del tema 04: Ollama instal·lat i el model descarregat (uns 2 GB).
+- Abans del primer dia: Node.js 24.22 o superior (el demanen els temes 06 i 07) i `git`. Abans del tema 04: Ollama instal·lat i el model local descarregat (vegeu «Models d'aquesta edició»).
+
+## Models d'aquesta edició
+
+Els apunts i les tasques no anomenen cap model concret, perquè canvien d'una edició a l'altra. Els noms que cal escriure en algun fitxer de configuració són només aquests, i s'actualitzen aquí:
+
+| On es fa servir | Nom | Notes |
+|---|---|---|
+| Servidor del curs, a `opencode.json` i a l'eina `cli/` | `active-model` | És un nom genèric: el model real el decideix el servidor |
+| Model local amb Ollama (tema 04, T4 i T8) | `granite4.1:3b` | Als apunts surt com a `<MODEL_LOCAL>`. Uns 2 GB |
 
 ## Temes
 

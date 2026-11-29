@@ -23,7 +23,7 @@ ollama pull <MODEL_LOCAL>
 OLLAMA_CONTEXT_LENGTH=32768 ollama serve
 ```
 
-Sense accés al proxy del curs, descarrega també un model petit (per exemple `granite4.1:3b`, el de la sessió 04) i compara'ls tots dos.
+Sense accés al proxy del curs, descarrega també un model petit (el model local de la sessió 04) i compara'ls tots dos.
 
 ### T8.3 · El proveïdor local a `opencode.json`
 

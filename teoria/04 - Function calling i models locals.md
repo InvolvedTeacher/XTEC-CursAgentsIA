@@ -14,7 +14,7 @@
 | **Total a classe** | **2 h 20 min** (40 min d'explicació, 15 min de demostració i 1 h 25 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T4 |
 
-Abans de classe: instal·la Ollama i descarrega el model (`ollama pull granite4.1:3b`, uns 2 GB).
+Abans de classe: instal·la Ollama i descarrega el model local d'aquesta edició (el nom és al [README](README.md), apartat «Models d'aquesta edició»; uns 2 GB).
 
 La mida dels models, la quantització i quin model cap a cada màquina es veuen a la [sessió 08](08%20-%20Servidors%20d'inferència.md).
 
@@ -489,9 +489,11 @@ Cada execució comença una conversa nova: el programa no recorda les preguntes 
 Per a *function calling* n'hi ha prou amb un model petit en local. Fem servir **Ollama**: instal·la'l des de <https://ollama.com/download> (Linux, macOS o Windows). Un cop instal·lat, queda en marxa com a servei a `http://127.0.0.1:11434`; si no ho està, arrenca'l amb `ollama serve`. Descarrega el model abans de classe: són uns 2 GB.
 
 ```bash
-ollama pull granite4.1:3b
+ollama pull <MODEL_LOCAL>
 ollama list
 ```
+
+`<MODEL_LOCAL>` és el model local d'aquesta edició del curs: el trobaràs al [README](README.md), a l'apartat «Models d'aquesta edició».
 
 A la T4 ho faràs amb la teva eina, a `cli/settings.env`. A la demostració, amb l'eina de dalt: edita `app/settings.env`: comenta les línies del proxy i activa les d'Ollama (sense clau). No cal canviar cap línia de codi: el format de la petició és el mateix.
 
@@ -503,7 +505,7 @@ A la T4 ho faràs amb la teva eina, a `cli/settings.env`. A la demostració, amb
 
 # Ollama local
 OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
-OPENAI_MODEL="granite4.1:3b"
+OPENAI_MODEL="<MODEL_LOCAL>"
 OPENAI_API_KEY=""
 ```
 

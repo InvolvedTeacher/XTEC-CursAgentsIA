@@ -19,7 +19,7 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
 
 3. Amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`plan`**, executa aquest prompt:
    ```text
-   Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/, i la carpeta data/ es queda a l'arrel del repositori, fora de webs/. La web se servirà des de l'arrel (npx serve .) i s'obrirà a http://localhost:3000/webs/, de manera que llegeix les dades amb la ruta relativa ../data/lliuraments.json. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
+   Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/, i la carpeta data/ es queda a l'arrel del repositori, fora de webs/. La web se servirà des de l'arrel (npx serve .) i s'obrirà a http://localhost:3000/webs/, de manera que llegeix les dades amb la ruta relativa ../data/lliuraments.json. Ha de tenir l'aspecte d'un producte acabat: disseny net, adaptat a mòbil i accessible. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
    Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
    ```
 
@@ -34,7 +34,7 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
 
 5. Encara amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`build`**, executa aquest prompt per crear les dades:
    ```text
-   Crea data/lliuraments.json amb dades inventades, seguint el model de dades de PLAN.md: 3 pràctiques a practices (id, title, dueDate), 5 alumnes a students (id, name, group) i una llista de lliuraments a deliveries (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Inclou algun lliurament fora de termini i alguna pràctica no lliurada.
+   Crea data/lliuraments.json amb dades inventades, seguint el model de dades de PLAN.md: 3 pràctiques a practices (id, title, dueDate), 5 alumnes a students (id, name, group) i una llista de lliuraments a deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Inclou algun lliurament fora de termini i alguna pràctica no lliurada.
    ```
 
 6. Amb OpenCode obert a l'arrel del projecte `lliuraments`, demana a l'agent el commit, l'etiqueta `t1` i el push (apartat 17). Abans del push, OpenCode t'ha de demanar confirmació: és la regla de `permissions` del pas 2.

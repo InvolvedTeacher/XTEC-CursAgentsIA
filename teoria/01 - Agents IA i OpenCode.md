@@ -25,7 +25,7 @@ Per fer funcionar un agent calen quatre peces. Al llarg del curs les veurem tote
 | Peça | Exemples | Sessió |
 |---|---|---|
 | Aplicació de l'agent | OpenCode, Claude Code, Codex, una app pròpia amb *function calling* | 01, 02, 04 |
-| Model | DeepSeek, Qwen, Gemma, GPT, Claude | 04, 08 |
+| Model | Un LLM, obert o de pagament, que es pot canviar sense tocar la resta | 04, 08 |
 | Servidor d'inferència | Ollama, vLLM, llama.cpp | 04, 08 |
 | Infraestructura | Docker, GPU, xarxa, proxy | 08 |
 
@@ -137,7 +137,7 @@ Codex, Claude Code, OpenCode, Hermes o Pi són eines que connecten un model d'IA
 | Concepte | Què és |
 |---|---|
 | OpenCode | L'eina concreta que fem servir |
-| Model LLM | El model que respon (DeepSeek, Qwen, Big Pickle…) |
+| Model LLM | El model que respon |
 | Agent | Qui decideix les accions |
 | Harness | Qui controla com treballa l'agent |
 
@@ -232,7 +232,7 @@ El servidor **IETI Agents** és el servidor de models del curs, de l'**Institut 
    - Ves a **Account › Personal › Personal API Keys** (*Account* és el botó de dalt a la dreta) i prem *Add API Key*.
 2. A OpenCode escriu `/connect` i escull **OpenCode ZEN**.
 3. Enganxa la clau.
-4. Escull un model *Free* (per exemple *Big Pickle*).
+4. Escull un dels models marcats com a *Free*.
 
 #### Altres serveis econòmics
 
@@ -485,7 +485,7 @@ opencode run "Llegeix AGENTS.md i resumeix les normes del projecte"
 (cd /ruta/al/projecte && opencode run "Llegeix AGENTS.md i resumeix les normes del projecte")
 
 # Amb un model concret
-opencode run -m local-vllm/Qwen3.6-27B "Crea un fitxer clock.html amb un rellotge analògic"
+opencode run -m <proveïdor>/<model> "Crea un fitxer clock.html amb un rellotge analògic"
 
 # Sortida JSON
 opencode run --format json "Resumeix els canvis pendents"

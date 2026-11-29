@@ -19,7 +19,7 @@ Aquesta tasca es fa amb l'agent **`build`**, directament, sense `/next-task`: l'
 | `data/lliuraments.json`, amb `practices`, `students` i `deliveries` | T1 |
 | El `.gitignore` amb la regla `*.env` | T1 |
 | La teva clau del servidor IETI | Sessió 01 |
-| Ollama instal·lat i el model `granite4.1:3b` descarregat | Abans de classe (secció 9) |
+| Ollama instal·lat i el model local d'aquesta edició descarregat (el nom és al [README](../teoria/README.md), apartat «Models d'aquesta edició») | Abans de classe (secció 9) |
 
 ## Pas 1 · El projecte
 
@@ -65,7 +65,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
 Crea cli/src/tools.js amb aquestes funcions locals. Cadascuna rep un sol objecte amb els arguments i retorna un objecte que es pugui convertir a JSON. No llancen mai excepcions: si hi ha un error, retornen { error: "message" }.
-Llegeixen data/lliuraments.json de l'arrel del repositori amb readFileSync. Calcula la ruta a partir de import.meta.url, no del directori actual, i llegeix el fitxer a cada crida. No hi escriuen mai. El fitxer té tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date).
+Llegeixen data/lliuraments.json de l'arrel del repositori amb readFileSync. Calcula la ruta a partir de import.meta.url, no del directori actual, i llegeix el fitxer a cada crida. No hi escriuen mai. El fitxer té tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date).
 - get_student_by_name({ name }): busca l'alumne pel nom, sense distingir majúscules i minúscules, i acceptant només el nom de pila. Retorna l'alumne o { error: "student not found" }.
 - get_student_summary({ studentId }): retorna { studentId, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard (date posterior a dueDate) i quantes no ha lliurat.
 - get_pending_practices({ studentId }): retorna { studentId, practices } amb les pràctiques que l'alumne encara no ha lliurat (id, title, dueDate).
@@ -205,11 +205,11 @@ No cal canviar cap línia de codi: el format de la petició és el mateix (secci
 
 # Ollama local
 OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
-OPENAI_MODEL="granite4.1:3b"
+OPENAI_MODEL="<MODEL_LOCAL>"
 OPENAI_API_KEY=""
 ```
 
-Torna a fer les dues preguntes i compara els logs. Un model petit pot trigar més, equivocar-se d'arguments o fer una volta de més: per això es validen els arguments i es limita el nombre de voltes.
+Canvia `<MODEL_LOCAL>` pel nom del model local que vas descarregar. Torna a fer les dues preguntes i compara els logs. Un model petit pot trigar més, equivocar-se d'arguments o fer una volta de més: per això es validen els arguments i es limita el nombre de voltes.
 
 Desa a `docs/cli-exemple.md` una de les preguntes, la resposta de cada model i què has observat de diferent.
 
@@ -237,4 +237,4 @@ Abans de confirmar el push, comprova amb `git status` que `cli/settings.env` no 
 
 **Lliurable:** enllaç a l'etiqueta `t4` de `lliuraments`, amb `cli/` funcionant, `docs/cli-exemple.md` amb la comparació dels dos models i `AGENTS.md` actualitzat.
 
-**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practicaId })`, amb les seves definicions, i un test per funció.
+**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practiceId })`, amb les seves definicions, i un test per funció.

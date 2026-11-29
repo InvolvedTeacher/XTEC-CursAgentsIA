@@ -27,7 +27,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 ```text
 Mira docs/tasks.json.
 - Si hi queden tasques amb status "pending", passa-les al format Markdown: escriu un fitxer a tasks/TXX-name.md per a cadascuna, amb el mateix id (T02, T03…) i els seus criteris d'acceptació, i després treu-les de docs/tasks.json, perquè cada tasca només sigui en un lloc. No toquis les tasques "done".
-- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació de les de docs/tasks.json: marcar visualment la pràctica amb la data límit més propera que encara no ha vençut, i mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat.
+- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació de les de docs/tasks.json: marcar visualment la pràctica amb la data límit més propera que encara no ha vençut, i mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat. Cadascuna amb una funció pura a webs/lliuraments.js, el seu test, i un criteri que digui què s'ha de veure a webs/index.html.
 Cada fitxer de tasca ha de seguir aquesta plantilla:
 # TXX · Title
 Depends on: —
@@ -36,7 +36,7 @@ Depends on: —
 ## Do not
 ## Acceptance criteria
 ## Tests
-Cada tasca ha de tenir una sola responsabilitat i s'ha de poder validar amb npm test: la lògica va a webs/lliuraments.js com a funció pura, amb el seu test a tests/lliuraments.test.mjs.
+Copia als criteris d'acceptació de cada fitxer, sense canviar-los, els criteris que la tasca té a docs/tasks.json: inclouen la funció pura de webs/lliuraments.js, el que s'ha de veure a webs/index.html i el test.
 Afegeix al final de PLAN.md una secció "## Tasks" amb una línia per tasca, en ordre, amb el número de prioritat i l'estat: N:[ready] si es pot començar ara, o N:[backlog] si depèn d'una altra que encara no està feta (indica-ho a "Depends on"). No toquis la resta de PLAN.md.
 Escriu les tasques en anglès. No implementis res.
 ```
@@ -50,7 +50,7 @@ Escriu les tasques en anglès. No implementis res.
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Després, afegeix a les permissions de l'orchestrator només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *". No li donis cap altre permís de shell. Actualitza també el text de l'agent perquè digui que, amb aquesta comanda, edita la secció "## Tasks" de PLAN.md i fa el commit. No toquis .agents/commands/next-task.md.
+Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut:
 ---
 description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
 agent: orchestrator
@@ -66,6 +66,29 @@ Use the agents defined in .agents/agents/: orchestrator, programmer and reviewer
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
 Only the orchestrator edits PLAN.md, and only its "## Tasks" section. Never work on more than one task.
 The orchestrator makes the commit itself. Its only shell commands are git status, git diff, git log, git add and git commit: run them one at a time, never chained with && or ;.
+
+Després, a .agents/agents/orchestrator.md:
+- Afegeix al final de les permissions exactament aquestes regles, sense tocar les que ja hi ha ni afegir-ne cap altra:
+  - action: edit
+    resource: "PLAN.md"
+    effect: allow
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git add *"
+    effect: allow
+  - action: shell
+    resource: "git commit *"
+    effect: allow
+- Actualitza el cos perquè digui que, amb aquesta comanda, edita la secció "## Tasks" de PLAN.md i fa el commit.
+No toquis .agents/commands/next-task.md.
 ```
 
 **Comprova-ho:** la capçalera té `description` i `agent: orchestrator`, i `next-task.md` no ha canviat.
@@ -87,8 +110,8 @@ Ara descompon tu una funcionalitat en una tasca atòmica (seccions 1–5). Pots 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Escriu una tasca nova a tasks/, amb la mateixa plantilla que les altres i numerada a continuació, per a aquesta funcionalitat: mostrar, al costat de cada pràctica, quants dies falten per a la data límit ("falten N dies", "avui" o "fa N dies").
-Una sola responsabilitat i una funció pura a webs/lliuraments.js amb el seu test. Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si depèn d'una tasca que no està feta, posa-li [backlog] i indica-ho a "Depends on". Escriu la tasca en anglès. No implementis res.
+Escriu una tasca nova a tasks/, amb la mateixa plantilla que les altres i numerada a continuació, per a aquesta funcionalitat: mostrar, al costat de la data límit de cada pràctica, quants dies falten.
+Criteris d'acceptació, en anglès i amb aquest contingut: la funció pura daysUntil(dueDate, today) de webs/lliuraments.js retorna el nombre de dies entre today i dueDate (0 si és avui, negatiu si ja ha passat), comptant per dates i no per hores; webs/index.html mostra per a cada pràctica el text "Falten N dies" si la data és futura, "Avui" si és avui i "Fa N dies" si ja ha passat; npm test passa i inclou un test de daysUntil amb una data futura, la d'avui i una de passada. Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si depèn d'una tasca que no està feta, posa-li [backlog] i indica-ho a "Depends on". Escriu la tasca en anglès. No implementis res.
 ```
 
 **Comprova-ho:** hi ha tres fitxers a `tasks/`, i a `PLAN.md` en queden dues per fer.
@@ -116,13 +139,23 @@ Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do no
 
 Surt d'OpenCode, torna-hi a entrar i escriu `/run-tasks 2`. Mentre treballa, segueix `PLAN.md` i `git log`.
 
-**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Obre la web: ara l'aplicació és completa, amb l'estat de cada alumne, el resum i els dies que falten. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
+**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
+
+**Què has de veure a la web**, servida amb `npx serve .` i oberta a `http://localhost:3000/webs/`:
+
+| Part de la pàgina | Què hi ha |
+|---|---|
+| Llista de pràctiques | Les tres pràctiques ordenades per data límit, i al costat de cada data «Falten N dies», «Avui» o «Fa N dies» |
+| Sota cada pràctica | Una taula amb una fila per alumne i el seu estat: Lliurat, Tard o Pendent |
+| Resum | Una taula amb una fila per alumne i tres números: Lliurades, Tard i Pendents |
+
+Comprova-ho amb un alumne: mira a `data/lliuraments.json` quines pràctiques ha lliurat i quan, i compara-ho amb el que diu la pàgina. Després treu-li un lliurament del fitxer, recarrega la pàgina i mira que passa a Pendent i que el resum canvia.
 
 Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`): els passos 6 i 7 no els pot fer l'`orchestrator`.
 
 > El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 
-## Pas 6 · Actualitza `AGENTS.md`
+## Pas 6 · Actualitza `AGENTS.md` i escriu el `README.md`
 
 Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents.
 
@@ -134,6 +167,16 @@ Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès 
 
 **Comprova-ho:** `AGENTS.md` anomena `/next-md-task` i `/run-tasks`, i diu que hi ha dues fonts de tasques: `docs/tasks.json` (amb `/next-task`) i la secció `## Tasks` de `PLAN.md` amb els fitxers `tasks/T*.md`.
 
+Ara que l'aplicació és completa, li falta el que té qualsevol projecte que es publica: un `README.md`. `AGENTS.md` és per als agents; el `README.md` és per a les persones.
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Crea README.md a l'arrel, en català, per a una persona que arriba al repositori per primera vegada. Ha de tenir: què és Lliuraments i què mostra la web; els requisits (Node.js); com veure la web (npx serve . i obrir http://localhost:3000/webs/); com executar les proves (npm test); l'estructura de carpetes; com canviar les dades (data/lliuraments.json i el seu format, amb un exemple curt); i una nota que diu que el projecte es desenvolupa amb agents i que les regles són a AGENTS.md. Descriu només el que existeix al projecte: comprova-ho abans d'escriure. No modifiquis cap altre fitxer.
+```
+
+**Comprova-ho:** segueix el `README.md` com si no coneguessis el projecte. Les ordres funcionen tal com hi són escrites?
+
 ## Pas 7 · Etiqueta i push
 
 Les comandes ja han fet un commit per tasca. Falta desar el que queda i pujar-ho.
@@ -144,7 +187,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Fes un commit dels canvis que quedin, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
 ```
 
-**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca i `AGENTS.md` actualitzat.
+**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca, `AGENTS.md` actualitzat i el `README.md`.
 
 ## Ampliació (opcional)
 
