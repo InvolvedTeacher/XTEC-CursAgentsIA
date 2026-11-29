@@ -6,6 +6,5 @@
     "markdown.preview.openMarkdownLinks": "inPreview",
     "workbench.editorAssociations": {
         "*.md": "vscode.markdown.preview.editor"
-    },
-    "livePreview.defaultPreviewPath": "/projecteBuit/webs/snake.html"
+    }
 }

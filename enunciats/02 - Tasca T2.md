@@ -57,7 +57,7 @@ Si l'ordre no existeix, instal·la'l des de <https://nodejs.org> abans de contin
 
 ## Pas 1 · La carpeta de l'arnès i l'enllaç (terminal)
 
-OpenCode busca els agents i les comandes a `.opencode/`. L'arnès viu a `.agents/` i `.opencode` n'és un enllaç (secció 9).
+OpenCode busca els agents i les comandes a `.opencode/`. L'arnès viu a `.agents/` i `.opencode` n'és un enllaç.
 
 ```bash
 mkdir -p .agents && ln -s .agents .opencode

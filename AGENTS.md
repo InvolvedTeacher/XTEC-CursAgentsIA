@@ -33,6 +33,8 @@ El número `0X` lliga les quatre peces. **Un canvi de contingut s'ha de reflecti
 - Mida 9144000 × 5143500 EMU. Colors del tema: `accent1` blau, `accent2` verd, `accent3` ambre, `accent4` vermell, `accent5` gris.
 - Quadres de codi: fons `152238`, Courier New, claus en `accent3`, valors en blanc, comentaris en `accent2`.
 - Etiquetes i capçaleres de taula: color del tema en to pastel (alfa 14 %, o `lumMod 20000` + `lumOff 80000`), no el color ple.
+- Lletra del text: la del cos del tema, que no és la mateixa a tots els decks. Al deck 01 és `+mn-lt`; als altres, `+mj-lt`. Mira quina fa servir el deck abans d'afegir-hi text; QuickLook no ho mostra.
+- A les activitats, la diapositiva només resumeix (objectiu, repositori, lliurable i on és l'enunciat): els passos i els prompts van als `.md`.
 - Poc text per diapositiva. Si un afegit no hi cap, fes una diapositiva nova abans que reduir la lletra de les altres.
 - Les diapositives d'activitat (T1–T8) citen l'enunciat: «Enunciat: enunciats/0X - Tasca TX.md».
 
