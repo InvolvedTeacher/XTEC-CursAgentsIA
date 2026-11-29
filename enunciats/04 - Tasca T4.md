@@ -123,7 +123,7 @@ Fes un commit de tots els canvis, crea l'etiqueta t4 i fes push de la branca mai
   Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
   ```text
-  Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000/webs/ (el servidor l'engego jo) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot.
+  Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000/webs/ (el servidor l'engego jo) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot. Escriu en anglès el que afegeixis al fitxer de l'agent.
   Afegeix a la secció # MCPs d'AGENTS.md aquesta línia, exactament en anglès:
   - task-contract MCP: the reviewer submits the final report of every task with submit_task_report.
   ```

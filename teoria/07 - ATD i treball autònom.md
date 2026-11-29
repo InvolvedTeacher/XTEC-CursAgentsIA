@@ -140,9 +140,9 @@ A la sessió 02 les tasques eren a `docs/tasks.json` (SDD). Ara cada tasca té *
 ```text
 PLAN.md                 ordre de les tasques i estat de cadascuna
 tasks/
-├── T01-model-tauler.md
-├── T02-render-tauler.md
-└── T03-validar-jugada.md
+├── T01-board-model.md
+├── T02-board-render.md
+└── T03-validate-move.md
 ```
 
 `PLAN.md` és **l'única font de l'estat**: els fitxers de tasca no el repeteixen, i així no es poden contradir.
@@ -150,10 +150,10 @@ tasks/
 ```markdown
 # PLAN · Sudoku
 
-1:[done] T01 · Model del tauler
-2:[done] T02 · Render del tauler
-3:[ready] T03 · Validar una jugada
-4:[backlog] T04 · Marcar errors a la interfície
+1:[done] T01 · Board model
+2:[done] T02 · Board render
+3:[ready] T03 · Validate a move
+4:[backlog] T04 · Mark errors in the interface
 ```
 
 | Estat | Significat |
@@ -166,42 +166,44 @@ tasks/
 
 `N` és la prioritat: entre les tasques `[ready]`, primer la de número més petit. Si la validació falla, la tasca **torna a `N:[ready]`** amb el motiu escrit a la línia de sota. Si es quedés a `[in review]`, el bucle no trobaria cap tasca `[ready]` i s'aturaria dient que no queda feina.
 
+Les tasques s'escriuen **en anglès**, com la resta de l'arnès i el codi: així el `programmer` no barreja llengües als comentaris ni als missatges de commit.
+
 **Un fitxer de tasca** (Sudoku):
 
 ```markdown
-# T03 · Validar una jugada
+# T03 · Validate a move
 
-Depèn de: T01 (model del tauler), T02 (render del tauler)
+Depends on: T01 (board model), T02 (board render)
 
-## Objectiu
-Funció pura `isValidMove(board, row, col, value)` a `src/rules.js`.
+## Goal
+Pure function `isValidMove(board, row, col, value)` in `src/rules.js`.
 
 ## Context
-El tauler és una matriu 9×9 de números (0 = buit), definida a T01.
-La interfície ja mostra el tauler (T02), però aquesta tasca no toca la interfície.
+The board is a 9×9 matrix of numbers (0 = empty), defined in T01.
+The interface already shows the board (T02), but this task does not touch the interface.
 
-## No facis
-- No modifiquis `src/render.js` ni l'HTML.
-- No afegeixis dependències.
+## Do not
+- Do not modify `src/render.js` or the HTML.
+- Do not add dependencies.
 
-## Criteris d'acceptació
-- Retorna `false` si el valor ja és a la fila, a la columna o al quadre 3×3.
-- Retorna `true` en qualsevol altre cas.
+## Acceptance criteria
+- Returns `false` if the value is already in the row, the column or the 3×3 box.
+- Returns `true` in any other case.
 
 ## Tests
-`tests/rules.test.mjs` amb un cas per a fila, columna, quadre i jugada vàlida. `npm test` en verd.
+`tests/rules.test.mjs` with one case for row, column, box and a valid move. `npm test` passes.
 ```
 
 **Plantilla** per a `tasks/TXX-nom.md`:
 
 ```markdown
-# TXX · Títol
-Depèn de: —
+# TXX · Title
+Depends on: —
 
-## Objectiu
+## Goal
 ## Context
-## No facis
-## Criteris d'acceptació
+## Do not
+## Acceptance criteria
 ## Tests
 ```
 
@@ -235,6 +237,7 @@ Llegeix @prompts/prompt-sudoku.md i genera els tres prompts a prompts/. Canvis r
 - L'estat només es guarda a PLAN.md.
 - Si la validació d'una tasca falla, torna a N:[ready] amb el motiu escrit a la línia de sota.
 - L'arnès s'ha de crear a .agents/, amb .opencode com a enllaç (sessió 02).
+- Els tres prompts, PLAN.md i les tasques s'han d'escriure en anglès.
 ```
 
 **2 · L'arnès.**
@@ -247,19 +250,19 @@ Implementa la descripció de @prompts/prompt-sudoku-arnes.md
 
 ```text
 Implementa la descripció de @prompts/prompt-sudoku-tasques.md. Cada tasca de tasks/TXX-nom.md ha de seguir aquesta plantilla:
-# TXX · Títol
-Depèn de: —
-## Objectiu
+# TXX · Title
+Depends on: —
+## Goal
 ## Context
-## No facis
-## Criteris d'acceptació
+## Do not
+## Acceptance criteria
 ## Tests
 ```
 
 **4 · `AGENTS.md`.**
 
 ```text
-Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasques.
+Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasques. Escriu-lo en anglès.
 ```
 
 Revisa les tasques **abans** d'implementar-les: cada una té una sola responsabilitat? Es pot validar amb un test? Diu què no ha de fer? Les dependències de `PLAN.md` són correctes? Corregeix els fitxers a mà si cal: són teus.
@@ -337,7 +340,7 @@ agent: orchestrator
 Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
 2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
-3. Delegate the implementation to the implementation subagent. Respect the "No facis" section of the task.
+3. Delegate the implementation to the implementation subagent. Respect the "Do not" section of the task.
 4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion. If the task changes the interface, also check it with the Playwright MCP at http://localhost:3000.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.

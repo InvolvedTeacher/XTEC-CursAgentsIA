@@ -20,7 +20,7 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
 3. Amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`plan`**, executa aquest prompt:
    ```text
    Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
-   Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. No implementis res.
+   Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
    ```
 
    L'agent `plan` no modifica el projecte: el pla queda a la conversa, no en cap arxiu del repositori. Llegeix-lo i demana-li els canvis que calguin.

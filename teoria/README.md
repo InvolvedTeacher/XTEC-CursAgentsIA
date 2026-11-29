@@ -42,12 +42,12 @@ Cada tema acaba amb una **tasca** petita (T1–T8) sobre un mateix projecte, amb
 | Tasca | Què es fa a classe | Ampliació opcional |
 |---|---|---|
 | [T1](../enunciats/01%20-%20Tasca%20T1.md) | Repositori, `opencode.json`, `PLAN.md` i dades | — |
-| [T2](../enunciats/02%20-%20Tasca%20T2.md) | Arnès SDD muntat de zero i una tasca amb `/next-task` (és la pràctica) | Les altres dues tasques |
+| [T2](../enunciats/02%20-%20Tasca%20T2.md) | Arnès SDD muntat de zero i una tasca amb `/next-task` (és la pràctica). L'aplicació queda a mitges | Les altres dues tasques, a mà |
 | [T3](../enunciats/03%20-%20Tasca%20T3.md) | L'eina `cli/` feta pas a pas, amb el proxy i amb Ollama (és la pràctica) | Més funcions i tests |
 | [T4](../enunciats/04%20-%20Tasca%20T4.md) | Una issue, una captura amb Playwright i l'MCP `task-contract` (és la pràctica) | Més issues, i el `reviewer` amb Playwright i `task-contract` |
 | [T5](../enunciats/05%20-%20Tasca%20T5.md) | Resum per alumne a Google Sheets (és la pràctica) | Notes ponderades i Gmail |
 | [T6](../enunciats/06%20-%20Tasca%20T6.md) | `docs/normativa.md` amb la font citada (final de la pràctica) | Penalitzacions amb `/next-task` |
-| [T7](../enunciats/07%20-%20Tasca%20T7.md) | Tres tasques en Markdown amb `/next-md-task` i el bucle `/run-tasks` (és la pràctica) | Tasca programada, `DECISIONS.md` i `HANDOFF.md` |
+| [T7](../enunciats/07%20-%20Tasca%20T7.md) | La issue de la T4 com a tasca en Markdown, i el bucle `/run-tasks` acaba l'aplicació (és la pràctica) | Tasca programada, `DECISIONS.md` i `HANDOFF.md` |
 | [T8](../enunciats/08%20-%20Tasca%20T8.md) | Comparativa de dos models a `docs/models.md` | KV cache, TensorFold o Strata |
 
 El [projecte final](Projecte%20final.md) és un PDF que recull les tasques i la valoració de l'alumne; l'avaluació es fa a partir d'aquest document.

@@ -10,6 +10,8 @@
 
 Aquest arnès és el del projecte del curs: **les tasques següents el faran créixer** (la T4, la T7 i la T8 el fan servir), de manera que ha de quedar complet.
 
+> **L'aplicació queda a mitges, i és expressament.** En aquesta tasca es munta l'arnès i es comprova que funciona fent **una sola tasca**, la T01. En acabar, la web només mostra la llista de pràctiques, i la T02 i la T03 queden pendents a `docs/tasks.json`. No és feina que t'hagis deixat: a la sessió 07 veurem els **bucles agèntics**, i a la T7 serà l'agent qui acabi l'aplicació tot sol, tasca a tasca, mentre tu el supervises.
+
 > **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
 ## Punt de partida
@@ -96,7 +98,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 ```text
 Crea tres agents per treballar amb Spec Driven Development. docs/tasks.json és un array JSON on cada tasca té id, title, status ("pending" o "done") i acceptance (una llista de criteris que es poden verificar); encara no existeix i no l'has de crear ara.
 - .agents/agents/orchestrator.md: llegeix docs/tasks.json, troba la primera tasca pendent, demana al programmer que la implementi, demana al reviewer que la verifiqui i només la marca com a feta quan es compleixen tots els criteris d'acceptació. No escriu codi: l'únic fitxer que pot editar és docs/tasks.json.
-- .agents/agents/programmer.md: implementa només la tasca actual, amb canvis petits i sense dependències, i informa dels fitxers que ha canviat.
+- .agents/agents/programmer.md: implementa només la tasca actual, amb canvis petits i sense dependències, i informa dels fitxers que ha canviat. Escriu sempre en anglès el codi, els comentaris i els noms de fitxers, funcions i variables, encara que la tasca estigui escrita en català; només el text que veu l'usuari a la web és en català.
 - .agents/agents/reviewer.md: revisa els fitxers canviats, verifica cada criteri d'acceptació, comprova que el que ja funcionava continua funcionant i l'accessibilitat bàsica, i diu si la tasca es pot marcar com a feta. No pot editar cap fitxer ni engegar cap servidor: només llegeix i, més endavant, executarà les proves.
 Cada fitxer ha de tenir una capçalera d'OpenCode 2 amb description, mode i permissions: l'orchestrator té mode primary; el programmer i el reviewer, mode subagent. permissions és una llista de regles amb action, resource i effect (allow, ask o deny); les accions són read, grep, glob, edit, shell, subagent i skill. No facis servir el format antic (permission, bash, task, tools). Guanya l'última regla que coincideix: posa primer la regla que ho denega tot (action "*", resource "*", effect deny) i després el que cada agent sí que pot fer. L'orchestrator ha de poder cridar els subagents programmer i reviewer. Si cal, busca a la documentació d'OpenCode 2.
 Escriu en anglès el contingut dels fitxers que creïs. Els noms de fitxers, carpetes, funcions i variables, i les claus JSON, també en anglès.
@@ -178,6 +180,7 @@ Inclou-hi:
 - Skills disponibles: project-design i code-review.
 - L'estructura del projecte: la web a webs/, les dades a data/lliuraments.json i les proves a tests/.
 - Una secció "Validation" amb les regles de npm test.
+- Una secció "Language": tot l'arnès (agents, comandes, skills i aquest AGENTS.md), el codi, els comentaris, els noms de fitxers i funcions, les claus JSON, docs/tasks.json, PLAN.md, les tasques i els missatges de commit s'escriuen sempre en anglès, encara que l'usuari escrigui en català. Les respostes a l'usuari es fan en la seva llengua.
 Escriu AGENTS.md en anglès.
 Ara no implementis l'aplicació.
 ```
@@ -213,7 +216,7 @@ Ara no implementis l'app.
 
 1. Surt d'OpenCode i torna-hi a entrar perquè carregui l'arnès. Amb MAJ + TAB ha d'aparèixer l'agent `orchestrator`, i escrivint `/` hi ha d'haver `/next-task`.
 2. Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-task` **una vegada**: l'orchestrator ha de triar la T01 i delegar-la al programmer i al reviewer.
-3. Comprova `docs/tasks.json`: la T01 ha passat a `done`? L'informe del reviewer inclou la sortida de `npm test`? Si la tasca queda `pending`, llegeix l'informe i decideix si cal corregir la tasca o l'arnès.
+3. Comprova `docs/tasks.json`: la T01 ha passat a `done` i la T02 i la T03 continuen `pending`? L'informe del reviewer inclou la sortida de `npm test`? Si la tasca queda `pending`, llegeix l'informe i decideix si cal corregir la tasca o l'arnès.
 4. Per veure la web, executa `npx serve .` en un altre terminal, des de `lliuraments`, i obre `http://localhost:3000/webs/`. La pàgina llegeix `data/lliuraments.json`, i això no funciona obrint l'HTML amb doble clic (`file://`).
 5. **Torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`) abans de continuar: la comanda deixa la conversa amb l'agent `orchestrator`, que no pot fer `git` ni editar la resta d'arxius.
 
@@ -229,4 +232,4 @@ Fes un commit de tots els canvis, crea l'etiqueta t2 i fes push de la branca mai
 
 **Lliurable:** enllaç a l'etiqueta `t2` de `lliuraments`, amb l'arnès a `.agents/`, `AGENTS.md`, `docs/tasks.json` amb la T01 `done` i `npm test` en verd.
 
-**Ampliació (opcional):** executa `/next-task` dues vegades més per fer la T02 i la T03.
+**Ampliació (opcional):** executa `/next-task` dues vegades més per fer la T02 i la T03 a mà. Si no ho fas, no passa res: les acabarà el bucle de la T7.

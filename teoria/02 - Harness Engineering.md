@@ -619,7 +619,7 @@ L'app es divideix en tasques petites, cadascuna amb una funció que es pot prova
 | T02 | Per a cada pràctica, taula d'alumnes amb l'estat: lliurat, tard o pendent | `isLate(date, dueDate)` |
 | T03 | Resum per alumne: quantes en té de lliurades, tard i pendents | `summary(student, practices, deliveries)` |
 
-A classe només s'executa `/next-task` un cop, per fer la T01. La T02 i la T03 són l'ampliació.
+A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: la T02 i la T03 es queden pendents, i a la sessió 07 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
 
 ## Resum
 

@@ -23,6 +23,7 @@ Llegeix @prompts/prompt-sudoku.md i genera els tres prompts a prompts/. Canvis r
 - L'estat només es guarda a PLAN.md.
 - Si la validació d'una tasca falla, torna a N:[ready] amb el motiu escrit a la línia de sota.
 - L'arnès s'ha de crear a .agents/, amb .opencode com a enllaç (sessió 02).
+- Els tres prompts, PLAN.md i les tasques s'han d'escriure en anglès.
 ```
 
 ### Pas 2 · L'arnès
@@ -35,22 +36,22 @@ Implementa la descripció de @prompts/prompt-sudoku-arnes.md
 
 ```text
 Implementa la descripció de @prompts/prompt-sudoku-tasques.md. Cada tasca de tasks/TXX-nom.md ha de seguir aquesta plantilla:
-# TXX · Títol
-Depèn de: —
-## Objectiu
+# TXX · Title
+Depends on: —
+## Goal
 ## Context
-## No facis
-## Criteris d'acceptació
+## Do not
+## Acceptance criteria
 ## Tests
 ```
 
 ### Pas 4 · `AGENTS.md`
 
 ```text
-Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasques.
+Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasques. Escriu-lo en anglès.
 ```
 
-**Comprova-ho:** cada tasca té una sola responsabilitat, un test, una secció «No facis», i les dependències de `PLAN.md` són correctes. Corregeix a mà el que calgui.
+**Comprova-ho:** cada tasca té una sola responsabilitat, un test, una secció «Do not», i les dependències de `PLAN.md` són correctes. Corregeix a mà el que calgui.
 
 ---
 
@@ -69,7 +70,7 @@ agent: orchestrator
 Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
 2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
-3. Delegate the implementation to the implementation subagent. Respect the "No facis" section of the task.
+3. Delegate the implementation to the implementation subagent. Respect the "Do not" section of the task.
 4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion. If the task changes the interface, also check it with the Playwright MCP at http://localhost:3000.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.

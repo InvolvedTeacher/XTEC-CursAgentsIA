@@ -2,7 +2,7 @@
 
 > Enunciat de la tasca de la sessió 07, que és també la pràctica de la sessió. La teoria és a [07 - ATD i treball autònom](../teoria/07%20-%20ATD%20i%20treball%20aut%C3%B2nom.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
 
-**Objectiu:** que l'agent implementi la funcionalitat que vas descriure com a issue a la T4, ara escrita com a tasca en Markdown, i que després faci dues tasques més tot sol amb un bucle.
+**Objectiu:** que l'agent implementi la funcionalitat que vas descriure com a issue a la T4, ara escrita com a tasca en Markdown, i que després **acabi l'aplicació tot sol** amb un bucle: les tasques que van quedar pendents a la T2.
 
 **Repositori:** `lliuraments`. Tot el que demana la tasca es crea allà.
 
@@ -29,18 +29,19 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
 Fes servir l'MCP de GitHub per llegir la issue oberta d'aquest repositori (la de la T4). Redacta-la com una tasca a tasks/TXX-nom.md, on XX és el primer número que no faci servir docs/tasks.json, amb aquesta plantilla:
-# TXX · Títol
-Depèn de: —
-## Objectiu
+# TXX · Title
+Depends on: —
+## Goal
 ## Context
-## No facis
-## Criteris d'acceptació
+## Do not
+## Acceptance criteria
 ## Tests
 La tasca ha de tenir una sola responsabilitat i s'ha de poder validar amb npm test: la lògica va a webs/lliuraments.js com a funció pura, amb el seu test a tests/lliuraments.test.mjs.
-Afegeix al final de PLAN.md una secció "## Tasques" amb una línia per a aquesta tasca i l'estat 1:[ready]. No toquis la resta de PLAN.md. No implementis res.
+Escriu la tasca en anglès, encara que la issue sigui en català.
+Afegeix al final de PLAN.md una secció "## Tasks" amb una línia per a aquesta tasca i l'estat 1:[ready]. No toquis la resta de PLAN.md. No implementis res.
 ```
 
-**Comprova-ho:** llegeix la tasca. Té una sola responsabilitat? Diu què no ha de fer? Es pot validar amb una prova? Corregeix-la a mà si cal: és teva.
+**Comprova-ho:** llegeix la tasca. Té una sola responsabilitat? Diu què no ha de fer (apartat *Do not*)? Es pot validar amb una prova? Corregeix-la a mà si cal: és teva.
 
 ## Pas 2 · La comanda `/next-md-task`
 
@@ -57,13 +58,13 @@ agent: orchestrator
 # /next-md-task — one Markdown task
 
 Use the agents defined in .agents/agents/: orchestrator, programmer and reviewer.
-1. Read the "## Tasques" section of PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
+1. Read the "## Tasks" section of PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
 2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
-3. Delegate the implementation to the programmer. Respect the "No facis" section of the task.
+3. Delegate the implementation to the programmer. Respect the "Do not" section of the task.
 4. Change the status to N:[in review] and delegate the validation to the reviewer: npm test (all tests, not only the new ones) and every acceptance criterion.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
-Only the orchestrator edits PLAN.md, and only its "## Tasques" section. Never work on more than one task.
+Only the orchestrator edits PLAN.md, and only its "## Tasks" section. Never work on more than one task.
 ```
 
 **Comprova-ho:** la capçalera té `description` i `agent: orchestrator`, i `next-task.md` no ha canviat.
@@ -78,20 +79,21 @@ Only the orchestrator edits PLAN.md, and only its "## Tasques" section. Never wo
 
 **Comprova-ho:** la tasca és `[done]` a `PLAN.md`, `npm test` passa i `git log` té un commit `TXX: …`.
 
-## Pas 4 · Dues tasques més
+## Pas 4 · Les tasques pendents de la T2
 
-Perquè el bucle tingui feina, calen més tasques a punt.
+A la T2 l'aplicació va quedar a mitges: la T02 i la T03 són encara `pending` a `docs/tasks.json`. Ara les passem al format Markdown perquè les faci el bucle. Si ja les vas fer a l'ampliació de la T2, el prompt n'escriu dues de noves.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Escriu dues tasques més a tasks/, amb la mateixa plantilla que la que ja hi ha i numerades a continuació:
-- Marcar visualment la pràctica amb la data límit més propera que encara no ha vençut.
-- Mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat.
-Cada tasca ha de tenir una sola responsabilitat i una funció pura a webs/lliuraments.js amb el seu test. Afegeix-les a la secció "## Tasques" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si una depèn d'una altra que no està feta, posa-li [backlog] i indica-ho a "Depèn de". No implementis res.
+Mira docs/tasks.json.
+- Si hi queden tasques amb status "pending", passa-les al format Markdown: escriu un fitxer a tasks/ per a cadascuna, amb el mateix id (T02, T03…), la mateixa plantilla que la tasca que ja hi ha i els seus criteris d'acceptació, i després treu-les de docs/tasks.json, perquè cada tasca només sigui en un lloc. No toquis les tasques "done".
+- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació: marcar visualment la pràctica amb la data límit més propera que encara no ha vençut, i mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat.
+Escriu les tasques en anglès.
+Cada tasca ha de tenir una sola responsabilitat i una funció pura a webs/lliuraments.js amb el seu test. Afegeix-les a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si una depèn d'una altra que no està feta, posa-li [backlog] i indica-ho a "Depèn de". No implementis res.
 ```
 
-**Comprova-ho:** hi ha tres fitxers a `tasks/`, i `PLAN.md` té la primera a `[done]` i les dues noves a `[ready]` (o `[backlog]`).
+**Comprova-ho:** hi ha tres fitxers a `tasks/`, `PLAN.md` té la primera a `[done]` i les altres dues a `[ready]` (o `[backlog]`), i a `docs/tasks.json` ja no queda cap tasca `pending`.
 
 ## Pas 5 · El bucle `/run-tasks`
 
@@ -118,7 +120,7 @@ Surt d'OpenCode, torna-hi a entrar i escriu `/run-tasks 2`. Mentre treballa, seg
 
 Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o `/new`): els passos 6 i 7 no els pot fer l'`orchestrator`.
 
-**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
+**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Obre la web: ara l'aplicació és completa, amb l'estat de cada alumne i el resum. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
 
 > El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 
@@ -138,7 +140,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
 ```
 
-**Comprova-ho:** la issue surt tancada a GitHub. `AGENTS.md` anomena `/next-md-task` i `/run-tasks`, i diu que hi ha dues fonts de tasques: `docs/tasks.json` (amb `/next-task`) i la secció `## Tasques` de `PLAN.md` amb els fitxers `tasks/T*.md`.
+**Comprova-ho:** la issue surt tancada a GitHub. `AGENTS.md` anomena `/next-md-task` i `/run-tasks`, i diu que hi ha dues fonts de tasques: `docs/tasks.json` (amb `/next-task`) i la secció `## Tasks` de `PLAN.md` amb els fitxers `tasks/T*.md`.
 
 ## Pas 7 · Etiqueta i push
 
@@ -150,7 +152,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Fes un commit dels canvis que quedin, crea l'etiqueta t7 i fes push de la branca main i de les etiquetes.
 ```
 
-**Lliurable:** enllaç a l'etiqueta `t7` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasques` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca, la issue tancada i `AGENTS.md` actualitzat.
+**Lliurable:** enllaç a l'etiqueta `t7` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca, la issue tancada i `AGENTS.md` actualitzat.
 
 ## Ampliació (opcional)
 
