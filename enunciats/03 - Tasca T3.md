@@ -50,7 +50,7 @@ Escriu les tasques en anglès. No implementis res.
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'orchestrator no pot editar PLAN.md o fer git add i git commit, ajusta-li els permisos només per a això. No toquis .agents/commands/next-task.md.
+Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Després, afegeix a les permissions de l'orchestrator només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *". No li donis cap altre permís de shell. Actualitza també el text de l'agent perquè digui que, amb aquesta comanda, edita la secció "## Tasks" de PLAN.md i fa el commit. No toquis .agents/commands/next-task.md.
 ---
 description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
 agent: orchestrator
@@ -65,6 +65,7 @@ Use the agents defined in .agents/agents/: orchestrator, programmer and reviewer
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
 Only the orchestrator edits PLAN.md, and only its "## Tasks" section. Never work on more than one task.
+The orchestrator makes the commit itself. Its only shell commands are git status, git diff, git log, git add and git commit: run them one at a time, never chained with && or ;.
 ```
 
 **Comprova-ho:** la capçalera té `description` i `agent: orchestrator`, i `next-task.md` no ha canviat.

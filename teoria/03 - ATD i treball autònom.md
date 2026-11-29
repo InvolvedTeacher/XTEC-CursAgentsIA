@@ -330,7 +330,7 @@ Cal poder treure la revisió humana, amb tests o amb avaluacions fetes per subag
 Al repositori de la demostració, `ia-03-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
 
 ```text
-Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Si l'orquestrador no pot editar PLAN.md o fer git commit, ajusta-li els permisos només per a això.
+Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Després, afegeix a les permissions de l'orquestrador només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *".
 ---
 description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
 agent: orchestrator
@@ -345,6 +345,7 @@ Use the agents defined in .agents/agents/.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
 Only the orchestrator edits PLAN.md. Never work on more than one task.
+The orchestrator makes the commit itself. Its only shell commands are git status, git diff, git log, git add and git commit: run them one at a time, never chained with && or ;.
 ```
 
 En un altre terminal, des de `ia-03-sudoku`, serveix el projecte i deixa'l obert: si el Sudoku fa servir mòduls de JavaScript, obrir l'HTML directament des del disc (`file://`) no funciona. Quan arribem a la sessió 05, el mateix servidor el farà servir Playwright:
