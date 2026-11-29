@@ -1,4 +1,4 @@
-# 03 · Function calling i models locals
+# 04 · Function calling i models locals
 
 > **Objectius de la sessió**
 > - Entendre com un model demana executar funcions del nostre programa.
@@ -10,9 +10,9 @@
 | Explicació · part A: function calling (§1–8) | 30 min |
 | Explicació · part B: models locals (§9) | 10 min |
 | Guiat · demostració del docent: una eina CMD ja feta, pregunta a pregunta, llegint els logs | 15 min |
-| Activitat · tasca T3, cada alumne pel seu compte: l'eina `cli/` de `lliuraments`, amb el proxy i amb Ollama | 1 h 25 min |
+| Activitat · tasca T4, cada alumne pel seu compte: l'eina `cli/` de `lliuraments`, amb el proxy i amb Ollama | 1 h 25 min |
 | **Total a classe** | **2 h 20 min** (40 min d'explicació, 15 min de demostració i 1 h 25 min d'activitat) |
-| Fora de classe | Res. Opcional: l'ampliació de la T3 |
+| Fora de classe | Res. Opcional: l'ampliació de la T4 |
 
 Abans de classe: instal·la Ollama i descarrega el model (`ollama pull granite4.1:3b`, uns 2 GB).
 
@@ -272,21 +272,21 @@ L'error torna al model com a missatge `tool`: pot corregir la crida o explicar-h
 
 ---
 
-## Demostració del docent · Eina CMD amb function calling (`ia-03-function-calling`)
+## Demostració del docent · Eina CMD amb function calling (`ia-04-function-calling`)
 
-> **Demostració.** Aquesta eina la porta feta el docent, en un repositori seu de proves, i n'ensenya el funcionament: fa les preguntes del final i llegeix els logs amb el grup. Els vuit passos amb què s'ha construït es deixen aquí com a referència. A la T3 cada alumne en construeix una d'igual, pas a pas, sobre les dades del seu projecte: els prompts són a l'[enunciat de la T3](../enunciats/03%20-%20Tasca%20T3.md).
+> **Demostració.** Aquesta eina la porta feta el docent, en un repositori seu de proves, i n'ensenya el funcionament: fa les preguntes del final i llegeix els logs amb el grup. Els vuit passos amb què s'ha construït es deixen aquí com a referència. A la T4 cada alumne en construeix una d'igual, pas a pas, sobre les dades del seu projecte: els prompts són a l'[enunciat de la T4](../enunciats/04%20-%20Tasca%20T4.md).
 
-Crea a GitHub un repositori nou i buit `ia-03-function-calling`, clona'l i obre-hi OpenCode, com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el prompt del pas 0 del [fitxer de prompts](assets/prompts-03-function-calling.md) (el mateix de la sessió 01): ignora `*.env` i `node_modules/`.
+Crea a GitHub un repositori nou i buit `ia-04-function-calling`, clona'l i obre-hi OpenCode, com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el prompt del pas 0 del [fitxer de prompts](assets/prompts-04-function-calling.md) (el mateix de la sessió 01): ignora `*.env` i `node_modules/`.
 
 ```bash
-git clone https://github.com/<usuari>/ia-03-function-calling.git
-cd ia-03-function-calling
+git clone https://github.com/<usuari>/ia-04-function-calling.git
+cd ia-04-function-calling
 opencode
 ```
 
-Tota la sessió es fa en aquest repositori: l'eina CMD es crea a `app/` i a la part B la farem funcionar amb un model local. Construïm l'eina CMD amb OpenCode, prompt a prompt. Els blocs de text de cada pas són prompts: enganxa'ls a OpenCode, obert dins `ia-03-function-calling`. Després de cada pas, **llegeix el codi generat**.
+Tota la sessió es fa en aquest repositori: l'eina CMD es crea a `app/` i a la part B la farem funcionar amb un model local. Construïm l'eina CMD amb OpenCode, prompt a prompt. Els blocs de text de cada pas són prompts: enganxa'ls a OpenCode, obert dins `ia-04-function-calling`. Després de cada pas, **llegeix el codi generat**.
 
-> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-03-function-calling.md`](assets/prompts-03-function-calling.md). Hi ha els passos 0–8 en ordre, cadascun amb el seu bloc i la comprovació. El repositori comença **buit**: no es copia cap projecte, tot el codi el genera OpenCode amb aquests prompts.
+> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-04-function-calling.md`](assets/prompts-04-function-calling.md). Hi ha els passos 0–8 en ordre, cadascun amb el seu bloc i la comprovació. El repositori comença **buit**: no es copia cap projecte, tot el codi el genera OpenCode amb aquests prompts.
 
 ### Pas 1 · Projecte
 
@@ -314,7 +314,7 @@ Encara no creïs src/llm.js, src/tools.js ni data/: els creen els passos següen
 Comprova que el .gitignore ignora app/settings.env (la regla *.env ja ho fa) però no app/settings.env.example.
 ```
 
-Comprova-ho al terminal, des de la carpeta `ia-03-function-calling`:
+Comprova-ho al terminal, des de la carpeta `ia-04-function-calling`:
 
 ```bash
 cd app
@@ -466,7 +466,7 @@ Fes el codi senzill: un sol bucle a app.js i cap fitxer nou.
 Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-Prova-ho al terminal, des de la carpeta `ia-03-function-calling/app` (una pregunta per execució):
+Prova-ho al terminal, des de la carpeta `ia-04-function-calling/app` (una pregunta per execució):
 
 ```bash
 npm start -- "Quines tasques pendents té la Júlia?"
@@ -493,7 +493,7 @@ ollama pull granite4.1:3b
 ollama list
 ```
 
-A la T3 ho faràs amb la teva eina, a `cli/settings.env`. A la demostració, amb l'eina de dalt: edita `app/settings.env`: comenta les línies del proxy i activa les d'Ollama (sense clau). No cal canviar cap línia de codi: el format de la petició és el mateix.
+A la T4 ho faràs amb la teva eina, a `cli/settings.env`. A la demostració, amb l'eina de dalt: edita `app/settings.env`: comenta les línies del proxy i activa les d'Ollama (sense clau). No cal canviar cap línia de codi: el format de la petició és el mateix.
 
 ```ini
 # Proxy del curs
@@ -507,7 +507,7 @@ OPENAI_MODEL="granite4.1:3b"
 OPENAI_API_KEY=""
 ```
 
-Torna a fer les mateixes preguntes, des de `ia-03-function-calling/app`:
+Torna a fer les mateixes preguntes, des de `ia-04-function-calling/app`:
 
 ```bash
 npm start -- "Quines tasques pendents té la Júlia?"
@@ -518,9 +518,9 @@ Compara els logs amb els del proxy. Un model petit pot trigar més, equivocar-se
 
 ---
 
-## Tasca de la sessió · Projecte «Lliuraments» (T3)
+## Tasca de la sessió · Projecte «Lliuraments» (T4)
 
-L'enunciat de la T3 és a [enunciats/03 - Tasca T3.md](../enunciats/03%20-%20Tasca%20T3.md).
+L'enunciat de la T4 és a [enunciats/04 - Tasca T4.md](../enunciats/04%20-%20Tasca%20T4.md).
 
 ## Resum
 

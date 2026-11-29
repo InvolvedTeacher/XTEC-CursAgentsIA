@@ -1,6 +1,6 @@
-# Prompts · Sessió 04 · MCPs: GitHub, Playwright i MCP propi
+# Prompts · Sessió 05 · MCPs: GitHub, Playwright i MCP propi
 
-Prompts de [04 - MCPs GitHub, Playwright i MCP propi](../04%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md), en ordre i preparats per copiar i enganxar.
+Prompts de [05 - MCPs GitHub, Playwright i MCP propi](../05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
@@ -131,8 +131,8 @@ Fes una captura del resultat, llegeix el número que mostra i comprova que és c
 
 ---
 
-# Tasca T4 · Projecte «Lliuraments»
+# Tasca T5 · Projecte «Lliuraments»
 
-La T4 és la pràctica de la sessió: una issue, una captura amb Playwright i l'MCP propi `task-contract`, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
+La T5 és la pràctica de la sessió: una issue de principi a fi (creada, implementada amb `/next-md-task` i tancada), una captura amb Playwright i l'MCP propi `task-contract`, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-👉 [enunciats/04 - Tasca T4.md](../../enunciats/04%20-%20Tasca%20T4.md)
+👉 [enunciats/05 - Tasca T5.md](../../enunciats/05%20-%20Tasca%20T5.md)

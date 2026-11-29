@@ -1,11 +1,11 @@
-# 04 · MCPs: GitHub, Playwright i MCP propi
+# 05 · MCPs: GitHub, Playwright i MCP propi
 
 > **Objectius de la sessió**
 > - Entendre què és el *Model Context Protocol* i quan fer-lo servir en lloc d'una tool.
 > - Instal·lar i fer servir MCPs públics: GitHub, Playwright i `computer-use` (control de l'escriptori).
 > - Crear un MCP propi.
 >
-> Els MCPs de Google (Sheets i Gmail) són a la [sessió 05](05%20-%20Serveis%20de%20Google%20per%20a%20agents.md).
+> Els MCPs de Google (Sheets i Gmail) són a la [sessió 06](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md).
 
 | Bloc | Temps |
 |---|---|
@@ -14,11 +14,11 @@
 | Explicació · MCP d'escriptori `computer-use`, com a demostració del professor (§5) | 15 min |
 | Guiat · token i instal·lació dels MCPs (§2): el docent ho projecta i cada alumne ho fa alhora, a `lliuraments` | 30 min |
 | Guiat · demostració del docent: sis issues i un bug reproduït amb Playwright (§3–4) | 15 min |
-| Activitat · tasca T4, cada alumne pel seu compte: una issue, una captura i l'MCP `task-contract` | 70 min |
+| Activitat · tasca T5, cada alumne pel seu compte: una issue de principi a fi, una captura i l'MCP `task-contract` | 70 min |
 | **Total a classe** | **2 h 35 min** (40 min d'explicació, 45 min de treball guiat i 1 h 10 min d'activitat) |
-| Fora de classe | Res. Opcional: l'ampliació de la T4 |
+| Fora de classe | Res. Opcional: l'ampliació de la T5 |
 
-> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-04-mcp.md`](assets/prompts-04-mcp.md). Hi ha els de l'activitat guiada i els de la demostració. Els de la T4 són al seu enunciat. Són en català, però demanen en **anglès** el codi, els noms de fitxers i funcions i el contingut dels fitxers que crea l'agent.
+> 📋 **Tots els prompts, a punt per copiar:** [`assets/prompts-05-mcp.md`](assets/prompts-05-mcp.md). Hi ha els de l'activitat guiada i els de la demostració. Els de la T5 són al seu enunciat. Són en català, però demanen en **anglès** el codi, els noms de fitxers i funcions i el contingut dels fitxers que crea l'agent.
 
 ---
 
@@ -38,7 +38,7 @@ flowchart LR
   P --> M1[MCP GitHub]
   P --> M2[MCP Playwright]
   P --> M5[MCP computer-use]
-  P --> M3[MCP Google Sheets<br/>sessió 05]
+  P --> M3[MCP Google Sheets<br/>sessió 06]
   P --> M4[MCP propi]
 ```
 
@@ -58,7 +58,7 @@ flowchart LR
 | Base de dades | Consultar una BD local o remota |
 | Sistema intern | Operar amb un ERP d'empresa |
 | API externa | Accés controlat a un servei remot |
-| Documents | Consultar documents indexats (RAG, sessió 06) |
+| Documents | Consultar documents indexats (RAG, sessió 07) |
 | Validació | Assegurar que les respostes segueixen un format |
 
 Catàlegs: el registre oficial <https://registry.modelcontextprotocol.io/> i <https://mcpmarket.com/>. En aquesta sessió:
@@ -84,11 +84,11 @@ Catàlegs: el registre oficial <https://registry.modelcontextprotocol.io/> i <ht
 
 > ⚠️ És un token de **proves**: qui el tingui pot llegir i modificar tots els teus repositoris, també els privats. Posa-hi una caducitat curta (per exemple, 30 dies), no el comparteixis mai i **revoca'l** en acabar el curs. En un projecte real, fes servir un token *fine-grained* amb *Only select repositories* i només els permisos que calguin.
 
-![Token classic](assets/images/captures/04-github-token-classic.png)
+![Token classic](assets/images/captures/05-github-token-classic.png)
 
 **Fine-grained** (per a projectes reals): *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token*. Tria els repositoris i els permisos un per un. És més segur, però cal afegir-hi cada repositori nou: per això al curs fem servir el *classic*.
 
-![Token fine-grained](assets/images/captures/04-github-token-fine-grained.png)
+![Token fine-grained](assets/images/captures/05-github-token-fine-grained.png)
 
 Guarda el token **fora de qualsevol projecte**, a `~/.secrets/github_token` (només el valor, en una sola línia). Com que no és dins de cap repositori, no es pot pujar mai a GitHub per error. A macOS, amb el token copiat:
 
@@ -159,7 +159,7 @@ El fitxer global és fora del projecte: OpenCode et demanarà permís per escriu
 
 Reinicia OpenCode i comprova-ho amb `opencode mcp list` (al terminal): han de sortir `github` i `playwright` connectats. Com que són globals, també sortiran si executes `opencode mcp list` des de qualsevol altra carpeta.
 
-![MCPs disponibles](assets/images/captures/04-opencode-mcp-list.png)
+![MCPs disponibles](assets/images/captures/05-opencode-mcp-list.png)
 
 Executa aquest prompt a OpenCode dins del projecte:
 ```text
@@ -172,7 +172,7 @@ L'MCP no sap quina és «aquesta carpeta»: l'agent primer llegeix el `remote` d
 
 ## 3. MCP de GitHub: crear issues
 
-> **Demostració del docent.** Els apartats 3 i 4 els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T4, cadascú crea una issue i fa una captura al seu projecte.
+> **Demostració del docent.** Els apartats 3 i 4 els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T5, cadascú fa al seu projecte el cicle complet d'una issue (crear-la, convertir-la en tasca, que l'agent la implementi amb `/next-md-task` i tancar-la) i una captura amb Playwright.
 
 `todo-app.html` és la pàgina de la demostració: una llista de tasques amb sis errors introduïts a propòsit. Abans del prompt, crea la carpeta `webs/` al repositori de la demostració i copia-hi [`assets/todo-app.html`](assets/todo-app.html).
 
@@ -225,7 +225,7 @@ Playwright controla **un navegador**. [`computer-use-mcp`](https://github.com/za
 
 > ⚠️ **No és un entorn aïllat.** Per defecte és permissiu: pot executar scripts del sistema i llegir o escriure qualsevol fitxer al qual tinguis accés. Fes-lo servir només per a l'exercici, amb una llista d'aplicacions permeses, i **desactiva'l** quan acabis. Mentre treballa, no toquis el ratolí ni el teclat. La combinació `ctrl+alt+escape` l'atura. Per desactivar-lo des d'OpenCode, escriu `/mcp` i desactiva `computer-use`.
 
-> **A classe** aquest apartat és una demostració del professor. Fer-lo al teu ordinador és opcional: els permisos canvien a cada sistema operatiu i la T4 no el necessita.
+> **A classe** aquest apartat és una demostració del professor. Fer-lo al teu ordinador és opcional: els permisos canvien a cada sistema operatiu i la T5 no el necessita.
 
 ### Requisits i permisos
 
@@ -329,7 +329,7 @@ Un MCP propi permet obligar els agents a retornar una **estructura validada**. P
 └── reports.jsonl      (el crea el servidor amb el primer informe)
 ```
 
-El servidor es crea amb un sol prompt, que és al pas 4 de l'[enunciat de la T4](../enunciats/04%20-%20Tasca%20T4.md): fixa les dependències permeses, l'eina que exposa, on desa els informes i com es prova.
+El servidor es crea amb un sol prompt, que és al pas 4 de l'[enunciat de la T5](../enunciats/05%20-%20Tasca%20T5.md): fixa les dependències permeses, l'eina que exposa, on desa els informes i com es prova.
 
 Després de crear-lo cal reiniciar OpenCode i comprovar amb `opencode mcp list` que `task-contract` surt connectat. `node_modules/` ja és al `.gitignore` de la sessió 01 (la regla val per a qualsevol carpeta).
 
@@ -349,13 +349,13 @@ Per provar-lo s'envia un informe vàlid i un d'invàlid (pas 5 de l'enunciat): e
 
 **Estats de l'informe i de la tasca.** A `docs/tasks.json` una tasca només és `pending` o `done`. L'informe diu per què: `done` vol dir que la tasca passa a `done`; `failed` (els criteris no es compleixen) i `blocked` (falta alguna cosa externa) volen dir que es queda `pending`.
 
-A la T4 l'MCP es crea i es prova al projecte `lliuraments`. Fer que el `reviewer` cridi `submit_task_report` en acabar cada tasca n'és l'ampliació opcional.
+A la T5 l'MCP es crea i es prova al projecte `lliuraments`. Fer que el `reviewer` cridi `submit_task_report` en acabar cada tasca n'és l'ampliació opcional.
 
 Altres idees de MCP propi: `safe-edit` (edicions controlades i verificables), `sqlite-browser` (consultes segures a SQLite), `spreadsheet-reader` (llegir fulls de càlcul amb una interfície estable).
 
-## Tasca de la sessió · Projecte «Lliuraments» (T4)
+## Tasca de la sessió · Projecte «Lliuraments» (T5)
 
-L'enunciat de la T4 és a [enunciats/04 - Tasca T4.md](../enunciats/04%20-%20Tasca%20T4.md).
+L'enunciat de la T5 és a [enunciats/05 - Tasca T5.md](../enunciats/05%20-%20Tasca%20T5.md).
 
 ## Resum
 

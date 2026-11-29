@@ -23,7 +23,7 @@ Un apartat per a cada tasca, de mitja pàgina a una pàgina:
 
 | Què hi poses | Detall |
 |---|---|
-| Enllaç | L'etiqueta de la tasca al repositori `lliuraments` (`https://github.com/<usuari>/lliuraments/tree/t1` … `t8`) i, a la T5, el full de Google Sheets |
+| Enllaç | L'etiqueta de la tasca al repositori `lliuraments` (`https://github.com/<usuari>/lliuraments/tree/t1` … `t8`) i, a la T6, el full de Google Sheets |
 | Què has fet | Dues o tres frases amb les teves paraules |
 | Evidència | Una captura o un fragment curt: la web, la sortida de `npm test`, la resposta de la CLI, les issues, `PLAN.md`… |
 | Dificultats | Què ha fallat i com ho has resolt, o fins on has arribat |
@@ -34,11 +34,11 @@ Si una tasca no l'has pogut acabar, inclou-la igualment: explica fins on has arr
 |---|---|---|
 | T1 | [01 · Agents IA i OpenCode](01%20-%20Agents%20IA%20i%20OpenCode.md) | Repositori, `opencode.json` i pla del projecte |
 | T2 | [02 · Harness Engineering](02%20-%20Harness%20Engineering.md) | Arnès SDD muntat de zero i una tasca validada amb tests |
-| T3 | [03 · Function calling i models locals](03%20-%20Function%20calling%20i%20models%20locals.md) | L'eina `cli/` amb function calling, amb el proxy i amb Ollama |
-| T4 | [04 · MCPs GitHub, Playwright i MCP propi](04%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md) | Una issue a GitHub, una captura amb Playwright i l'MCP `task-contract` |
-| T5 | [05 · Serveis de Google per a agents](05%20-%20Serveis%20de%20Google%20per%20a%20agents.md) | Resum per alumne en un full de Google Sheets |
-| T6 | [06 · RAGs i serveis de dades](06%20-%20RAGs%20i%20serveis%20de%20dades.md) | Normativa al RAG local, amb la font citada |
-| T7 | [07 · ATD i treball autònom](07%20-%20ATD%20i%20treball%20autònom.md) | Tres tasques en Markdown amb `/next-md-task` i el bucle `/run-tasks` |
+| T3 | [03 · ATD i treball autònom](03%20-%20ATD%20i%20treball%20autònom.md) | Tasques en Markdown, `/next-md-task` i el bucle `/run-tasks`, que acaba l'aplicació |
+| T4 | [04 · Function calling i models locals](04%20-%20Function%20calling%20i%20models%20locals.md) | L'eina `cli/` amb function calling, amb el proxy i amb Ollama |
+| T5 | [05 · MCPs GitHub, Playwright i MCP propi](05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md) | Una issue de principi a fi, una captura amb Playwright i l'MCP `task-contract` |
+| T6 | [06 · Serveis de Google per a agents](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md) | Resum per alumne en un full de Google Sheets |
+| T7 | [07 · RAGs i serveis de dades](07%20-%20RAGs%20i%20serveis%20de%20dades.md) | Normativa al RAG local, amb la font citada |
 | T8 | [08 · Servidors d'inferència](08%20-%20Servidors%20d'inferència.md) | Comparativa de models i servidors |
 
 ## Com fer el PDF

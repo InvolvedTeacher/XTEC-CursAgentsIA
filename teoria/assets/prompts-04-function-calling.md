@@ -1,11 +1,11 @@
-# Prompts · Sessió 03 · Eina CMD amb function calling
+# Prompts · Sessió 04 · Eina CMD amb function calling
 
-Prompts de la demostració del docent de [03 - Function calling i models locals](../03%20-%20Function%20calling%20i%20models%20locals.md), en ordre i preparats per copiar i enganxar.
+Prompts de la demostració del docent de [04 - Function calling i models locals](../04%20-%20Function%20calling%20i%20models%20locals.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
-- És l'eina de la demostració, al repositori de proves del docent (`ia-03-function-calling`). El repositori comença **buit**: no es copia cap projecte. Tot el codi el genera OpenCode amb aquests prompts.
-- Obre OpenCode dins `ia-03-function-calling` i enganxa **un prompt cada vegada**, en ordre.
+- És l'eina de la demostració, al repositori de proves del docent (`ia-04-function-calling`). El repositori comença **buit**: no es copia cap projecte. Tot el codi el genera OpenCode amb aquests prompts.
+- Obre OpenCode dins `ia-04-function-calling` i enganxa **un prompt cada vegada**, en ordre.
 - Els blocs `text` van a **OpenCode**. Els blocs `bash` i `powershell` van al **terminal**.
 - Els prompts són en català, però demanen en **anglès** el codi, els noms de funcions, variables i fitxers, els comentaris i els logs: així el codi coincideix amb la teoria. Els noms que ja surten als prompts (`app.js`, `get_student_by_name`, `TOOL_DEFINITIONS`…) i els textos entre cometes no es tradueixen.
 - Després de cada pas, **llegeix el codi generat** i fes la comprovació abans de passar al següent.
@@ -49,7 +49,7 @@ Encara no creïs src/llm.js, src/tools.js ni data/: els creen els passos següen
 Comprova que el .gitignore ignora app/settings.env (la regla *.env ja ho fa) però no app/settings.env.example.
 ```
 
-**Comprova-ho** al terminal, des de `ia-03-function-calling`:
+**Comprova-ho** al terminal, des de `ia-04-function-calling`:
 
 ```bash
 cd app
@@ -101,7 +101,7 @@ No cridis add_incident aquí.
 Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho** des de `ia-03-function-calling/app`:
+**Comprova-ho** des de `ia-04-function-calling/app`:
 
 ```bash
 npm start
@@ -144,7 +144,7 @@ const messages = [ SYSTEM_MESSAGE, { role: "user", content: "Quines tasques pend
 Mostra messages amb JSON.stringify(messages, null, 2). Encara no cridis cap model.
 ```
 
-**Comprova-ho** des de `ia-03-function-calling/app`:
+**Comprova-ho** des de `ia-04-function-calling/app`:
 
 ```bash
 npm start
@@ -216,7 +216,7 @@ Actualitza app/src/app.js:
 Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho** des de `ia-03-function-calling/app`:
+**Comprova-ho** des de `ia-04-function-calling/app`:
 
 ```bash
 npm start
@@ -242,7 +242,7 @@ Fes el codi senzill: un sol bucle a app.js i cap fitxer nou.
 Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho** des de `ia-03-function-calling/app`, una pregunta per execució:
+**Comprova-ho** des de `ia-04-function-calling/app`, una pregunta per execució:
 
 ```bash
 npm start -- "Quines tasques pendents té la Júlia?"
@@ -268,8 +268,8 @@ Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després `
 
 ---
 
-# Tasca T3 · Projecte «Lliuraments»
+# Tasca T4 · Projecte «Lliuraments»
 
-La T3 és la pràctica de la sessió: l'eina de línia de comandes `cli/` de `lliuraments`, construïda pas a pas sobre les dades del projecte. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
+La T4 és la pràctica de la sessió: l'eina de línia de comandes `cli/` de `lliuraments`, construïda pas a pas sobre les dades del projecte. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-👉 [enunciats/03 - Tasca T3.md](../../enunciats/03%20-%20Tasca%20T3.md)
+👉 [enunciats/04 - Tasca T4.md](../../enunciats/04%20-%20Tasca%20T4.md)

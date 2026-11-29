@@ -1,13 +1,13 @@
-# 06 · RAGs i serveis de dades
+# 07 · RAGs i serveis de dades
 
 > **Objectius de la sessió**
 > - Entendre què és un RAG i com funcionen els *embeddings*.
 > - Muntar un RAG local amb `mcp-local-rag` i LanceDB, i consultar-hi documents del centre.
 > - Saber quan fer servir RAG, una base de dades o simplement el context.
 >
-> Cal haver fet la [sessió 05](05%20-%20Serveis%20de%20Google%20per%20a%20agents.md). Com els MCPs de Google, el RAG va **al projecte** (`opencode.json` del repositori), amb rutes absolutes. Requisit: Node.js 24.22 o superior (`node --version`), com a la sessió 05.
+> Cal haver fet la [sessió 06](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md). Com els MCPs de Google, el RAG va **al projecte** (`opencode.json` del repositori), amb rutes absolutes. Requisit: Node.js 24.22 o superior (`node --version`), com a la sessió 06.
 
-> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-06-rag.md`](assets/prompts-06-rag.md).
+> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-07-rag.md`](assets/prompts-07-rag.md).
 
 | Bloc | Temps |
 |---|---|
@@ -15,11 +15,11 @@
 | Explicació · cadena de decisions de l'agent (§8) | 5 min |
 | Activitat · pràctica: RAG local (configurar, indexar, consultar, `AGENTS.md`) | 50 min |
 | Activitat · com saber si el RAG funciona bé (§7) | 10 min |
-| Activitat · tasca T6 | 10 min |
+| Activitat · tasca T7 | 10 min |
 | **Total a classe** | **1 h 45 min** (35 min d'explicació i 1 h 10 min d'activitat) |
-| Fora de classe | Res. Opcional: l'ampliació de la T6 |
+| Fora de classe | Res. Opcional: l'ampliació de la T7 |
 
-Aquest tema es fa el mateix dia que el [tema 05](05%20-%20Serveis%20de%20Google%20per%20a%20agents.md), després de la pràctica de Google Sheets.
+Aquest tema es fa el mateix dia que el [tema 06](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md), després de la pràctica de Google Sheets.
 
 ---
 
@@ -28,9 +28,9 @@ Aquest tema es fa el mateix dia que el [tema 05](05%20-%20Serveis%20de%20Google%
 | Dades | Exemple | Com hi accedeix l'agent |
 |---|---|---|
 | Poques i petites | Un README, un JSON de configuració | Directament al context (`@arxiu`) |
-| Estructurades | Notes d'alumnes, comandes, inventari | MCP de base de dades o de Google Sheets (sessió 05) |
+| Estructurades | Notes d'alumnes, comandes, inventari | MCP de base de dades o de Google Sheets (sessió 06) |
 | Molts documents de text | Normatives, manuals, actes | **RAG** |
-| Història del projecte | Decisions, errors, què es va fer ahir | Arxius com `DECISIONS.md` o `HANDOFF.md` (sessió 07) |
+| Història del projecte | Decisions, errors, què es va fer ahir | Arxius com `DECISIONS.md` o `HANDOFF.md` (sessió 03) |
 
 **Regla pràctica:** si el que cal saber cap còmodament al context, posa-ho al context. Si són centenars de pàgines, o només n'importa un fragment, fes servir RAG.
 
@@ -68,7 +68,7 @@ Un **embedding** és una representació numèrica d'un text en forma de vector. 
 flowchart LR
   T1["«falta greu»"] --> E[Model d'embeddings]
   T2["«infracció important»"] --> E
-  T3["«horari del menjador»"] --> E
+  T4["«horari del menjador»"] --> E
   E --> V1["[0.12, -0.40, 0.88, …]"]
   E --> V2["[0.10, -0.37, 0.85, …]"]
   E --> V3["[-0.71, 0.22, 0.05, …]"]
@@ -113,7 +113,7 @@ Per això `.rag/` és tan sensible com `documents/`: tots dos al `.gitignore` si
 
 ## Pràctica · RAG local a OpenCode
 
-> **Repositori de la sessió:** com a la sessió 05, aquesta pràctica es fa directament al repositori **`lliuraments`**: obre-hi OpenCode (`cd lliuraments` i `opencode`). La tasca T6 és el darrer pas de la pràctica.
+> **Repositori de la sessió:** com a la sessió 06, aquesta pràctica es fa directament al repositori **`lliuraments`**: obre-hi OpenCode (`cd lliuraments` i `opencode`). La tasca T7 és el darrer pas de la pràctica.
 
 ### Configurar
 
@@ -175,7 +175,7 @@ Do not answer document-specific questions from general model knowledge when the 
 If the answer is not in the documents, say so instead of guessing.
 ```
 
-`AGENTS.md` ja té una secció `# MCPs` (de la T4 i la T5): afegeix-hi **també** aquesta línia, sense tocar les altres:
+`AGENTS.md` ja té una secció `# MCPs` (de la T5 i la T6): afegeix-hi **també** aquesta línia, sense tocar les altres:
 
 ```markdown
 - local-rag MCP: contains the authoritative project documentation. See the Local RAG section.
@@ -225,9 +225,9 @@ flowchart TD
   L --> R[Resposta]
 ```
 
-## Tasca de la sessió · Projecte «Lliuraments» (T6)
+## Tasca de la sessió · Projecte «Lliuraments» (T7)
 
-L'enunciat de la T6 és a [enunciats/06 - Tasca T6.md](../enunciats/06%20-%20Tasca%20T6.md).
+L'enunciat de la T7 és a [enunciats/07 - Tasca T7.md](../enunciats/07%20-%20Tasca%20T7.md).
 
 ## Resum
 

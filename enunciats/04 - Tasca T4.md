@@ -1,99 +1,219 @@
 # T4 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 04, que és també la pràctica de la sessió. La teoria és a [04 - MCPs GitHub, Playwright i MCP propi](../teoria/04%20-%20MCPs%20GitHub%2C%20Playwright%20i%20MCP%20propi.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 04, que és també la pràctica de la sessió. La teoria és a [04 - Function calling i models locals](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
 
-**Objectiu:** connectar el projecte amb GitHub, veure la web amb un navegador real i afegir-hi un MCP propi que valida els informes de les tasques.
+**Objectiu:** construir, pas a pas, una eina de línia de comandes que respon preguntes sobre les dades del projecte amb *function calling*, i fer-la funcionar també amb un model local.
 
-**Repositori:** `lliuraments`. Tot el que demana la tasca es crea allà.
+**Repositori:** `lliuraments`. L'eina es crea a la carpeta `cli/`.
 
-**Temps:** 1 h 10 min a classe.
+**Temps:** 1 h 25 min a classe, en dos blocs. Primer bloc (passos 1–5, uns 40 min): l'eina sense model. Segon bloc (passos 6–11, uns 45 min): el bucle amb el model, Ollama i el lliurament.
 
-> **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
+Aquesta tasca es fa amb l'agent **`build`**, directament, sense `/next-task`: l'eina és un programa a part i no passa per l'arnès de la T2. Després de cada pas, **llegeix el codi generat**: és curt i és el que s'ha explicat a classe.
+
+> **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
 ## Punt de partida
 
 | Què has de tenir | D'on surt |
 |---|---|
-| La web amb la llista de pràctiques (T01 `done`) i `npm test` en verd | T2 |
-| L'arnès a `.agents/` i `AGENTS.md` | T2 |
-| El token de GitHub a `~/.secrets/github_token` | Activitat guiada d'aquesta sessió (secció 2) |
-| Els MCP de GitHub i Playwright instal·lats globalment, i la secció `# MCPs` a `AGENTS.md` | Activitat guiada d'aquesta sessió (secció 2) |
+| `data/lliuraments.json`, amb `practices`, `students` i `deliveries` | T1 |
+| El `.gitignore` amb la regla `*.env` | T1 |
+| La teva clau del servidor IETI | Sessió 01 |
+| Ollama instal·lat i el model `granite4.1:3b` descarregat | Abans de classe (secció 9) |
 
-## Pas 1 · Comprova els MCP (terminal)
+## Pas 1 · El projecte
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Crea un projecte mínim de línia de comandes amb Node.js a la carpeta cli/ d'aquest repositori.
+- Node.js 20 o superior, mòduls ES, sense dependències i sense servidor web.
+- És un programa a part de la web: no toquis webs/, tests/, .agents/ ni el package.json de l'arrel, i no creïs tests.
+- Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+Crea només aquests fitxers:
+- cli/package.json:
+{ "name": "lliuraments-cli", "version": "1.0.0", "description": "Function calling CLI for the Lliuraments data",
+  "main": "src/app.js", "type": "module", "scripts": { "start": "node ./src/app.js" } }
+- cli/settings.env amb exactament aquestes línies:
+OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
+OPENAI_API_KEY=""
+OPENAI_MODEL="active-model"
+TEMPERATURE=0
+MAX_TOKENS=800
+- cli/settings.env.example amb les mateixes variables i els mateixos valors (OPENAI_API_KEY es queda buida).
+- cli/src/app.js: defineix loadEnvSettings(), la crida i mostra "Lliuraments CLI".
+  loadEnvSettings() llegeix cli/settings.env (calcula la ruta a partir de import.meta.url, no del directori actual), ignora les línies buides i les que comencen per #, treu les cometes dels valors i desa cada VARIABLE=valor a process.env.
+- cli/README.md: com s'executa (cd cli, npm start).
+Encara no creïs src/llm.js ni src/tools.js: els creen els passos següents.
+Comprova que el .gitignore ignora cli/settings.env (la regla *.env ja ho fa) però no cli/settings.env.example.
+```
+
+**Comprova-ho** al terminal, des de `lliuraments`:
 
 ```bash
-opencode mcp list
+cd cli
+npm start
 ```
 
-**Comprova-ho:** `github` i `playwright` surten connectats, i `AGENTS.md` té la secció `# MCPs`. Si no, repeteix l'activitat guiada (secció 2).
+Ha de mostrar `Lliuraments CLI`. Comprova també que `git check-ignore -v cli/settings.env` mostra la regla `*.env`.
 
-## Pas 2 · Una issue amb l'MCP de GitHub
+## Pas 2 · Les funcions locals
 
-Una issue descriu una funcionalitat nova, amb criteris que es puguin comprovar. Ha de ser una cosa que es pugui afegir sobre el que la web ja fa (la llista de pràctiques de la T01). **No s'implementa ara:** a la sessió 07 la convertirem en una tasca i l'agent la implementarà.
+Són les accions que el model podrà demanar (secció 5). Encara no hi ha cap model.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Fes servir l'MCP de GitHub per crear una issue al repositori actual amb aquesta funcionalitat nova: "Mostrar quants dies falten per a la data límit de cada pràctica".
-Escriu el títol i la descripció en català, amb una llista de criteris d'acceptació que es puguin comprovar.
-No modifiquis el codi ni creïs cap pull request.
+Crea cli/src/tools.js amb aquestes funcions locals. Cadascuna rep un sol objecte amb els arguments i retorna un objecte que es pugui convertir a JSON. No llancen mai excepcions: si hi ha un error, retornen { error: "message" }.
+Llegeixen data/lliuraments.json de l'arrel del repositori amb readFileSync. Calcula la ruta a partir de import.meta.url, no del directori actual, i llegeix el fitxer a cada crida. No hi escriuen mai. El fitxer té tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date).
+- get_student_by_name({ name }): busca l'alumne pel nom, sense distingir majúscules i minúscules, i acceptant només el nom de pila. Retorna l'alumne o { error: "student not found" }.
+- get_student_summary({ studentId }): retorna { studentId, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard (date posterior a dueDate) i quantes no ha lliurat.
+- get_pending_practices({ studentId }): retorna { studentId, practices } amb les pràctiques que l'alumne encara no ha lliurat (id, title, dueDate).
+Valida els arguments a cada funció: studentId ha de ser l'id enter d'un alumne que existeixi i name ha de ser un string no buit. Si alguna cosa no és vàlida, retorna { error: "..." }.
+Exporta totes les funcions i també TOOLS: un objecte que associa el nom de cada funció amb la seva funció.
+Actualitza cli/src/app.js (mantén loadEnvSettings) perquè cridi aquestes funcions directament, sense cap model, i mostri cada resultat: get_student_by_name amb el nom del primer alumne del fitxer, get_student_summary i get_pending_practices amb el seu id, i get_student_summary({ studentId: 999 }) per veure un error.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho:** la issue surt a la pestanya *Issues* del repositori a GitHub.
+**Comprova-ho** des de `lliuraments/cli`: `npm start` mostra el resultat de cada funció i un `{ error: … }` per a l'alumne 999. Compara els números d'un alumne amb `data/lliuraments.json`.
 
-## Pas 3 · La web, vista amb Playwright
+## Pas 3 · Les definicions de les eines
 
-Playwright no obre arxius amb `file://`: cal servir la web per HTTP. La pàgina llegeix `data/lliuraments.json`, que és fora de `webs/`, de manera que s'ha de servir l'**arrel** del repositori. En un altre terminal, des de `lliuraments`:
+El model no veu el codi: només llegeix aquesta descripció (secció 5).
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+A cli/src/tools.js, afegeix i exporta TOOL_DEFINITIONS: un array amb una entrada per funció, amb aquest format:
+{ type: "function", function: { name, description, parameters: { type: "object", additionalProperties: false, properties: { ... }, required: [ ... ] } } }
+Paràmetres:
+- get_student_by_name: name (string). Obligatori: name.
+- get_student_summary: studentId (integer). Obligatori: studentId.
+- get_pending_practices: studentId (integer). Obligatori: studentId.
+Escriu les description en anglès i clares: han de dir quan s'ha de fer servir cada funció i que studentId s'obté amb get_student_by_name.
+No canviïs les funcions locals ni cli/src/app.js.
+```
+
+**Comprova-ho:** obre `cli/src/tools.js` i mira que cada funció té la seva descripció.
+
+## Pas 4 · El missatge `system`
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+A cli/src/app.js, mantén el codi que hi ha i afegeix una constant SYSTEM_MESSAGE = { role: "system", content: "..." } amb exactament aquest contingut, en anglès:
+"You are an assistant for a teacher using a command-line tool about assignment deliveries. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access the data directly. You can only request the available functions. Use function calling when you need information about students, their deliveries or their pending assignments. Never invent data."
+Afegeix també:
+const messages = [ SYSTEM_MESSAGE, { role: "user", content: "How many assignments has the first student delivered late?" } ];
+Mostra messages amb JSON.stringify(messages, null, 2). Encara no cridis cap model.
+```
+
+**Comprova-ho:** `npm start` mostra l'array `messages` amb el missatge `system` i el de l'usuari.
+
+## Pas 5 · La crida al model
+
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+```text
+Crea cli/src/llm.js, que exporti una funció async callModel(messages).
+- Llegeix OPENAI_BASE_URL, OPENAI_API_KEY, OPENAI_MODEL, TEMPERATURE i MAX_TOKENS de process.env dins de callModel, no al principi del fitxer (app.js carrega settings.env després dels imports).
+- Si falta OPENAI_BASE_URL o OPENAI_MODEL, llança un error clar.
+- OPENAI_BASE_URL ja és la URL completa (acaba en /v1/chat/completions): envia-hi la petició POST i no hi afegeixis cap ruta.
+- Capçaleres: Content-Type: application/json. Afegeix Authorization: Bearer <clau> només si OPENAI_API_KEY no és buida.
+- Body: { model: OPENAI_MODEL, messages, tools: TOOL_DEFINITIONS, tool_choice: "auto", temperature: Number(TEMPERATURE), max_tokens: Number(MAX_TOKENS) }. Importa TOOL_DEFINITIONS de ./tools.js.
+- Fes servir el fetch integrat de Node. Si la resposta no és ok, llança un error amb l'estat i el text de la resposta.
+- Mostra "REQUEST SENT TO MODEL" amb el body i "MODEL RESPONSE" amb el missatge retornat, tots dos amb JSON.stringify(..., null, 2).
+- Retorna data.choices[0].message.
+Encara no canviïs cli/src/app.js.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+```
+
+**Comprova-ho:** existeix `cli/src/llm.js`. Encara no es fa servir: el pas 7 la crida per primera vegada.
+
+## Pas 6 · La teva clau a `settings.env` (tu, a l'editor)
+
+Fins ara no s'ha cridat cap model. A partir del pas 7, sí, i l'eina necessita la teva clau del servidor IETI (`ieti_sk_…`), la mateixa de la sessió 01. Mostra-la al terminal:
 
 ```bash
-npx serve .
+cat ~/.config/ieti-agents/agents_server_key
 ```
+
+```powershell
+Get-Content "$HOME\.config\ieti-agents\agents_server_key"
+```
+
+Si no hi és, la trobaràs a <https://agents.ieti.site>. Obre `cli/settings.env` amb l'editor i enganxa-la entre les cometes de `OPENAI_API_KEY`.
+
+- **Fes-ho tu, a l'editor.** No enganxis la clau al xat d'OpenCode.
+- **Només a `settings.env`.** A `settings.env.example` la línia es queda com `OPENAI_API_KEY=""`.
+- **Comprova que no es pujarà:** `git check-ignore -v cli/settings.env` ha de mostrar la regla `*.env`.
+
+## Pas 7 · Detectar i executar les crides
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Fes servir l'MCP de Playwright per obrir http://localhost:3000/webs/. Comprova que es veu la llista de pràctiques ordenada per data límit i desa una captura de pantalla a docs/captures/lliuraments.png.
+Actualitza cli/src/app.js:
+- Esborra les crides directes temporals del pas 2 i la sortida de messages del pas 4. Mantén loadEnvSettings, SYSTEM_MESSAGE i messages.
+- Crida callModel(messages) una sola vegada, amb top-level await.
+- Si el missatge retornat té tool_calls, per a cada crida: mostra TOOL CALL DETECTED amb el nom i els arguments; converteix function.arguments amb JSON.parse (si falla, el resultat és { error: "invalid JSON arguments" }); executa TOOLS[name](args) (si el nom no és a TOOLS, el resultat és { error: "unknown function" }); mostra FUNCTION EXECUTED amb el resultat.
+- Encara no tornis els resultats al model.
+- Si no hi ha tool_calls, mostra message.content.
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho:** `docs/captures/lliuraments.png` existeix i mostra la llista. Si Playwright diu que no troba el navegador, demana a l'agent que l'instal·li amb l'eina `browser_install` de l'MCP.
+**Comprova-ho:** `npm start` mostra `REQUEST SENT TO MODEL`, `MODEL RESPONSE` i `TOOL CALL DETECTED`, i després el resultat de la funció.
 
-## Pas 4 · Un MCP propi: `task-contract`
-
-Un MCP propi pot obligar els agents a retornar una estructura validada (secció 6). Aquest valida l'informe final de cada tasca.
+## Pas 8 · Tancar el bucle
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea un servidor MCP senzill amb Node.js anomenat task-contract a .agents/mcp/task-contract/, amb package.json, server.js, server.test.js i README.md.
-- Mòduls ES ("type": "module"). Les úniques dependències permeses són l'SDK oficial @modelcontextprotocol/sdk i zod. Escriu en anglès el codi, els noms, els comentaris i el README.
-- Ha d'exposar una sola eina, submit_task_report, amb:
-  - taskId: string obligatori
-  - status: "done", "failed" o "blocked"
-  - changedFiles: array de strings
-  - verification: array de strings
-  - notes: string opcional
-- Si l'entrada és vàlida, afegeix-la com una línia JSON a reports.jsonl i retorna un missatge d'èxit. Si no, retorna un error clar que digui quin camp falla.
-- Calcula la ruta de reports.jsonl a partir de la carpeta de server.js (import.meta.url), no del directori actual: OpenCode arrenca l'MCP des d'una altra carpeta.
-- Separa la validació en una funció exportada i prova-la a server.test.js amb node:test i node:assert (un informe vàlid i un d'invàlid). Afegeix al package.json de l'MCP l'script "test": "node --test".
-- Executa npm --prefix .agents/mcp/task-contract install i npm --prefix .agents/mcp/task-contract test.
-- Registra'l a l'opencode.json d'aquest projecte com a MCP local amb l'ordre ["node", ".agents/mcp/task-contract/server.js"], sense tocar la resta de la configuració.
-- Afegeix reports.jsonl al .gitignore.
-Crea només els fitxers de l'MCP; no modifiquis la web ni el package.json de l'arrel.
+Actualitza cli/src/app.js per completar el bucle de function calling:
+1. Agafa el missatge de l'usuari de la línia de comandes: process.argv.slice(2).join(" "). Si és buit, mostra com s'utilitza el programa (npm start -- "question") i surt. Fes-lo servir en lloc de la pregunta fixa de messages.
+2. Crida callModel(messages).
+3. Si la resposta té tool_calls: afegeix a messages el missatge assistant una sola vegada, tal com ha arribat. Executa cada crida com al pas 7 i, per a cadascuna, afegeix { role: "tool", tool_call_id: <id d'aquesta crida>, content: JSON.stringify(result) }. Després torna al punt 2.
+4. La primera resposta sense tool_calls és la resposta final: mostra-la i acaba.
+Permet com a màxim 5 crides al model; si s'arriba al límit, mostra un error i acaba.
+Mostra aquests logs: USER MESSAGE, REQUEST SENT TO MODEL, MODEL RESPONSE, TOOL CALL DETECTED, FUNCTION EXECUTED, TOOL RESULT SENT BACK TO MODEL, FINAL MODEL RESPONSE.
+Fes el codi senzill: un sol bucle a app.js i cap fitxer nou.
+Actualitza cli/README.md perquè expliqui com es fa una pregunta: npm start -- "question".
+Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
 ```
 
-**Comprova-ho:** `npm --prefix .agents/mcp/task-contract test` passa. Surt d'OpenCode, torna-hi a entrar i comprova amb `opencode mcp list` que `task-contract` surt connectat.
+**Comprova-ho** des de `lliuraments/cli`, amb noms d'alumnes del teu `data/lliuraments.json` i una pregunta per execució:
 
-## Pas 5 · Prova `task-contract`
-
-Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
-
-```text
-Fes servir l'eina submit_task_report de l'MCP task-contract per enviar un informe de prova: taskId "T01", status "done", changedFiles ["webs/lliuraments.js"], verification ["npm test"]. Després envia'n un amb status "finished" i explica quin error retorna.
+```bash
+npm start -- "Quantes pràctiques té pendents la Júlia?"
 ```
 
-**Comprova-ho:** `.agents/mcp/task-contract/reports.jsonl` té una línia (la de `T01`) i el segon informe s'ha rebutjat per `status`.
+```bash
+npm start -- "Quines pràctiques els falten a la Júlia i al Marc?"
+```
 
-## Pas 6 · Actualitza `AGENTS.md`
+Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després una altra funció). La segona porta dues crides a cada resposta, una per alumne. Compara les respostes amb el fitxer de dades.
+
+## Pas 9 · El mateix, amb un model local
+
+No cal canviar cap línia de codi: el format de la petició és el mateix (secció 9). Edita `cli/settings.env`: comenta les línies del proxy i activa les d'Ollama, sense clau.
+
+```ini
+# Proxy del curs
+# OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
+# OPENAI_MODEL="active-model"
+# OPENAI_API_KEY="<la teva clau>"
+
+# Ollama local
+OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
+OPENAI_MODEL="granite4.1:3b"
+OPENAI_API_KEY=""
+```
+
+Torna a fer les dues preguntes i compara els logs. Un model petit pot trigar més, equivocar-se d'arguments o fer una volta de més: per això es validen els arguments i es limita el nombre de voltes.
+
+Desa a `docs/cli-exemple.md` una de les preguntes, la resposta de cada model i què has observat de diferent.
+
+## Pas 10 · Actualitza `AGENTS.md`
 
 Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents.
 
@@ -103,9 +223,9 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
 ```
 
-**Comprova-ho:** a la secció `# MCPs` hi ha `github`, `playwright` i `task-contract`, i la resta d'`AGENTS.md` no ha canviat.
+**Comprova-ho:** `AGENTS.md` diu que existeix la carpeta `cli/`, què fa l'eina, com s'executa i que no passa pel flux de `/next-task`.
 
-## Pas 7 · Commit, etiqueta i push
+## Pas 11 · Commit, etiqueta i push
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -113,19 +233,8 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Fes un commit de tots els canvis, crea l'etiqueta t4 i fes push de la branca main i de les etiquetes.
 ```
 
-**Lliurable:** enllaç a l'etiqueta `t4` de `lliuraments`, amb la issue oberta a GitHub, la captura de Playwright a `docs/captures/`, l'MCP `task-contract` a `.agents/mcp/` i `AGENTS.md` actualitzat.
+Abans de confirmar el push, comprova amb `git status` que `cli/settings.env` no hi surt.
 
-## Ampliació (opcional)
+**Lliurable:** enllaç a l'etiqueta `t4` de `lliuraments`, amb `cli/` funcionant, `docs/cli-exemple.md` amb la comparació dels dos models i `AGENTS.md` actualitzat.
 
-- **Dues issues més.** Per exemple, «Marcar la pràctica més propera a vèncer» i, si vas fer la T03 a l'ampliació de la T2, «Exportar el resum per alumne a CSV».
-- **El `reviewer` fa servir els MCP.** Fes que també validi la web amb Playwright i que, en acabar cada tasca, enviï l'informe a `task-contract`. No pot engegar el servidor: l'engegues tu amb `npx serve .` abans de `/next-task`.
-
-  Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
-
-  ```text
-  Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000/webs/ (el servidor l'engego jo) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot. Escriu en anglès el que afegeixis al fitxer de l'agent.
-  Afegeix a la secció # MCPs d'AGENTS.md aquesta línia, exactament en anglès:
-  - task-contract MCP: the reviewer submits the final report of every task with submit_task_report.
-  ```
-
-  Surt d'OpenCode, torna-hi a entrar i executa `/next-task`: farà la T02 i l'informe ha de quedar a `reports.jsonl`.
+**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practicaId })`, amb les seves definicions, i un test per funció.

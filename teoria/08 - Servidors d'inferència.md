@@ -5,11 +5,11 @@
 > - **Velocitat en equips petits:** saber per què el *decode* és lent i com l'acceleren l'especulació, els MoE repartits entre GPU i RAM i la cache de prefix (TensorFold i Strata).
 > - **Desplegament:** posar en marxa vLLM o llama.cpp amb Docker i GPU NVIDIA, connectar-hi OpenCode i protegir-ho amb un proxy.
 >
-> Cal haver fet la [sessió 02](02%20-%20Harness%20Engineering.md) (`/next-task`) i la [sessió 03](03%20-%20Function%20calling%20i%20models%20locals.md) (format OpenAI i Ollama). La tasca T8 fa servir `/next-task` (T2).
+> Cal haver fet la [sessió 02](02%20-%20Harness%20Engineering.md) (`/next-task`) i la [sessió 04](04%20-%20Function%20calling%20i%20models%20locals.md) (format OpenAI i Ollama). La tasca T8 fa servir `/next-task` (T2).
 
 > 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-08-inferencia.md`](assets/prompts-08-inferencia.md).
 
-Aquesta sessió amplia la part de models locals de la sessió 03 (Ollama) i és on es tracten la mida dels models i la quantització.
+Aquesta sessió amplia la part de models locals de la sessió 04 (Ollama) i és on es tracten la mida dels models i la quantització.
 
 | Bloc | Temps |
 |---|---|

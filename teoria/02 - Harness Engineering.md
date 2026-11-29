@@ -60,7 +60,7 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 ├── skills/            habilitats reutilitzables
 ├── commands/          ordres personalitzades (/nom)
 ├── plugins/           eines pròpies (TypeScript/JavaScript)
-└── mcp/               servidors MCP propis (sessió 04)
+└── mcp/               servidors MCP propis (sessió 05)
 ```
 
 OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A la secció 9 veurem com es crea l'enllaç i què es pot compartir entre programes.
@@ -355,7 +355,7 @@ Amb `` !`git diff HEAD` `` el revisor rep el diff ja fet, i per això pot trebal
 opencode run --file .agents/commands/review.md "Segueix les instruccions de l'arxiu adjunt"
 ```
 
-Així l'agent rep el text de la comanda, però les marques `$ARGUMENTS` i `` !`ordre` `` no s'expandeixen. A la sessió 07 farem servir aquesta manera de treballar per a les tasques programades.
+Així l'agent rep el text de la comanda, però les marques `$ARGUMENTS` i `` !`ordre` `` no s'expandeixen. A la sessió 03 farem servir aquesta manera de treballar per a les tasques programades.
 
 ### La comanda `/review`
 
@@ -407,7 +407,7 @@ Una **eina** és una acció que el model pot cridar: llegir un arxiu, executar u
 - **Són servidors.** Un MCP és un programa que s'engega al nostre sistema (o en un servei a internet) i ofereix les seves eines a l'agent que s'hi connecta.
 - **Molts ja estan fets.** GitHub, Playwright (navegador), Google Sheets… Només cal connectar-los.
 
-Els servidors es connecten a `opencode.json`, i el codi d'un MCP propi es guarda a `.agents/mcp/`. Hi dedicarem tota la sessió 04: instal·lació, tokens, els MCP de GitHub i Playwright, i un MCP propi (`task-contract`).
+Els servidors es connecten a `opencode.json`, i el codi d'un MCP propi es guarda a `.agents/mcp/`. Hi dedicarem tota la sessió 05: instal·lació, tokens, els MCP de GitHub i Playwright, i un MCP propi (`task-contract`).
 
 | | Eina pròpia | MCP |
 |---|---|---|
@@ -424,7 +424,7 @@ Els servidors es connecten a `opencode.json`, i el codi d'un MCP propi es guarda
 | skill | Un agent | Quan la tasca toca aquell camp |
 | command | L'usuari (`/nom`) | Procediments repetits |
 | eina pròpia | Un agent | Comprovacions petites del projecte |
-| MCP | Un agent | Serveis externs o compartits (sessió 04) |
+| MCP | Un agent | Serveis externs o compartits (sessió 05) |
 
 ## 9. Compartir l'arnès amb altres programes (`.agents/`)
 
@@ -499,7 +499,7 @@ A Windows, crear enllaços simbòlics necessita el **mode de desenvolupador** ac
 - **Els commands** tenen el mateix problema: `agent`, `subagent` o els arguments (`$ARGUMENTS`) no s'interpreten igual a tots els programes.
 - **Els enllaços simbòlics no estan documentats a OpenCode.** Avui funcionen perquè el sistema operatiu els resol, però no hi ha cap garantia. Si un agent o una skill no apareix, comprova primer l'enllaç (`ls -l` o `Get-Item`).
 - **Cada skill es troba dues vegades.** OpenCode busca skills a `.opencode/skills/` i també a `.agents/skills/`, i amb l'enllaç són la mateixa carpeta. Són el mateix arxiu, de manera que el contingut no pot ser diferent, però no està documentat si OpenCode les compta un cop o dues. Si veus una skill repetida o un avís de nom duplicat, és per això.
-- **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (secció 7), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 04 també viu aquí (`.agents/mcp/task-contract/`).
+- **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (secció 7), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 05 també viu aquí (`.agents/mcp/task-contract/`).
 - **Els altres programes veuen agents amb format d'OpenCode.** Vegeu el primer punt: és el preu de tenir una sola carpeta.
 - **OpenCode no llegeix `CLAUDE.md`.** OpenCode 1 el feia servir si no hi havia `AGENTS.md`; OpenCode 2 només llegeix `AGENTS.md`. Per això l'arxiu real és `AGENTS.md` i `CLAUDE.md` n'és l'enllaç, i no al revés. Posa les instruccions comunes a `AGENTS.md` i no esperis que es combinin amb les d'un altre arxiu.
 
@@ -577,7 +577,7 @@ Obre `webs/clock.html` al navegador. Compara-ho amb el resultat de la sessió 01
 
 ## 11. Tasca T2: arnès SDD a «Lliuraments»
 
-**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió es munta l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 07 farem que treballi sol, amb les tasques en fitxers Markdown (`tasks/T*.md`).
+**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió es munta l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 03 farem que treballi sol, amb les tasques en fitxers Markdown (`tasks/T*.md`).
 
 ```mermaid
 flowchart LR
@@ -599,7 +599,7 @@ En aquesta sessió no hi ha una pràctica a part: l'activitat és la **T2**, i e
 | Primer bloc (80 min) | 1–7 | L'arnès: enllaç `.opencode`, estructura, agents, `/next-task`, skills, validació amb `npm test` i `AGENTS.md` |
 | Segon bloc (35 min) | 8–10 | Les tres tasques a `docs/tasks.json`, una execució de `/next-task` (la T01), i commit amb l'etiqueta `t2` |
 
-El que es munta aquí no és un exercici que es llença: les tasques següents el fan créixer. La T4 hi afegeix els MCP i Playwright, la T7 una segona comanda amb tasques en Markdown, i la T8 el fa servir per comparar models.
+El que es munta aquí no és un exercici que es llença: les tasques següents el fan créixer. La T3 hi afegeix una segona comanda amb tasques en Markdown i el bucle que acaba l'aplicació, la T5 els MCP i Playwright, i la T8 el fa servir per comparar models.
 
 ### Revisar no és validar
 
@@ -619,7 +619,7 @@ L'app es divideix en tasques petites, cadascuna amb una funció que es pot prova
 | T02 | Per a cada pràctica, taula d'alumnes amb l'estat: lliurat, tard o pendent | `isLate(date, dueDate)` |
 | T03 | Resum per alumne: quantes en té de lliurades, tard i pendents | `summary(student, practices, deliveries)` |
 
-A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: la T02 i la T03 es queden pendents, i a la sessió 07 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
+A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: la T02 i la T03 es queden pendents, i a la sessió 03 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
 
 ## Resum
 

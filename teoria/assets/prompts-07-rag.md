@@ -1,6 +1,6 @@
-# Prompts · Sessió 06 · RAGs i serveis de dades
+# Prompts · Sessió 07 · RAGs i serveis de dades
 
-Prompts de [06 - RAGs i serveis de dades](../06%20-%20RAGs%20i%20serveis%20de%20dades.md), en ordre i preparats per copiar i enganxar.
+Prompts de [07 - RAGs i serveis de dades](../07%20-%20RAGs%20i%20serveis%20de%20dades.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
@@ -12,7 +12,7 @@ Prompts de [06 - RAGs i serveis de dades](../06%20-%20RAGs%20i%20serveis%20de%20
 
 ## Pràctica · Repositori `lliuraments`
 
-Com a la sessió 05, la pràctica es fa directament al repositori del projecte. La tasca T6 n'és el darrer pas.
+Com a la sessió 06, la pràctica es fa directament al repositori del projecte. La tasca T7 n'és el darrer pas.
 
 ### Pas 1 · Configurar el RAG local
 
@@ -104,11 +104,11 @@ Respon aquestes preguntes amb el RAG local. Per a cada una, cita el document i e
 
 ---
 
-## Tasca T6 · Projecte «Lliuraments»
+## Tasca T7 · Projecte «Lliuraments»
 
 El darrer pas de la pràctica, al mateix repositori `lliuraments`.
 
-### T6.1 · La normativa, amb la font citada
+### T7.1 · La normativa, amb la font citada
 
 ```text
 Consulta el RAG local i escriu docs/normativa.md amb el que diu la normativa del centre sobre els retards i les faltes de puntualitat de l'alumnat. Cita literalment cada regla i indica de quin document i de quin apartat surt. Si la normativa no en diu res, escriu-ho: no t'inventis cap regla.
@@ -116,7 +116,7 @@ Consulta el RAG local i escriu docs/normativa.md amb el que diu la normativa del
 
 **Comprova-ho:** obre el document original i busca-hi les cites de `docs/normativa.md`.
 
-### T6.2 · Actualitza `AGENTS.md`
+### T7.2 · Actualitza `AGENTS.md`
 
 ```text
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
@@ -124,10 +124,10 @@ Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès 
 
 **Comprova-ho:** `AGENTS.md` documenta el que has afegit en aquesta tasca i la resta no ha canviat.
 
-### T6.3 · Commit, etiqueta i push
+### T7.3 · Commit, etiqueta i push
 
 ```text
-Fes un commit de tots els canvis, crea l'etiqueta t6 i fes push de la branca main i de les etiquetes.
+Fes un commit de tots els canvis, crea l'etiqueta t7 i fes push de la branca main i de les etiquetes.
 ```
 
 ### Ampliació (opcional) · Penalitzacions

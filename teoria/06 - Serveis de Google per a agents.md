@@ -1,23 +1,23 @@
-# 05 · Serveis de Google per a agents
+# 06 · Serveis de Google per a agents
 
 > **Objectius de la sessió**
 > - Connectar l'agent amb Google Sheets amb un compte de servei.
 > - Connectar l'agent amb Gmail amb OAuth, només amb permís de lectura.
 > - Encapsular una consulta repetida en una comanda.
 >
-> Cal haver fet la [sessió 04](04%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md). Allà, GitHub i Playwright es van instal·lar **globalment**. Els MCPs de Google, en canvi, van **al projecte** (`opencode.json` del repositori), amb les credencials a la carpeta `.secrets/` del projecte: cada projecte fa servir els seus documents i el seu compte.
+> Cal haver fet la [sessió 05](05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md). Allà, GitHub i Playwright es van instal·lar **globalment**. Els MCPs de Google, en canvi, van **al projecte** (`opencode.json` del repositori), amb les credencials a la carpeta `.secrets/` del projecte: cada projecte fa servir els seus documents i el seu compte.
 
-> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-05-google.md`](assets/prompts-05-google.md).
+> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-06-google.md`](assets/prompts-06-google.md).
 
 | Bloc | Temps |
 |---|---|
 | Explicació · dues maneres d'accedir a Google, global o al projecte, requisits (§0) | 10 min |
 | Explicació · OAuth, MCP de Gmail i `/gmail-important`, com a demostració del professor (§3–5) | 15 min |
-| Activitat · compte de servei i MCP de Google Sheets, que inclou la tasca T5 (§1–2) | 45 min |
+| Activitat · compte de servei i MCP de Google Sheets, que inclou la tasca T6 (§1–2) | 45 min |
 | **Total a classe** | **1 h 10 min** (25 min d'explicació i 45 min d'activitat) |
 | Fora de classe | Res. Opcional: fer tu la part de Gmail (§3–5), ≈ 1 h |
 
-Aquest tema es fa el mateix dia que el [tema 06](06%20-%20RAGs%20i%20serveis%20de%20dades.md): entre tots dos, 1 h d'explicació i 1 h 50 min d'activitat.
+Aquest tema es fa el mateix dia que el [tema 07](07%20-%20RAGs%20i%20serveis%20de%20dades.md): entre tots dos, 1 h d'explicació i 1 h 50 min d'activitat.
 
 Hi ha dues maneres d'accedir a Google:
 
@@ -28,7 +28,7 @@ Hi ha dues maneres d'accedir a Google:
 | Ús al curs | Sheets i Drive | Gmail |
 | Credencial | `.secrets/google-service-account.json` | `.secrets/google-client-secret.json` |
 
-> **Repositori de la sessió:** aquesta pràctica es fa directament al repositori **`lliuraments`**, no en un de nou: obre-hi OpenCode (`cd lliuraments` i `opencode`). El resultat de la pràctica de Google Sheets és la tasca T5. Les credencials de Google aniran a `.secrets/`, que ja és al `.gitignore`.
+> **Repositori de la sessió:** aquesta pràctica es fa directament al repositori **`lliuraments`**, no en un de nou: obre-hi OpenCode (`cd lliuraments` i `opencode`). El resultat de la pràctica de Google Sheets és la tasca T6. Les credencials de Google aniran a `.secrets/`, que ja és al `.gitignore`.
 
 ---
 
@@ -38,7 +38,7 @@ Els dos MCPs d'aquesta sessió necessiten dues eines que fins ara no calien:
 
 | Eina | Per a què | Comprova-ho |
 |---|---|---|
-| **Node.js 24.22 o superior** | L'MCP de Gmail (`@klodr/gmail-mcp`) necessita la 24.18 o superior, i el RAG de la sessió 06, la 24.22 | `node --version` |
+| **Node.js 24.22 o superior** | L'MCP de Gmail (`@klodr/gmail-mcp`) necessita la 24.18 o superior, i el RAG de la sessió 07, la 24.22 | `node --version` |
 | **`uv`** (gestor de paquets de Python) | L'MCP de Google Sheets s'executa amb `uvx` | `uvx --version` |
 
 Si et falta Node.js 24, instal·la la versió LTS des de <https://nodejs.org>. Per instal·lar `uv`:
@@ -61,11 +61,11 @@ A macOS també el pots instal·lar amb `brew install uv`. Després, tanca i torn
 
 2. A *APIs i serveis › Biblioteca*, activa **Google Sheets API** i **Google Drive API**.
 
-   ![Activar API](assets/images/captures/05-google-activar-api.png)
+   ![Activar API](assets/images/captures/06-google-activar-api.png)
 
 3. *APIs i serveis › Credencials › Crear credencials › Compte de servei*.
 
-   ![Compte de servei](assets/images/captures/05-google-compte-servei.png)
+   ![Compte de servei](assets/images/captures/06-google-compte-servei.png)
 
 4. Obre el compte de servei: *Claus › Afegeix una clau › Crea una clau nova › JSON*. Guarda l'arxiu a `.secrets/google-service-account.json` del repositori `lliuraments`. Si l'organització bloqueja la creació de claus (política `iam.disableServiceAccountKeyCreation`), demana-ho a l'administrador o fes servir un projecte personal.
 5. A Google Drive, **crea una carpeta** per al curs (per exemple, `IA curs`) i comparteix-la amb el correu del compte de servei com a **editor**. El correu té la forma `…@….iam.gserviceaccount.com` i és el camp `client_email` del JSON.
@@ -108,18 +108,18 @@ La fila 1 és la capçalera: Alumne, Lliurades, Tard, Pendents. Els alumnes van 
 
 Gmail necessita accedir com **a tu**, no com a compte de servei: cal OAuth.
 
-> **A classe** les seccions 3, 4 i 5 són una demostració del professor. Fer-les amb el teu compte és opcional, i la T5 no les necessita.
+> **A classe** les seccions 3, 4 i 5 són una demostració del professor. Fer-les amb el teu compte és opcional, i la T6 no les necessita.
 
 > ⚠️ **Privacitat.** Quan l'agent llegeix o resumeix correus, el contingut s'envia al proveïdor del model. Si el compte de l'escola té correus amb dades d'alumnes o famílies, fes la pràctica amb un **compte personal o de proves**.
 
 1. A *APIs i serveis › Biblioteca*, activa **Gmail API**.
 
-   ![Gmail API](assets/images/captures/05-gmail-api.png)
+   ![Gmail API](assets/images/captures/06-gmail-api.png)
 
 2. *APIs i serveis › Credencials › Crear credencials › ID de client OAuth*. La primera vegada et demana configurar la pantalla de consentiment. Amb un compte de l'organització (XTEC) tria **Internal**. Amb un compte personal tria **External** i, a *Audience › Test users*, afegeix el teu correu (si no, l'autorització falla). En mode *Testing*, els tokens caduquen als **7 dies** i caldrà tornar a autoritzar.
 3. Torna a *Crear credencials › ID de client OAuth › Aplicació d'escriptori*.
 
-   ![Client OAuth](assets/images/captures/05-google-oauth-client.png)
+   ![Client OAuth](assets/images/captures/06-google-oauth-client.png)
 
 4. Descarrega el JSON i guarda'l a `.secrets/google-client-secret.json` del repositori `lliuraments`.
 
@@ -188,9 +188,9 @@ Reinicia OpenCode i executa `/gmail-important`.
 
 > Fixa't que hi ha dos límits. L'última línia de la comanda és una **instrucció**: l'agent normalment la segueix, però un correu maliciós podria intentar convèncer-lo del contrari. El *scope* `gmail.readonly` és un **permís**: encara que l'agent ho intentés, no podria. Quan un MCP pot fer coses irreversibles, limita'l sempre amb permisos, no només amb instruccions.
 
-## Tasca de la sessió · Projecte «Lliuraments» (T5)
+## Tasca de la sessió · Projecte «Lliuraments» (T6)
 
-L'enunciat de la T5 és a [enunciats/05 - Tasca T5.md](../enunciats/05%20-%20Tasca%20T5.md).
+L'enunciat de la T6 és a [enunciats/06 - Tasca T6.md](../enunciats/06%20-%20Tasca%20T6.md).
 
 ## Resum
 

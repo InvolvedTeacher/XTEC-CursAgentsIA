@@ -1,16 +1,15 @@
-# Prompts · Sessió 07 · ATD i treball autònom
+# Prompts · Sessió 03 · ATD i treball autònom
 
-Prompts de [07 - ATD i treball autònom](../07%20-%20ATD%20i%20treball%20autònom.md), en ordre i preparats per copiar i enganxar.
+Prompts de [03 - ATD i treball autònom](../03%20-%20ATD%20i%20treball%20autònom.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
 - Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori on treballes. Els blocs `bash` van al **terminal**.
 - Enganxa **un prompt cada vegada** i revisa el resultat abans del següent.
-- Els MCPs de GitHub i Playwright són globals (sessió 04): no cal configurar-los.
 
 ---
 
-## Demostració del docent · Repositori `ia-07-sudoku`
+## Demostració del docent · Repositori `ia-03-sudoku`
 
 Copia `assets/prompt-sudoku.md` a `prompts/prompt-sudoku.md` i revisa'l.
 
@@ -71,7 +70,7 @@ Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
 2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
 3. Delegate the implementation to the implementation subagent. Respect the "Do not" section of the task.
-4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion. If the task changes the interface, also check it with the Playwright MCP at http://localhost:3000.
+4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
 Only the orchestrator edits PLAN.md. Never work on more than one task.
@@ -79,7 +78,7 @@ Only the orchestrator edits PLAN.md. Never work on more than one task.
 
 ### Pas 6 · Servidor (terminal)
 
-En un altre terminal, des de `ia-07-sudoku`, i deixa'l obert:
+En un altre terminal, des de `ia-03-sudoku`, i deixa'l obert:
 
 ```bash
 npx serve .
@@ -114,7 +113,7 @@ Reinicia OpenCode i executa `/run-tasks 3`. Quan s'aturi, obre `http://localhost
 
 ### Pas 8 · El prompt programat
 
-Dins d'`ia-07-sudoku`:
+Dins d'`ia-03-sudoku`:
 
 ```text
 Crea l'arxiu prompts/resum-diari.md amb exactament aquest contingut:
@@ -151,8 +150,8 @@ tail -n 20 logs/resum-diari.log
 
 ---
 
-## Tasca T7 · Projecte «Lliuraments»
+## Tasca T3 · Projecte «Lliuraments»
 
-La T7 és la pràctica de la sessió: una tasca en Markdown a partir de la issue de la T4, les comandes `/next-md-task` i `/run-tasks`, i dues tasques més fetes amb el bucle, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
+La T3 és la pràctica de la sessió: les tasques pendents de la T2 passades a Markdown, les comandes `/next-md-task` i `/run-tasks`, i el bucle que acaba l'aplicació, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
-👉 [enunciats/07 - Tasca T7.md](../../enunciats/07%20-%20Tasca%20T7.md)
+👉 [enunciats/03 - Tasca T3.md](../../enunciats/03%20-%20Tasca%20T3.md)

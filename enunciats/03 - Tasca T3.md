@@ -1,219 +1,127 @@
 # T3 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 03, que és també la pràctica de la sessió. La teoria és a [03 - Function calling i models locals](../teoria/03%20-%20Function%20calling%20i%20models%20locals.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 03, que és també la pràctica de la sessió. La teoria és a [03 - ATD i treball autònom](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
 
-**Objectiu:** construir, pas a pas, una eina de línia de comandes que respon preguntes sobre les dades del projecte amb *function calling*, i fer-la funcionar també amb un model local.
+**Objectiu:** acabar l'aplicació que a la T2 va quedar a mitges, primer amb una tasca en Markdown feta amb una comanda i després amb un **bucle agèntic** que fa la resta tot sol mentre tu el supervises.
 
-**Repositori:** `lliuraments`. L'eina es crea a la carpeta `cli/`.
+**Repositori:** `lliuraments`. Tot el que demana la tasca es crea allà.
 
-**Temps:** 1 h 25 min a classe, en dos blocs. Primer bloc (passos 1–5, uns 40 min): l'eina sense model. Segon bloc (passos 6–11, uns 45 min): el bucle amb el model, Ollama i el lliurament.
+**Temps:** 1 h 40 min a classe, en dos blocs. Primer bloc (passos 1–3, uns 50 min): les tasques en Markdown i una tasca feta amb `/next-md-task`. Segon bloc (passos 4–7, uns 50 min): una tasca escrita per tu, el bucle i el lliurament.
 
-Aquesta tasca es fa amb l'agent **`build`**, directament, sense `/next-task`: l'eina és un programa a part i no passa per l'arnès de la T2. Després de cada pas, **llegeix el codi generat**: és curt i és el que s'ha explicat a classe.
-
-> **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
+> **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
 ## Punt de partida
 
 | Què has de tenir | D'on surt |
 |---|---|
-| `data/lliuraments.json`, amb `practices`, `students` i `deliveries` | T1 |
-| El `.gitignore` amb la regla `*.env` | T1 |
-| La teva clau del servidor IETI | Sessió 01 |
-| Ollama instal·lat i el model `granite4.1:3b` descarregat | Abans de classe (secció 9) |
+| L'arnès amb `orchestrator`, `programmer` i `reviewer`, i `npm test` en verd | T2 |
+| `docs/tasks.json` amb la T01 `done` i la T02 i la T03 `pending` | T2 |
+| `PLAN.md` a l'arrel | T1 |
 
-## Pas 1 · El projecte
+Fins ara les tasques eren a `docs/tasks.json` i les feia `/next-task`, una cada vegada que tu ho demanaves. Aquí passen a un segon format, en Markdown, on cada tasca té el seu fitxer amb context i límits (secció 8), i una comanda nova les pot fer en bucle. `/next-task` no es toca: els dos formats conviuen.
 
-Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
-
-```text
-Crea un projecte mínim de línia de comandes amb Node.js a la carpeta cli/ d'aquest repositori.
-- Node.js 20 o superior, mòduls ES, sense dependències i sense servidor web.
-- És un programa a part de la web: no toquis webs/, tests/, .agents/ ni el package.json de l'arrel, i no creïs tests.
-- Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
-Crea només aquests fitxers:
-- cli/package.json:
-{ "name": "lliuraments-cli", "version": "1.0.0", "description": "Function calling CLI for the Lliuraments data",
-  "main": "src/app.js", "type": "module", "scripts": { "start": "node ./src/app.js" } }
-- cli/settings.env amb exactament aquestes línies:
-OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
-OPENAI_API_KEY=""
-OPENAI_MODEL="active-model"
-TEMPERATURE=0
-MAX_TOKENS=800
-- cli/settings.env.example amb les mateixes variables i els mateixos valors (OPENAI_API_KEY es queda buida).
-- cli/src/app.js: defineix loadEnvSettings(), la crida i mostra "Lliuraments CLI".
-  loadEnvSettings() llegeix cli/settings.env (calcula la ruta a partir de import.meta.url, no del directori actual), ignora les línies buides i les que comencen per #, treu les cometes dels valors i desa cada VARIABLE=valor a process.env.
-- cli/README.md: com s'executa (cd cli, npm start).
-Encara no creïs src/llm.js ni src/tools.js: els creen els passos següents.
-Comprova que el .gitignore ignora cli/settings.env (la regla *.env ja ho fa) però no cli/settings.env.example.
-```
-
-**Comprova-ho** al terminal, des de `lliuraments`:
-
-```bash
-cd cli
-npm start
-```
-
-Ha de mostrar `Lliuraments CLI`. Comprova també que `git check-ignore -v cli/settings.env` mostra la regla `*.env`.
-
-## Pas 2 · Les funcions locals
-
-Són les accions que el model podrà demanar (secció 5). Encara no hi ha cap model.
+## Pas 1 · Les tasques pendents, en Markdown
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea cli/src/tools.js amb aquestes funcions locals. Cadascuna rep un sol objecte amb els arguments i retorna un objecte que es pugui convertir a JSON. No llancen mai excepcions: si hi ha un error, retornen { error: "message" }.
-Llegeixen data/lliuraments.json de l'arrel del repositori amb readFileSync. Calcula la ruta a partir de import.meta.url, no del directori actual, i llegeix el fitxer a cada crida. No hi escriuen mai. El fitxer té tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practicaId, date).
-- get_student_by_name({ name }): busca l'alumne pel nom, sense distingir majúscules i minúscules, i acceptant només el nom de pila. Retorna l'alumne o { error: "student not found" }.
-- get_student_summary({ studentId }): retorna { studentId, delivered, late, pending }: quantes pràctiques ha lliurat dins del termini, quantes tard (date posterior a dueDate) i quantes no ha lliurat.
-- get_pending_practices({ studentId }): retorna { studentId, practices } amb les pràctiques que l'alumne encara no ha lliurat (id, title, dueDate).
-Valida els arguments a cada funció: studentId ha de ser l'id enter d'un alumne que existeixi i name ha de ser un string no buit. Si alguna cosa no és vàlida, retorna { error: "..." }.
-Exporta totes les funcions i també TOOLS: un objecte que associa el nom de cada funció amb la seva funció.
-Actualitza cli/src/app.js (mantén loadEnvSettings) perquè cridi aquestes funcions directament, sense cap model, i mostri cada resultat: get_student_by_name amb el nom del primer alumne del fitxer, get_student_summary i get_pending_practices amb el seu id, i get_student_summary({ studentId: 999 }) per veure un error.
-Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+Mira docs/tasks.json.
+- Si hi queden tasques amb status "pending", passa-les al format Markdown: escriu un fitxer a tasks/TXX-name.md per a cadascuna, amb el mateix id (T02, T03…) i els seus criteris d'acceptació, i després treu-les de docs/tasks.json, perquè cada tasca només sigui en un lloc. No toquis les tasques "done".
+- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació de les de docs/tasks.json: marcar visualment la pràctica amb la data límit més propera que encara no ha vençut, i mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat.
+Cada fitxer de tasca ha de seguir aquesta plantilla:
+# TXX · Title
+Depends on: —
+## Goal
+## Context
+## Do not
+## Acceptance criteria
+## Tests
+Cada tasca ha de tenir una sola responsabilitat i s'ha de poder validar amb npm test: la lògica va a webs/lliuraments.js com a funció pura, amb el seu test a tests/lliuraments.test.mjs.
+Afegeix al final de PLAN.md una secció "## Tasks" amb una línia per tasca, en ordre, amb el número de prioritat i l'estat: N:[ready] si es pot començar ara, o N:[backlog] si depèn d'una altra que encara no està feta (indica-ho a "Depends on"). No toquis la resta de PLAN.md.
+Escriu les tasques en anglès. No implementis res.
 ```
 
-**Comprova-ho** des de `lliuraments/cli`: `npm start` mostra el resultat de cada funció i un `{ error: … }` per a l'alumne 999. Compara els números d'un alumne amb `data/lliuraments.json`.
+**Comprova-ho:** hi ha dos fitxers a `tasks/`; `PLAN.md` acaba amb la secció `## Tasks`, amb almenys una tasca `[ready]`; i a `docs/tasks.json` ja no queda cap tasca `pending`. Llegeix les tasques: cada una té una sola responsabilitat? Diu què no ha de fer (apartat *Do not*)? Corregeix-les a mà si cal: són teves.
 
-## Pas 3 · Les definicions de les eines
+## Pas 2 · La comanda `/next-md-task`
 
-El model no veu el codi: només llegeix aquesta descripció (secció 5).
+És l'equivalent de `/next-task`, però sobre `PLAN.md` (secció 11). La fan els mateixos tres agents de la T2.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-A cli/src/tools.js, afegeix i exporta TOOL_DEFINITIONS: un array amb una entrada per funció, amb aquest format:
-{ type: "function", function: { name, description, parameters: { type: "object", additionalProperties: false, properties: { ... }, required: [ ... ] } } }
-Paràmetres:
-- get_student_by_name: name (string). Obligatori: name.
-- get_student_summary: studentId (integer). Obligatori: studentId.
-- get_pending_practices: studentId (integer). Obligatori: studentId.
-Escriu les description en anglès i clares: han de dir quan s'ha de fer servir cada funció i que studentId s'obté amb get_student_by_name.
-No canviïs les funcions locals ni cli/src/app.js.
+Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'orchestrator no pot editar PLAN.md o fer git add i git commit, ajusta-li els permisos només per a això. No toquis .agents/commands/next-task.md.
+---
+description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
+agent: orchestrator
+---
+# /next-md-task — one Markdown task
+
+Use the agents defined in .agents/agents/: orchestrator, programmer and reviewer.
+1. Read the "## Tasks" section of PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
+2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
+3. Delegate the implementation to the programmer. Respect the "Do not" section of the task.
+4. Change the status to N:[in review] and delegate the validation to the reviewer: npm test (all tests, not only the new ones) and every acceptance criterion.
+5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
+6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
+Only the orchestrator edits PLAN.md, and only its "## Tasks" section. Never work on more than one task.
 ```
 
-**Comprova-ho:** obre `cli/src/tools.js` i mira que cada funció té la seva descripció.
+**Comprova-ho:** la capçalera té `description` i `agent: orchestrator`, i `next-task.md` no ha canviat.
 
-## Pas 4 · El missatge `system`
+## Pas 3 · Executa-la
+
+1. Surt d'OpenCode i torna-hi a entrar perquè carregui la comanda nova.
+2. Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-md-task` i segueix `PLAN.md` mentre treballa: la tasca passa per `[in progress]`, `[in review]` i `[done]`.
+3. Si la tasca falla, llegeix el motiu a la línia de sota a `PLAN.md`, corregeix la tasca o el codi i torna-la a executar: ja torna a ser `[ready]`.
+4. Per veure el resultat, executa `npx serve .` en un altre terminal, des de `lliuraments`, i obre `http://localhost:3000/webs/`.
+5. **Torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`) abans del pas següent: la comanda deixa la conversa amb l'agent `orchestrator`, que no pot fer `git` ni editar la resta d'arxius.
+
+**Comprova-ho:** la primera tasca és `[done]` a `PLAN.md`, `npm test` passa i `git log` té un commit `TXX: …`.
+
+## Pas 4 · Una tasca nova, descrita per tu
+
+Ara descompon tu una funcionalitat en una tasca atòmica (seccions 1–5). Pots fer servir la d'exemple o canviar la primera línia per una idea teva: ha de ser petita i s'ha de poder comprovar amb una prova.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-A cli/src/app.js, mantén el codi que hi ha i afegeix una constant SYSTEM_MESSAGE = { role: "system", content: "..." } amb exactament aquest contingut, en anglès:
-"You are an assistant for a teacher using a command-line tool about assignment deliveries. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access the data directly. You can only request the available functions. Use function calling when you need information about students, their deliveries or their pending assignments. Never invent data."
-Afegeix també:
-const messages = [ SYSTEM_MESSAGE, { role: "user", content: "How many assignments has the first student delivered late?" } ];
-Mostra messages amb JSON.stringify(messages, null, 2). Encara no cridis cap model.
+Escriu una tasca nova a tasks/, amb la mateixa plantilla que les altres i numerada a continuació, per a aquesta funcionalitat: mostrar, al costat de cada pràctica, quants dies falten per a la data límit ("falten N dies", "avui" o "fa N dies").
+Una sola responsabilitat i una funció pura a webs/lliuraments.js amb el seu test. Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si depèn d'una tasca que no està feta, posa-li [backlog] i indica-ho a "Depends on". Escriu la tasca en anglès. No implementis res.
 ```
 
-**Comprova-ho:** `npm start` mostra l'array `messages` amb el missatge `system` i el de l'usuari.
+**Comprova-ho:** hi ha tres fitxers a `tasks/`, i a `PLAN.md` en queden dues per fer.
 
-## Pas 5 · La crida al model
+## Pas 5 · El bucle `/run-tasks`
+
+Un bucle repeteix la comanda d'una tasca fins que no en queden, una falla o s'arriba al límit (seccions 9–11).
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea cli/src/llm.js, que exporti una funció async callModel(messages).
-- Llegeix OPENAI_BASE_URL, OPENAI_API_KEY, OPENAI_MODEL, TEMPERATURE i MAX_TOKENS de process.env dins de callModel, no al principi del fitxer (app.js carrega settings.env després dels imports).
-- Si falta OPENAI_BASE_URL o OPENAI_MODEL, llança un error clar.
-- OPENAI_BASE_URL ja és la URL completa (acaba en /v1/chat/completions): envia-hi la petició POST i no hi afegeixis cap ruta.
-- Capçaleres: Content-Type: application/json. Afegeix Authorization: Bearer <clau> només si OPENAI_API_KEY no és buida.
-- Body: { model: OPENAI_MODEL, messages, tools: TOOL_DEFINITIONS, tool_choice: "auto", temperature: Number(TEMPERATURE), max_tokens: Number(MAX_TOKENS) }. Importa TOOL_DEFINITIONS de ./tools.js.
-- Fes servir el fetch integrat de Node. Si la resposta no és ok, llança un error amb l'estat i el text de la resposta.
-- Mostra "REQUEST SENT TO MODEL" amb el body i "MODEL RESPONSE" amb el missatge retornat, tots dos amb JSON.stringify(..., null, 2).
-- Retorna data.choices[0].message.
-Encara no canviïs cli/src/app.js.
-Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
+Crea l'arxiu .agents/commands/run-tasks.md amb exactament aquest contingut:
+---
+description: Run the /next-md-task workflow in a loop until no [ready] task is left, a task fails or the limit is reached.
+agent: orchestrator
+---
+# /run-tasks — task loop
+
+Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do not change or duplicate its rules.
+- Process only one task per cycle. Never work on more than one task at a time.
+- Re-read PLAN.md before and after every cycle.
+- Stop when there are no [ready] tasks, as soon as a cycle fails, or after $ARGUMENTS completed tasks (10 if no number is given).
+- At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 ```
 
-**Comprova-ho:** existeix `cli/src/llm.js`. Encara no es fa servir: el pas 7 la crida per primera vegada.
+Surt d'OpenCode, torna-hi a entrar i escriu `/run-tasks 2`. Mentre treballa, segueix `PLAN.md` i `git log`.
 
-## Pas 6 · La teva clau a `settings.env` (tu, a l'editor)
+**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Obre la web: ara l'aplicació és completa, amb l'estat de cada alumne, el resum i els dies que falten. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
 
-Fins ara no s'ha cridat cap model. A partir del pas 7, sí, i l'eina necessita la teva clau del servidor IETI (`ieti_sk_…`), la mateixa de la sessió 01. Mostra-la al terminal:
+Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`): els passos 6 i 7 no els pot fer l'`orchestrator`.
 
-```bash
-cat ~/.config/ieti-agents/agents_server_key
-```
+> El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 
-```powershell
-Get-Content "$HOME\.config\ieti-agents\agents_server_key"
-```
-
-Si no hi és, la trobaràs a <https://agents.ieti.site>. Obre `cli/settings.env` amb l'editor i enganxa-la entre les cometes de `OPENAI_API_KEY`.
-
-- **Fes-ho tu, a l'editor.** No enganxis la clau al xat d'OpenCode.
-- **Només a `settings.env`.** A `settings.env.example` la línia es queda com `OPENAI_API_KEY=""`.
-- **Comprova que no es pujarà:** `git check-ignore -v cli/settings.env` ha de mostrar la regla `*.env`.
-
-## Pas 7 · Detectar i executar les crides
-
-Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
-
-```text
-Actualitza cli/src/app.js:
-- Esborra les crides directes temporals del pas 2 i la sortida de messages del pas 4. Mantén loadEnvSettings, SYSTEM_MESSAGE i messages.
-- Crida callModel(messages) una sola vegada, amb top-level await.
-- Si el missatge retornat té tool_calls, per a cada crida: mostra TOOL CALL DETECTED amb el nom i els arguments; converteix function.arguments amb JSON.parse (si falla, el resultat és { error: "invalid JSON arguments" }); executa TOOLS[name](args) (si el nom no és a TOOLS, el resultat és { error: "unknown function" }); mostra FUNCTION EXECUTED amb el resultat.
-- Encara no tornis els resultats al model.
-- Si no hi ha tool_calls, mostra message.content.
-Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
-```
-
-**Comprova-ho:** `npm start` mostra `REQUEST SENT TO MODEL`, `MODEL RESPONSE` i `TOOL CALL DETECTED`, i després el resultat de la funció.
-
-## Pas 8 · Tancar el bucle
-
-Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
-
-```text
-Actualitza cli/src/app.js per completar el bucle de function calling:
-1. Agafa el missatge de l'usuari de la línia de comandes: process.argv.slice(2).join(" "). Si és buit, mostra com s'utilitza el programa (npm start -- "question") i surt. Fes-lo servir en lloc de la pregunta fixa de messages.
-2. Crida callModel(messages).
-3. Si la resposta té tool_calls: afegeix a messages el missatge assistant una sola vegada, tal com ha arribat. Executa cada crida com al pas 7 i, per a cadascuna, afegeix { role: "tool", tool_call_id: <id d'aquesta crida>, content: JSON.stringify(result) }. Després torna al punt 2.
-4. La primera resposta sense tool_calls és la resposta final: mostra-la i acaba.
-Permet com a màxim 5 crides al model; si s'arriba al límit, mostra un error i acaba.
-Mostra aquests logs: USER MESSAGE, REQUEST SENT TO MODEL, MODEL RESPONSE, TOOL CALL DETECTED, FUNCTION EXECUTED, TOOL RESULT SENT BACK TO MODEL, FINAL MODEL RESPONSE.
-Fes el codi senzill: un sol bucle a app.js i cap fitxer nou.
-Actualitza cli/README.md perquè expliqui com es fa una pregunta: npm start -- "question".
-Escriu en anglès el codi, els noms de funcions, variables i fitxers, els comentaris i els logs.
-```
-
-**Comprova-ho** des de `lliuraments/cli`, amb noms d'alumnes del teu `data/lliuraments.json` i una pregunta per execució:
-
-```bash
-npm start -- "Quantes pràctiques té pendents la Júlia?"
-```
-
-```bash
-npm start -- "Quines pràctiques els falten a la Júlia i al Marc?"
-```
-
-Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després una altra funció). La segona porta dues crides a cada resposta, una per alumne. Compara les respostes amb el fitxer de dades.
-
-## Pas 9 · El mateix, amb un model local
-
-No cal canviar cap línia de codi: el format de la petició és el mateix (secció 9). Edita `cli/settings.env`: comenta les línies del proxy i activa les d'Ollama, sense clau.
-
-```ini
-# Proxy del curs
-# OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
-# OPENAI_MODEL="active-model"
-# OPENAI_API_KEY="<la teva clau>"
-
-# Ollama local
-OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
-OPENAI_MODEL="granite4.1:3b"
-OPENAI_API_KEY=""
-```
-
-Torna a fer les dues preguntes i compara els logs. Un model petit pot trigar més, equivocar-se d'arguments o fer una volta de més: per això es validen els arguments i es limita el nombre de voltes.
-
-Desa a `docs/cli-exemple.md` una de les preguntes, la resposta de cada model i què has observat de diferent.
-
-## Pas 10 · Actualitza `AGENTS.md`
+## Pas 6 · Actualitza `AGENTS.md`
 
 Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents.
 
@@ -223,18 +131,22 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
 ```
 
-**Comprova-ho:** `AGENTS.md` diu que existeix la carpeta `cli/`, què fa l'eina, com s'executa i que no passa pel flux de `/next-task`.
+**Comprova-ho:** `AGENTS.md` anomena `/next-md-task` i `/run-tasks`, i diu que hi ha dues fonts de tasques: `docs/tasks.json` (amb `/next-task`) i la secció `## Tasks` de `PLAN.md` amb els fitxers `tasks/T*.md`.
 
-## Pas 11 · Commit, etiqueta i push
+## Pas 7 · Etiqueta i push
+
+Les comandes ja han fet un commit per tasca. Falta desar el que queda i pujar-ho.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Fes un commit de tots els canvis, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
+Fes un commit dels canvis que quedin, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
 ```
 
-Abans de confirmar el push, comprova amb `git status` que `cli/settings.env` no hi surt.
+**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca i `AGENTS.md` actualitzat.
 
-**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb `cli/` funcionant, `docs/cli-exemple.md` amb la comparació dels dos models i `AGENTS.md` actualitzat.
+## Ampliació (opcional)
 
-**Ampliació (opcional):** afegeix-hi `get_practices()` i `get_pending_students({ practicaId })`, amb les seves definicions, i un test per funció.
+- **Una tasca programada.** `prompts/resum-diari.md` i `scripts/resum-diari.sh` (o `.ps1`) amb els prompts de la part C dels apunts, i executa l'script un cop perquè es generi `STATUS.md`.
+- **Continuar més tard.** Demana a l'agent `DECISIONS.md` i `HANDOFF.md` (part D).
+- **Més tasques.** Escriu-ne dues més amb idees teves i torna a executar `/run-tasks`.

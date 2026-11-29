@@ -1,6 +1,6 @@
-# Prompts · Sessió 05 · Serveis de Google per a agents
+# Prompts · Sessió 06 · Serveis de Google per a agents
 
-Prompts de [05 - Serveis de Google per a agents](../05%20-%20Serveis%20de%20Google%20per%20a%20agents.md), en ordre i preparats per copiar i enganxar.
+Prompts de [06 - Serveis de Google per a agents](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md), en ordre i preparats per copiar i enganxar.
 
 **Com fer-los servir**
 
@@ -13,7 +13,7 @@ Prompts de [05 - Serveis de Google per a agents](../05%20-%20Serveis%20de%20Goog
 
 ## Pràctica · Repositori `lliuraments`
 
-La pràctica es fa directament al repositori del projecte: el resultat dels passos 1 i 2 és la tasca T5.
+La pràctica es fa directament al repositori del projecte: el resultat dels passos 1 i 2 és la tasca T6.
 
 ### Pas 1 · MCP de Google Sheets
 
@@ -110,9 +110,9 @@ Si no hi ha l'enllaç `.opencode` → `.agents`, crea'l (sessió 02, secció 9).
 
 ---
 
-## Tasca T5 · Projecte «Lliuraments»
+## Tasca T6 · Projecte «Lliuraments»
 
-La T5 és el resultat dels passos 1 i 2 de la pràctica. Comparteix el full «Lliuraments» amb el professor (només lectura) i comprova amb `git status` que `.secrets/` no hi apareix. Abans de tancar la tasca, actualitza `AGENTS.md`:
+La T6 és el resultat dels passos 1 i 2 de la pràctica. Comparteix el full «Lliuraments» amb el professor (només lectura) i comprova amb `git status` que `.secrets/` no hi apareix. Abans de tancar la tasca, actualitza `AGENTS.md`:
 
 ```text
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
@@ -121,7 +121,7 @@ Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès 
 I tanca la tasca:
 
 ```text
-Fes un commit de tots els canvis, crea l'etiqueta t5 i fes push de la branca main i de les etiquetes.
+Fes un commit de tots els canvis, crea l'etiqueta t6 i fes push de la branca main i de les etiquetes.
 ```
 
 ### Ampliació (opcional) · Notes ponderades

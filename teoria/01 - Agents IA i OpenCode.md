@@ -24,9 +24,9 @@ Per fer funcionar un agent calen quatre peces. Al llarg del curs les veurem tote
 
 | Peça | Exemples | Sessió |
 |---|---|---|
-| Aplicació de l'agent | OpenCode, Claude Code, Codex, una app pròpia amb *function calling* | 01, 02, 03 |
-| Model | DeepSeek, Qwen, Gemma, GPT, Claude | 03, 08 |
-| Servidor d'inferència | Ollama, vLLM, llama.cpp | 03, 08 |
+| Aplicació de l'agent | OpenCode, Claude Code, Codex, una app pròpia amb *function calling* | 01, 02, 04 |
+| Model | DeepSeek, Qwen, Gemma, GPT, Claude | 04, 08 |
+| Servidor d'inferència | Ollama, vLLM, llama.cpp | 04, 08 |
 | Infraestructura | Docker, GPU, xarxa, proxy | 08 |
 
 ### 2. LLM (Large Language Model)
@@ -112,7 +112,7 @@ Perquè funcioni, el model ha de saber **formatar correctament** la petició d'u
 }
 ```
 
-Important: **el model no executa res**. Només escriu una petició estructurada; és l'aplicació de l'agent qui decideix si l'executa. Ho programarem nosaltres mateixos a la sessió 03.
+Important: **el model no executa res**. Només escriu una petició estructurada; és l'aplicació de l'agent qui decideix si l'executa. Ho programarem nosaltres mateixos a la sessió 04.
 
 ### 7. Un primer cop d'ull a l'arnès (harness)
 
@@ -160,7 +160,7 @@ curl -fsSL https://opencode.ai/install | bash
 npm install --global @opencode/cli
 ```
 
-> **Node.js.** Instal·la ja la versió **24.22 o superior** (LTS, des de <https://nodejs.org>): la necessiten els MCPs dels temes 05 i 06, i així no caldrà canviar-la a mig curs. Comprova-ho amb `node --version`.
+> **Node.js.** Instal·la ja la versió **24.22 o superior** (LTS, des de <https://nodejs.org>): la necessiten els MCPs dels temes 06 i 07, i així no caldrà canviar-la a mig curs. Comprova-ho amb `node --version`.
 
 Tanca i torna a obrir el terminal i comprova la versió, que ha de ser 2.x:
 
@@ -184,7 +184,7 @@ Elements de la barra d'estat:
 | `Build` | Agent escollit |
 | Model actiu | Model al qual estem connectats |
 | `~/…` | Carpeta del projecte |
-| `X MCP` | MCPs disponibles (sessió 04) |
+| `X MCP` | MCPs disponibles (sessió 05) |
 | Versió | Versió d'OpenCode |
 
 ![Barra d'estat](assets/images/captures/01-opencode-barra-estat.png)
@@ -372,7 +372,7 @@ A `opencode.json` s'hi fa referència amb `{env:NOM_VARIABLE}`. A l'exemple, l'�
 
 **Opció 2: carpeta `.secrets/` del projecte (recomanada al curs).** La clau va a un arxiu dins de `.secrets/`, a l'arrel del projecte, i l'`opencode.json` del projecte hi fa referència. Així no calen variables d'entorn i funciona també amb **OpenCode Desktop**.
 
-> **Per al servidor IETI no cal fer res d'això.** El seu script (apartat 10) ja guarda la clau a la teva carpeta d'usuari i configura el proveïdor de manera global. `.secrets/` és per a les credencials que només fa servir **un projecte concret**: un servidor de models propi (sessió 08), les credencials de Google (sessió 05)…
+> **Per al servidor IETI no cal fer res d'això.** El seu script (apartat 10) ja guarda la clau a la teva carpeta d'usuari i configura el proveïdor de manera global. `.secrets/` és per a les credencials que només fa servir **un projecte concret**: un servidor de models propi (sessió 08), les credencials de Google (sessió 06)…
 
 ![Claus a .secrets](assets/images/captures/01-proxy-secrets.png)
 
@@ -497,7 +497,7 @@ opencode run --agent plan "Proposa un pla per afegir un filtre per alumne"
 opencode run --file PLAN.md "Resumeix aquest pla en cinc línies"
 ```
 
-Això permet integrar OpenCode en scripts i automatismes (sessió 07).
+Això permet integrar OpenCode en scripts i automatismes (sessió 03).
 
 ### 17. Git sense comandes
 
@@ -550,7 +550,7 @@ Fes un commit de tots els canvis, crea l'etiqueta t1 i fes push de la branca mai
 
 A mà és `git tag t1` i `git push origin main --tags`. L'enllaç de cada lliurament és `https://github.com/<usuari>/lliuraments/tree/t1`, i és el que posaràs al [projecte final](Projecte%20final.md).
 
-Les pràctiques continuen en repositoris `ia-<sessió>-<tema>` a part, excepte les de les sessions 05 i 06, que es fan directament a `lliuraments`.
+A partir de la sessió 02, tota la feina que fas pel teu compte és al repositori `lliuraments`. Els repositoris `ia-<sessió>-<tema>` només es fan servir per a les activitats guiades (com `ia-01-one-shot`) i per a les demostracions del docent.
 
 ---
 

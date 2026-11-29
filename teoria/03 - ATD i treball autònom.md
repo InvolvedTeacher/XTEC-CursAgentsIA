@@ -1,4 +1,4 @@
-# 07 · ATD i treball autònom
+# 03 · ATD i treball autònom
 
 > **Objectius de la sessió**
 > - Descompondre un projecte gran en tasques atòmiques i validables (ATD).
@@ -6,9 +6,9 @@
 > - Saber quan té sentit un bucle agèntic autònom i quan no.
 > - Fer que l'agent treballi sol amb `/run-tasks`, programar-lo amb el programador del sistema i deixar el projecte preparat per continuar més tard.
 >
-> Cal haver fet la [sessió 02](02%20-%20Harness%20Engineering.md) (arnès i `/next-task`) i la [sessió 04](04%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md) (MCPs de GitHub i Playwright, globals). La tasca T7 fa servir la issue de la T4.
+> Cal haver fet la [sessió 02](02%20-%20Harness%20Engineering.md) (arnès i `/next-task`). La tasca T3 acaba l'aplicació que a la T2 va quedar a mitges.
 
-> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-07-atd.md`](assets/prompts-07-atd.md).
+> 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-03-atd.md`](assets/prompts-03-atd.md).
 
 | Bloc | Temps |
 |---|---|
@@ -16,11 +16,11 @@
 | Explicació · part B: bucles agèntics (§9–11) | 12 min |
 | Explicació · part C: tasques programades, i part D: continuar més tard | 13 min |
 | Guiat · demostració del docent: el Sudoku, de les tasques en Markdown al bucle `/run-tasks` | 20 min |
-| Activitat · tasca T7, cada alumne pel seu compte: una tasca en Markdown, `/next-md-task` i el bucle, a `lliuraments` | 1 h 40 min |
+| Activitat · tasca T3, cada alumne pel seu compte: una tasca en Markdown, `/next-md-task` i el bucle, a `lliuraments` | 1 h 40 min |
 | **Total a classe** | **2 h 55 min** (55 min d'explicació, 20 min de demostració i 1 h 40 min d'activitat) |
-| Fora de classe | Res. Opcional: l'ampliació de la T7 |
+| Fora de classe | Res. Opcional: l'ampliació de la T3 |
 
-La tasca programada de la part C només s'explica: fer-la és una ampliació opcional de la T7.
+La tasca programada de la part C només s'explica: fer-la és una ampliació opcional de la T3.
 
 ---
 
@@ -98,7 +98,7 @@ Maneres de validar:
 |---|---|
 | Executar el programa i llegir la sortida | `bash`, tests |
 | Visualment, dins l'app o el sistema | Un MCP propi |
-| Al web | MCP de Playwright (sessió 04) |
+| Al web | MCP de Playwright (sessió 05) |
 
 Organització de l'arnès: els rols de la sessió 02 (orchestrator, programmer, reviewer) més un **tester** que només executa els tests i en retorna la sortida:
 
@@ -108,7 +108,7 @@ flowchart LR
   R -->|falla| P
 ```
 
-El *tester* és opcional. L'arnès del Sudoku en tindrà un; a «Lliuraments» (T7) no n'hi ha, i és el `reviewer` qui executa els tests.
+El *tester* és opcional. L'arnès del Sudoku en tindrà un; a «Lliuraments» (T3) no n'hi ha, i és el `reviewer` qui executa els tests.
 
 ### 7. Com començar un projecte
 
@@ -224,7 +224,7 @@ Comença amb **SDD** si les tasques són petites i el model és bo. Passa a **Ma
 
 Objectiu: veure un Sudoku en HTML fet amb ATD, amb una tasca per fitxer.
 
-> **Demostració.** Aquesta part i la de les comandes (més avall) les fa el docent, en un repositori seu de proves (`ia-07-sudoku`, nou i buit, amb el `.gitignore` de la sessió 01). Convé portar-lo preparat fins al pas 4 i fer en directe només el bucle. Els alumnes miren; després, a la T7, fan el mateix recorregut al seu projecte. Els prompts es deixen aquí per a qui vulgui repetir-ho pel seu compte.
+> **Demostració.** Aquesta part i la de les comandes (més avall) les fa el docent, en un repositori seu de proves (`ia-03-sudoku`, nou i buit, amb el `.gitignore` de la sessió 01). Convé portar-lo preparat fins al pas 4 i fer en directe només el bucle. Els alumnes miren; després, a la T3, fan el mateix recorregut al seu projecte. Els prompts es deixen aquí per a qui vulgui repetir-ho pel seu compte.
 
 Copia [`assets/prompt-sudoku.md`](assets/prompt-sudoku.md) a `prompts/` i revisa'l. Després executa aquests quatre prompts a OpenCode, **un per un**: espera que acabi cada un abans d'enganxar el següent.
 
@@ -327,7 +327,7 @@ Cal poder treure la revisió humana, amb tests o amb avaluacions fetes per subag
 
 ## Demostració del docent · Les comandes de tasca i de bucle
 
-Al repositori de la demostració, `ia-07-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
+Al repositori de la demostració, `ia-03-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
 
 ```text
 Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Si l'orquestrador no pot editar PLAN.md o fer git commit, ajusta-li els permisos només per a això.
@@ -341,13 +341,13 @@ Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
 2. Change its status to N:[in progress] in PLAN.md and read only its file in tasks/.
 3. Delegate the implementation to the implementation subagent. Respect the "Do not" section of the task.
-4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion. If the task changes the interface, also check it with the Playwright MCP at http://localhost:3000.
+4. Change the status to N:[in review] and delegate the validation to the test and review subagents: npm test (all tests, not only the new ones) and every acceptance criterion.
 5. If the validation passes, set the status to N:[done], move to N:[ready] every N:[backlog] task whose dependencies are now all done, and make one commit "TXX: <title>".
 6. If the validation fails, set the status back to N:[ready], write the reason on the line below the task in PLAN.md, do not commit, and stop.
 Only the orchestrator edits PLAN.md. Never work on more than one task.
 ```
 
-En un altre terminal, des de `ia-07-sudoku`, serveix el projecte i deixa'l obert. El Playwright el necessita, i si el Sudoku fa servir mòduls de JavaScript, obrir l'HTML directament des del disc (`file://`) no funciona:
+En un altre terminal, des de `ia-03-sudoku`, serveix el projecte i deixa'l obert: si el Sudoku fa servir mòduls de JavaScript, obrir l'HTML directament des del disc (`file://`) no funciona. Quan arribem a la sessió 05, el mateix servidor el farà servir Playwright:
 
 ```bash
 npx serve .
@@ -370,7 +370,7 @@ Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do no
 - At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 ```
 
-A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segueixen `PLAN.md` i `git log` mentre treballa. Quan s'atura, s'obre el Sudoku a `http://localhost:3000`. A la T7 cada alumne crea aquestes dues comandes al seu projecte i executa el bucle amb les seves tasques.
+A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segueixen `PLAN.md` i `git log` mentre treballa. Quan s'atura, s'obre el Sudoku a `http://localhost:3000`. A la T3 cada alumne crea aquestes dues comandes al seu projecte i executa el bucle amb les seves tasques.
 
 > El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 
@@ -378,13 +378,13 @@ A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segu
 
 ## Part C · Tasques programades
 
-> **A classe** aquesta part només s'explica. Fer els quatre passos és una ampliació opcional de la T7, a `lliuraments`; també els pots provar a `ia-07-sudoku`.
+> **A classe** aquesta part només s'explica. Fer els quatre passos és una ampliació opcional de la T3, a `lliuraments`; també els pots provar a `ia-03-sudoku`.
 
 Una tasca programada és un **disparador** per als bucles: el programador del sistema operatiu (`launchd` a macOS, `cron` o `systemd` a Linux, el Programador de tasques a Windows) executa `opencode run` a una hora concreta. `opencode run` envia un sol prompt sense obrir la interfície i acaba quan l'agent ha acabat. S'executa a la carpeta del projecte, amb el seu `opencode.json`, els seus agents i els seus MCPs.
 
 > Amb OpenCode 1 es feia amb el plugin [OpenCode Scheduler](https://github.com/different-ai/opencode-scheduler). La darrera versió publicada (1.3.0) és un plugin d'OpenCode 1, i els plugins d'OpenCode 1 **no s'executen a OpenCode 2**: OpenCode no el pot carregar. Mentre no se'n publiqui una versió per a OpenCode 2, l'agent programa la tasca directament al sistema operatiu.
 
-**1 · El prompt que s'executarà.** Dins d'`ia-07-sudoku`:
+**1 · El prompt que s'executarà.** Dins d'`ia-03-sudoku`:
 
 ```text
 Crea l'arxiu prompts/resum-diari.md amb exactament aquest contingut:
@@ -410,7 +410,7 @@ Ha d'afegir la data, la sortida i els errors a logs/resum-diari.log. Afegeix log
 Programa scripts/resum-diari.sh perquè el sistema operatiu l'executi cada dia a les 21:00 amb el nom resum-diari (launchd a macOS, cron a Linux, Programador de tasques a Windows). No l'executis ara. Digues-me on l'has registrat i com es desactiva.
 ```
 
-**4 · Comprovar-ho sense esperar fins a les 21:00.** Al terminal, des d'`ia-07-sudoku`, executa l'script (`bash scripts/resum-diari.sh`, o `powershell -File scripts\resum-diari.ps1` a Windows). Quan acabi (uns minuts), comprova que s'ha creat `STATUS.md` i llegeix el final de `logs/resum-diari.log`.
+**4 · Comprovar-ho sense esperar fins a les 21:00.** Al terminal, des d'`ia-03-sudoku`, executa l'script (`bash scripts/resum-diari.sh`, o `powershell -File scripts\resum-diari.ps1` a Windows). Quan acabi (uns minuts), comprova que s'ha creat `STATUS.md` i llegeix el final de `logs/resum-diari.log`.
 
 Recomanacions:
 
@@ -442,9 +442,9 @@ Prompts útils per guardar l'estat **fora de la conversa**:
 | Reduir context | «Resumeix el context necessari per continuar aquesta tasca en menys de 500 paraules i desa'l a `CONTEXT.md`.» |
 | Evitar repetir investigació | «Crea `FINDINGS.md` amb el que ja has comprovat, incloses les hipòtesis descartades.» |
 
-## Tasca de la sessió · Projecte «Lliuraments» (T7)
+## Tasca de la sessió · Projecte «Lliuraments» (T3)
 
-L'enunciat de la T7 és a [enunciats/07 - Tasca T7.md](../enunciats/07%20-%20Tasca%20T7.md).
+L'enunciat de la T3 és a [enunciats/03 - Tasca T3.md](../enunciats/03%20-%20Tasca%20T3.md).
 
 ## Resum
 

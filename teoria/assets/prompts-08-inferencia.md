@@ -23,7 +23,7 @@ ollama pull <MODEL_LOCAL>
 OLLAMA_CONTEXT_LENGTH=32768 ollama serve
 ```
 
-Sense accés al proxy del curs, descarrega també un model petit (per exemple `granite4.1:3b`, el de la sessió 03) i compara'ls tots dos.
+Sense accés al proxy del curs, descarrega també un model petit (per exemple `granite4.1:3b`, el de la sessió 04) i compara'ls tots dos.
 
 ### T8.3 · El proveïdor local a `opencode.json`
 
@@ -39,10 +39,10 @@ Reinicia OpenCode i comprova que a `/models` surten el model del proxy (`ieti-ag
 
 ### T8.4 · La tasca de prova
 
-`/next-task` fa sempre la primera tasca pendent de `docs/tasks.json`. Si encara hi tens pendent la T02 o la T03 de la T2, salta't aquest prompt i fes-la servir com a tasca de prova. Si no en queda cap, crea'n una de nova:
+Des de la T3 no queda cap tasca pendent a `docs/tasks.json`, de manera que `/next-task` farà la que creïs ara:
 
 ```text
-Afegeix a docs/tasks.json una tasca nova, amb el següent número lliure i el mateix format que les altres: "Afegir el total de lliuraments tard a la capçalera de la web". Ha de tenir criteris d'acceptació i un test a npm test. No la implementis.
+Afegeix a docs/tasks.json una tasca nova, amb el primer número lliure (mira també els de la carpeta tasks/) i el mateix format que les altres: "Afegir el total de lliuraments tard a la capçalera de la web". Ha de tenir criteris d'acceptació i un test a npm test. No la implementis.
 Fes un commit amb el missatge "chore: add model comparison task".
 ```
 

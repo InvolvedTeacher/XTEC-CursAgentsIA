@@ -8,9 +8,9 @@
 
 **Temps:** 1 h 55 min a classe, en dos blocs. Primer bloc (passos 1–7, uns 80 min): l'arnès, amb la validació i la documentació. Segon bloc (passos 8–10, uns 35 min): les tasques, una execució i el lliurament.
 
-Aquest arnès és el del projecte del curs: **les tasques següents el faran créixer** (la T4, la T7 i la T8 el fan servir), de manera que ha de quedar complet.
+Aquest arnès és el del projecte del curs: **les tasques següents el faran créixer** (la T3, la T5 i la T8 el fan servir), de manera que ha de quedar complet.
 
-> **L'aplicació queda a mitges, i és expressament.** En aquesta tasca es munta l'arnès i es comprova que funciona fent **una sola tasca**, la T01. En acabar, la web només mostra la llista de pràctiques, i la T02 i la T03 queden pendents a `docs/tasks.json`. No és feina que t'hagis deixat: a la sessió 07 veurem els **bucles agèntics**, i a la T7 serà l'agent qui acabi l'aplicació tot sol, tasca a tasca, mentre tu el supervises.
+> **L'aplicació queda a mitges, i és expressament.** En aquesta tasca es munta l'arnès i es comprova que funciona fent **una sola tasca**, la T01. En acabar, la web només mostra la llista de pràctiques, i la T02 i la T03 queden pendents a `docs/tasks.json`. No és feina que t'hagis deixat: a la sessió 03 veurem els **bucles agèntics**, i a la T3 serà l'agent qui acabi l'aplicació tot sol, tasca a tasca, mentre tu el supervises.
 
 > **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
@@ -154,7 +154,8 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 ```text
 Prepara l'arnès perquè cada tasca es pugui validar, no només revisar:
 - Afegeix un package.json mínim sense dependències, amb "type": "module" i l'script "test": "node --test".
-- Tota la web va a la carpeta webs/ (HTML, CSS i JavaScript): no s'ha de crear cap fitxer de la web a l'arrel del repositori.
+- Tota la web va a la carpeta webs/ (HTML, CSS i JavaScript): no s'ha de crear cap fitxer de la web a l'arrel del repositori. Les dades es queden a data/lliuraments.json, a l'arrel i fora de webs/.
+- La web se serveix des de l'arrel del repositori (npx serve .) i s'obre a http://localhost:3000/webs/; per això llegeix les dades amb la ruta relativa ../data/lliuraments.json. Si PLAN.md diu una altra cosa sobre on són les dades o des d'on se serveix la web, corregeix-ho.
 - El programmer manté la lògica de l'app com a funcions pures a webs/lliuraments.js (un mòdul ES), separada del codi del DOM, i afegeix tests a tests/lliuraments.test.mjs amb node:test i node:assert. La lògica rep les dades de data/lliuraments.json com a paràmetre, perquè els tests puguin passar-ne unes de prova.
 - El programmer i el reviewer poden executar npm test (regla amb action shell, resource "npm test *" i effect allow). El reviewer n'ha d'incloure la sortida a l'informe, i una tasca només és "done" si els tests passen.
 Actualitza els fitxers dels agents i de la skill code-review amb aquestes regles. Si PLAN.md descriu una altra estructura de fitxers per a la web, actualitza'n només aquest apartat perquè coincideixi.
@@ -178,7 +179,7 @@ Inclou-hi:
 - /next-task tria la primera tasca pendent, implementa només aquesta tasca, verifica els criteris d'acceptació i la marca com a feta només si tots es compleixen.
 - L'orchestrator coordina, el programmer implementa i el reviewer verifica.
 - Skills disponibles: project-design i code-review.
-- L'estructura del projecte: la web a webs/, les dades a data/lliuraments.json i les proves a tests/.
+- L'estructura del projecte: la web a webs/, les dades a data/lliuraments.json (a l'arrel) i les proves a tests/. La web se serveix des de l'arrel del repositori amb npx serve . i s'obre a /webs/.
 - Una secció "Validation" amb les regles de npm test.
 - Una secció "Language": tot l'arnès (agents, comandes, skills i aquest AGENTS.md), el codi, els comentaris, els noms de fitxers i funcions, les claus JSON, docs/tasks.json, PLAN.md, les tasques i els missatges de commit s'escriuen sempre en anglès, encara que l'usuari escrigui en català. Les respostes a l'usuari es fan en la seva llengua.
 Escriu AGENTS.md en anglès.
@@ -232,4 +233,4 @@ Fes un commit de tots els canvis, crea l'etiqueta t2 i fes push de la branca mai
 
 **Lliurable:** enllaç a l'etiqueta `t2` de `lliuraments`, amb l'arnès a `.agents/`, `AGENTS.md`, `docs/tasks.json` amb la T01 `done` i `npm test` en verd.
 
-**Ampliació (opcional):** executa `/next-task` dues vegades més per fer la T02 i la T03 a mà. Si no ho fas, no passa res: les acabarà el bucle de la T7.
+**Ampliació (opcional):** executa `/next-task` dues vegades més per fer la T02 i la T03 a mà. Si no ho fas, no passa res: les acabarà el bucle de la T3.
