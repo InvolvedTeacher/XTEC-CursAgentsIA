@@ -67,16 +67,16 @@ Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova a
 
 ## Pas 5 · La web, vista amb Playwright
 
-Playwright no obre arxius amb `file://`: cal servir la web per HTTP. La pàgina llegeix `data/lliuraments.json`, que és fora de `webs/`, de manera que s'ha de servir l'**arrel** del repositori. En un altre terminal, des de `lliuraments`:
+Playwright obre l'aplicació per HTTP, de manera que ha d'estar engegada. En un altre terminal, des de `lliuraments`, i deixa'l obert:
 
 ```bash
-npx serve .
+npm start
 ```
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Fes servir l'MCP de Playwright per obrir http://localhost:3000/webs/. Prova la funcionalitat nova de la issue (escriu el nom d'un alumne al filtre), comprova que la taula canvia i desa una captura de pantalla a docs/captures/lliuraments.png.
+Fes servir l'MCP de Playwright per obrir http://localhost:3000. Prova la funcionalitat nova de la issue (escriu el nom d'un alumne al filtre), comprova que la taula canvia i desa una captura de pantalla a docs/captures/lliuraments.png.
 ```
 
 **Comprova-ho:** `docs/captures/lliuraments.png` existeix i mostra la web amb el filtre aplicat. Si Playwright diu que no troba el navegador, demana a l'agent que l'instal·li amb l'eina `browser_install` de l'MCP.
@@ -151,13 +151,13 @@ Fes un commit de tots els canvis, crea l'etiqueta t5 i fes push de la branca mai
 
 ## Ampliació (opcional)
 
-- **Dues issues més, amb el bucle.** Crea dues issues més (per exemple, «Marcar la pràctica més propera a vèncer» i «Exportar el resum per alumne a CSV»), converteix-les en tasques i fes-les amb `/run-tasks 2`.
-- **El `reviewer` fa servir els MCP.** Fes que també validi la web amb Playwright i que, en acabar cada tasca, enviï l'informe a `task-contract`. No pot engegar el servidor: l'engegues tu amb `npx serve .` abans d'executar la comanda.
+- **Dues issues més, amb el bucle.** Crea dues issues més (per exemple, «Ordenar la taula per nombre de pràctiques pendents» i «Exportar la taula a CSV»), converteix-les en tasques i fes-les amb `/run-tasks 2`.
+- **El `reviewer` fa servir els MCP.** Fes que també validi la web amb Playwright i que, en acabar cada tasca, enviï l'informe a `task-contract`. No pot engegar el servidor: l'engegues tu amb `npm start` abans d'executar la comanda.
 
   Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
   ```text
-  Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000/webs/ (el servidor l'engego jo) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot. Escriu en anglès el que afegeixis al fitxer de l'agent.
+  Actualitza .agents/agents/reviewer.md: a partir d'ara també valida la web amb l'MCP de Playwright a http://localhost:3000 (el servidor l'engego jo amb npm start) i, en acabar cada tasca, envia l'informe amb l'eina submit_task_report de l'MCP task-contract. A permissions, afegeix regles allow per a les accions playwright_* i task-contract_*, després de la regla que ho denega tot. Escriu en anglès el que afegeixis al fitxer de l'agent.
   Afegeix a la secció # MCPs d'AGENTS.md aquesta línia, exactament en anglès:
   - task-contract MCP: the reviewer submits the final report of every task with submit_task_report.
   ```

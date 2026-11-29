@@ -48,11 +48,12 @@ No hi afegeixis res més: el model i el servidor IETI ja són a la meva configur
 Canvia a l'agent **`plan`** amb MAJ + TAB.
 
 ```text
-Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/, i la carpeta data/ es queda a l'arrel del repositori, fora de webs/. La web se servirà des de l'arrel (npx serve .) i s'obrirà a http://localhost:3000/webs/, de manera que llegeix les dades amb la ruta relativa ../data/lliuraments.json. Ha de tenir l'aspecte d'un producte acabat: disseny net, adaptat a mòbil i accessible. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
-Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
+Vull fer "Lliuraments": una aplicació web perquè un docent porti el seguiment de les pràctiques del seu grup. Mostra una taula amb una fila per alumne i una columna per pràctica, i a cada cel·la si l'alumne l'ha lliurada, si ho ha fet tard o si la té pendent. El docent pot marcar i desmarcar lliuraments, i afegir, canviar i esborrar alumnes i pràctiques. Sota la taula hi ha un gràfic amb el percentatge de lliurament de cada pràctica. És una eina per a un sol usuari, que s'executa a l'ordinador del docent: no té login.
+Tecnologia: HTML, CSS i JavaScript sense cap dependència ni pas de compilació, i un servidor petit de Node (només els mòduls node:http i node:fs) a server.js, a l'arrel del repositori, que serveix la web i una API JSON sota /api, i desa les dades a data/lliuraments.json. Tota la web va a la carpeta webs/. S'engega amb npm start i s'obre a http://localhost:3000. Les dades tenen tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Ha de tenir l'aspecte d'un producte acabat: disseny net, adaptat a mòbil i accessible. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
+Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades, API i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
 ```
 
-**Comprova-ho:** el pla té les quatre parts. L'agent `plan` no modifica el projecte: el pla queda a la conversa. Demana-li els canvis que calguin abans de continuar.
+**Comprova-ho:** el pla té les cinc parts. L'agent `plan` no modifica el projecte: el pla queda a la conversa. Demana-li els canvis que calguin abans de continuar.
 
 ### T1.3 · Desa el pla (agent `build`)
 

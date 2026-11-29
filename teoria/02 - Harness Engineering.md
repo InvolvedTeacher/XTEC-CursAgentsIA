@@ -603,23 +603,23 @@ El que es munta aquí no és un exercici que es llença: les tasques següents e
 
 ### Revisar no és validar
 
-Sense proves, el reviewer només pot *revisar* el codi: llegir-lo i dir si és coherent. No el pot *validar*. Per això, abans de crear les tasques, l'arnès es prepara perquè cada tasca es pugui comprovar amb proves automàtiques: la lògica de l'app són funcions pures a `webs/lliuraments.js`, les proves són a `tests/lliuraments.test.mjs`, i una tasca només és `done` si `npm test` passa.
+Sense proves, el reviewer només pot *revisar* el codi: llegir-lo i dir si és coherent. No el pot *validar*. Per això, abans de crear les tasques, l'arnès es prepara perquè cada tasca es pugui comprovar amb proves automàtiques: la lògica de l'app són funcions pures a `webs/lliuraments.js`, amb les proves a `tests/lliuraments.test.mjs`; les proves de l'API del servidor són a `tests/api.test.mjs`; i una tasca només és `done` si `npm test` passa.
 
-> **Per què `npm test`?** No cal instal·lar res: el *test runner* `node:test` ja ve amb Node. El `package.json` no té dependències, només defineix `"test": "node --test"`. Així `npm test` és sempre la mateixa ordre, la que executa el reviewer i la que farem servir als projectes següents.
+> **Per què `npm test`?** No cal instal·lar res: el *test runner* `node:test` ja ve amb Node. El `package.json` no té dependències, només defineix dues ordres: `"test": "node --test"` i `"start": "node server.js"`, que engega l'aplicació. Així `npm test` és sempre la mateixa ordre, la que executa el reviewer i la que farem servir als projectes següents.
 
 L'enunciat explica què són Node, `package.json` i les proves per a qui no hi hagi treballat mai.
 
 ### Les tasques
 
-L'app es divideix en tasques petites, cadascuna amb una funció que es pot provar. Així cada `/next-task` té un criteri clar: `npm test` passa i inclou la prova de la funció.
+«Lliuraments» és una aplicació perquè un docent porti el seguiment de les pràctiques del seu grup: un servidor petit de Node (`server.js`, sense dependències) serveix la pàgina i desa les dades en un JSON. L'app es divideix en tasques petites, i cadascuna té quatre criteris: què fa el servidor, quina funció pura hi ha al darrere, què s'ha de veure a la pàgina i quines proves ho demostren.
 
-| Tasca | Què fa | Funció amb prova |
+| Tasca | Què fa | Què es veu a la pàgina |
 |---|---|---|
-| T01 | Llista de pràctiques ordenada per data límit | `sortByDueDate(practices)` |
-| T02 | Per a cada pràctica, taula d'alumnes amb l'estat: lliurat, tard o pendent | `isLate(date, dueDate)` |
-| T03 | Resum per alumne: quantes en té de lliurades, tard i pendents | `summary(student, practices, deliveries)` |
+| T01 | El servidor serveix la web i les dades | La taula: una fila per alumne, una columna per pràctica i l'estat a cada cel·la |
+| T02 | El servidor desa i treu lliuraments | Un clic a una cel·la pendent demana la data i registra el lliurament; després queda bloquejada |
+| T03 | El servidor afegeix, canvia i esborra alumnes | Un formulari per afegir alumnes i, a cada fila, els botons Edita i Esborra |
 
-A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: la T02 i la T03 es queden pendents, i a la sessió 03 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
+A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: mostra la taula però encara no es pot editar. La T02 i la T03 es queden pendents, i a la sessió 03 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
 
 ## Resum
 

@@ -31,7 +31,7 @@ La T7 **és el darrer pas de la pràctica**: el RAG ja és configurat i indexat 
 
 ```json
 {
-  "id": "T04",
+  "id": "T07",
   "title": "Show the penalty of every late delivery according to the school rules in the local RAG.",
   "status": "pending",
   "acceptance": [

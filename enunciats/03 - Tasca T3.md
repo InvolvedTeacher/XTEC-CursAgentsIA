@@ -6,7 +6,7 @@
 
 **Repositori:** `lliuraments`. Tot el que demana la tasca es crea allà.
 
-**Temps:** 1 h 40 min a classe, en dos blocs. Primer bloc (passos 1–3, uns 50 min): les tasques en Markdown i una tasca feta amb `/next-md-task`. Segon bloc (passos 4–7, uns 50 min): una tasca escrita per tu, el bucle i el lliurament.
+**Temps:** 1 h 40 min a classe, en dos blocs. Primer bloc (passos 1–3, uns 50 min): les tasques en Markdown i una tasca feta amb `/next-md-task`. Segon bloc (passos 4–7, uns 50 min): tres tasques descrites per tu, el bucle i el lliurament.
 
 > **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
@@ -27,7 +27,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 ```text
 Mira docs/tasks.json.
 - Si hi queden tasques amb status "pending", passa-les al format Markdown: escriu un fitxer a tasks/TXX-name.md per a cadascuna, amb el mateix id (T02, T03…) i els seus criteris d'acceptació, i després treu-les de docs/tasks.json, perquè cada tasca només sigui en un lloc. No toquis les tasques "done".
-- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació de les de docs/tasks.json: marcar visualment la pràctica amb la data límit més propera que encara no ha vençut, i mostrar un missatge clar a la pàgina quan data/lliuraments.json no es pot carregar o no té el format esperat. Cadascuna amb una funció pura a webs/lliuraments.js, el seu test, i un criteri que digui què s'ha de veure a webs/index.html.
+- Si no en queda cap de pendent, escriu dues tasques noves, numerades a continuació de les de docs/tasks.json: ordenar la taula per nom o per nombre de pràctiques pendents clicant la capçalera, i un botó que descarrega la taula en un fitxer CSV. Cadascuna amb una funció pura a webs/lliuraments.js, el seu test, i un criteri que digui què s'ha de veure a webs/index.html.
 Cada fitxer de tasca ha de seguir aquesta plantilla:
 # TXX · Title
 Depends on: —
@@ -36,7 +36,7 @@ Depends on: —
 ## Do not
 ## Acceptance criteria
 ## Tests
-Copia als criteris d'acceptació de cada fitxer, sense canviar-los, els criteris que la tasca té a docs/tasks.json: inclouen la funció pura de webs/lliuraments.js, el que s'ha de veure a webs/index.html i el test.
+Copia als criteris d'acceptació de cada fitxer, sense canviar-los, els criteris que la tasca té a docs/tasks.json: inclouen el que fa el servidor, la funció pura de webs/lliuraments.js, el que s'ha de veure a webs/index.html i els tests. A l'apartat "Do not" posa-hi només límits d'abast (fitxers que no s'han de tocar, dependències, feina que és d'una altra tasca): no hi afegeixis requisits nous ni res que contradigui un criteri d'acceptació.
 Afegeix al final de PLAN.md una secció "## Tasks" amb una línia per tasca, en ordre, amb el número de prioritat i l'estat: N:[ready] si es pot començar ara, o N:[backlog] si depèn d'una altra que encara no està feta (indica-ho a "Depends on"). No toquis la resta de PLAN.md.
 Escriu les tasques en anglès. No implementis res.
 ```
@@ -98,23 +98,40 @@ No toquis .agents/commands/next-task.md.
 1. Surt d'OpenCode i torna-hi a entrar perquè carregui la comanda nova.
 2. Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-md-task` i segueix `PLAN.md` mentre treballa: la tasca passa per `[in progress]`, `[in review]` i `[done]`.
 3. Si la tasca falla, llegeix el motiu a la línia de sota a `PLAN.md`, corregeix la tasca o el codi i torna-la a executar: ja torna a ser `[ready]`.
-4. Per veure el resultat, executa `npx serve .` en un altre terminal, des de `lliuraments`, i obre `http://localhost:3000/webs/`.
+4. Per veure el resultat, executa `npm start` en un altre terminal, des de `lliuraments`, i obre `http://localhost:3000`: ara un clic a una cel·la pendent demana la data i registra el lliurament, i la cel·la queda bloquejada. Si el servidor ja estava engegat, para'l amb CTRL + C i torna'l a engegar perquè carregui el codi nou.
 5. **Torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`) abans del pas següent: la comanda deixa la conversa amb l'agent `orchestrator`, que no pot fer `git` ni editar la resta d'arxius.
 
 **Comprova-ho:** la primera tasca és `[done]` a `PLAN.md`, `npm test` passa i `git log` té un commit `TXX: …`.
 
-## Pas 4 · Una tasca nova, descrita per tu
+## Pas 4 · Tres tasques noves, descrites per tu
 
-Ara descompon tu una funcionalitat en una tasca atòmica (seccions 1–5). Pots fer servir la d'exemple o canviar la primera línia per una idea teva: ha de ser petita i s'ha de poder comprovar amb una prova.
+Ara descompon tu el que falta en tasques atòmiques (seccions 1–5). A l'aplicació li falten tres coses: el resum amb els percentatges, poder gestionar les pràctiques i el gràfic. Cada una és una tasca: petita, amb una sola responsabilitat i amb criteris que es poden comprovar.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Escriu una tasca nova a tasks/, amb la mateixa plantilla que les altres i numerada a continuació, per a aquesta funcionalitat: mostrar, al costat de la data límit de cada pràctica, quants dies falten.
-Criteris d'acceptació, en anglès i amb aquest contingut: la funció pura daysUntil(dueDate, today) de webs/lliuraments.js retorna el nombre de dies entre today i dueDate (0 si és avui, negatiu si ja ha passat), comptant per dates i no per hores; webs/index.html mostra per a cada pràctica el text "Falten N dies" si la data és futura, "Avui" si és avui i "Fa N dies" si ja ha passat; npm test passa i inclou un test de daysUntil amb una data futura, la d'avui i una de passada. Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]; si depèn d'una tasca que no està feta, posa-li [backlog] i indica-ho a "Depends on". Escriu la tasca en anglès. No implementis res.
+Escriu tres tasques noves a tasks/, amb la mateixa plantilla que les altres i numerades a continuació. Els criteris d'acceptació, en anglès i amb aquest contingut:
+
+Primera tasca: resum, percentatges i dies que falten.
+- webs/lliuraments.js exporta tres funcions pures: summary(student, practices, deliveries), que retorna quantes pràctiques té l'alumne lliurades a temps, lliurades tard i pendents; daysUntil(dueDate, today), que retorna el nombre de dies entre today i dueDate (0 si és avui, negatiu si ja ha passat), comptant per dates i no per hores; i deliveryStats(practices, students, deliveries), que retorna, per a cada pràctica i en ordre de data límit, title, delivered, late, pending i percent, on percent és el percentatge arrodonit d'alumnes que l'han lliurada, a temps o tard, i és 0 si no hi ha alumnes.
+- A webs/index.html, la taula té tres columnes finals amb les capçaleres Lliurades, Tard i Pendents i els números de cada alumne; la capçalera de cada pràctica mostra també "Falten N dies" si la data és futura, "Avui" si és avui i "Fa N dies" si ja ha passat; i la taula acaba amb una fila, dins d'un tfoot, amb la capçalera "% lliurat" i el percentatge de cada pràctica, escrit com 80%. Tot s'actualitza després de cada canvi, sense recarregar la pàgina.
+- npm test passa i inclou tests de les tres funcions; el de daysUntil, amb una data futura, la d'avui i una de passada.
+
+Segona tasca: gestionar les pràctiques.
+- El servidor accepta POST /api/practices amb el cos { "title": "...", "dueDate": "YYYY-MM-DD" }, on el nou id és l'id més alt més un, PUT /api/practices/:id amb el mateix cos, i DELETE /api/practices/:id, que també treu els lliuraments d'aquella pràctica; un títol buit o una data no vàlida reben un 400 i un id que no existeix, un 404.
+- webs/index.html té un formulari amb un camp de text per al títol, un camp de tipus date per a la data límit i un botó "Afegeix pràctica". La capçalera de cada pràctica té un botó "Edita", que converteix el títol i la data en camps editables amb els botons "Desa" i "Cancel·la", i un botó "Esborra", que demana confirmació amb window.confirm abans d'esborrar. Un títol buit o una data no vàlida mostren un missatge d'error visible en català i no desen res.
+- npm test passa i inclou tests de l'API per a POST, PUT i DELETE, amb un títol buit i una data no vàlida.
+
+Tercera tasca: gràfic de lliurament. Depèn de la primera.
+- webs/lliuraments.js exporta la funció pura chartBars(stats, width, height), que rep el resultat de deliveryStats i la mida del gràfic i retorna, per a cada pràctica, els rectangles que s'han de dibuixar (x, y, width, height) per al tram lliurat a temps i per al tram lliurat tard, sense sortir mai de la mida donada.
+- webs/index.html té, sota la taula, una secció amb un h2 i un canvas que dibuixa una barra per pràctica, en ordre de data límit: l'alçada total és el percentatge de lliurament, amb el tram lliurat a temps en verd i el tram lliurat tard en ambre, i el títol de la pràctica i el percentatge escrits al gràfic. El gràfic no fa més de 320px d'alçada, i un títol que no hi cap sota la seva barra s'escurça amb punts suspensius perquè no s'encavalqui amb el del costat. Al fons hi ha línies de referència horitzontals al 0, 25, 50, 75 i 100 %, amb la seva etiqueta a l'esquerra, i una llegenda amb els dos colors. Els colors es llegeixen de les variables CSS. El gràfic es torna a dibuixar després de cada canvi de les dades i quan canvia la mida de la finestra, i es veu nítid en pantalles d'alta densitat (devicePixelRatio). El canvas porta role="img", un aria-label i, a dins, un text alternatiu amb el títol i el percentatge de cada pràctica, que també s'actualitza. Sense cap llibreria.
+- npm test passa i inclou un test de chartBars.
+
+A l'apartat "Do not" posa-hi només límits d'abast (fitxers que no s'han de tocar, dependències, feina que és d'una altra tasca): no hi afegeixis requisits nous ni res que contradigui un criteri d'acceptació.
+Afegeix-les a la secció "## Tasks" de PLAN.md amb els números de prioritat següents i l'estat [ready]; la que depèn d'una tasca que no està feta, amb [backlog] i la dependència indicada a "Depends on". Escriu les tasques en anglès. No implementis res.
 ```
 
-**Comprova-ho:** hi ha tres fitxers a `tasks/`, i a `PLAN.md` en queden dues per fer.
+**Comprova-ho:** hi ha cinc fitxers a `tasks/`, i a `PLAN.md` en queden quatre per fer: la gestió d'alumnes, que ve de la T2, i les tres noves. Llegeix les tres tasques noves: si vols canviar algun detall de com ha de ser l'aplicació, aquest és el moment.
 
 ## Pas 5 · El bucle `/run-tasks`
 
@@ -137,19 +154,22 @@ Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do no
 - At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 ```
 
-Surt d'OpenCode, torna-hi a entrar i escriu `/run-tasks 2`. Mentre treballa, segueix `PLAN.md` i `git log`.
+Surt d'OpenCode, torna-hi a entrar i escriu `/run-tasks 4`. Mentre treballa, segueix `PLAN.md` i `git log`: són quatre tasques seguides sense que hagis d'intervenir, i pot trigar una bona estona.
 
-**Comprova-ho:** les tres tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`.
+**Comprova-ho:** totes les tasques són `[done]`, hi ha un commit per tasca i `npm test` passa. Si el bucle s'atura abans, llegeix el motiu a `PLAN.md`, corregeix-lo i torna a executar `/run-tasks`.
 
-**Què has de veure a la web**, servida amb `npx serve .` i oberta a `http://localhost:3000/webs/`:
+**Què has de veure a la web**, engegada amb `npm start` i oberta a `http://localhost:3000`:
 
 | Part de la pàgina | Què hi ha |
 |---|---|
-| Llista de pràctiques | Les tres pràctiques ordenades per data límit, i al costat de cada data «Falten N dies», «Avui» o «Fa N dies» |
-| Sota cada pràctica | Una taula amb una fila per alumne i el seu estat: Lliurat, Tard o Pendent |
-| Resum | Una taula amb una fila per alumne i tres números: Lliurades, Tard i Pendents |
+| Taula | Una fila per alumne i una columna per pràctica, amb l'estat a cada cel·la: Lliurat, Tard o Pendent |
+| Capçalera de cada pràctica | El títol, la data límit, «Falten N dies», «Avui» o «Fa N dies», i els botons Edita i Esborra |
+| Columnes finals | Lliurades, Tard i Pendents de cada alumne |
+| Última fila | El percentatge de lliurament de cada pràctica |
+| Formularis | Un per afegir alumnes i un per afegir pràctiques |
+| Gràfic | Sota la taula, una barra per pràctica amb el percentatge de lliurament |
 
-Comprova-ho amb un alumne: mira a `data/lliuraments.json` quines pràctiques ha lliurat i quan, i compara-ho amb el que diu la pàgina. Després treu-li un lliurament del fitxer, recarrega la pàgina i mira que passa a Pendent i que el resum canvia.
+Fes-la servir com la faria servir un docent: afegeix un alumne, marca-li un lliurament amb una data posterior a la data límit i mira que surt com a Tard; comprova que ja no es pot canviar, desfés-lo amb el botó Desfés i torna'l a marcar amb una data dins del termini; afegeix una pràctica nova i comprova que surt una columna i una barra més. Cada canvi ha de moure els números del resum i el gràfic. Després recarrega la pàgina: tot ha de continuar igual, perquè el servidor ho ha desat a `data/lliuraments.json`.
 
 Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`): els passos 6 i 7 no els pot fer l'`orchestrator`.
 
@@ -172,7 +192,7 @@ Ara que l'aplicació és completa, li falta el que té qualsevol projecte que es
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea README.md a l'arrel, en català, per a una persona que arriba al repositori per primera vegada. Ha de tenir: què és Lliuraments i què mostra la web; els requisits (Node.js); com veure la web (npx serve . i obrir http://localhost:3000/webs/); com executar les proves (npm test); l'estructura de carpetes; com canviar les dades (data/lliuraments.json i el seu format, amb un exemple curt); i una nota que diu que el projecte es desenvolupa amb agents i que les regles són a AGENTS.md. Descriu només el que existeix al projecte: comprova-ho abans d'escriure. No modifiquis cap altre fitxer.
+Crea README.md a l'arrel, en català, per a una persona que arriba al repositori per primera vegada. Ha de tenir: què és Lliuraments i què s'hi pot fer; els requisits (Node.js); com engegar l'aplicació (npm start i obrir http://localhost:3000); com executar les proves (npm test); l'estructura de carpetes; on es desen les dades (data/lliuraments.json i el seu format, amb un exemple curt) i les rutes de l'API; un avís que és una eina per a un sol usuari, sense login, pensada per executar-se a l'ordinador del docent i no per publicar-la a internet amb dades reals d'alumnes; i una nota que diu que el projecte es desenvolupa amb agents i que les regles són a AGENTS.md. Descriu només el que existeix al projecte: comprova-ho abans d'escriure. No modifiquis cap altre fitxer.
 ```
 
 **Comprova-ho:** segueix el `README.md` com si no coneguessis el projecte. Les ordres funcionen tal com hi són escrites?
@@ -187,7 +207,7 @@ Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 Fes un commit dels canvis que quedin, crea l'etiqueta t3 i fes push de la branca main i de les etiquetes.
 ```
 
-**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb les tres tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca, `AGENTS.md` actualitzat i el `README.md`.
+**Lliurable:** enllaç a l'etiqueta `t3` de `lliuraments`, amb totes les tasques a `[done]` a la secció `## Tasks` de `PLAN.md`, els fitxers `tasks/T*.md`, les comandes `/next-md-task` i `/run-tasks`, un commit per tasca, `AGENTS.md` actualitzat i el `README.md`.
 
 ## Ampliació (opcional)
 

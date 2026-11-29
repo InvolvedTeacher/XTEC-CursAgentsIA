@@ -45,7 +45,7 @@ Els apunts i les tasques no anomenen cap model concret, perquè canvien d'una ed
 
 ## Projecte «Lliuraments»
 
-Cada tema acaba amb una **tasca** petita (T1–T8) sobre un mateix projecte, amb l'enunciat a la carpeta [`enunciats/`](../enunciats/): una web estàtica i una CLI per fer el seguiment de les pràctiques lliurades, sense login ni backend.
+Cada tema acaba amb una **tasca** petita (T1–T8) sobre un mateix projecte, amb l'enunciat a la carpeta [`enunciats/`](../enunciats/): una aplicació web (amb un servidor petit de Node, sense dependències) i una CLI perquè un docent porti el seguiment de les pràctiques lliurades. És una eina per a un sol usuari, sense login.
 
 - **Un sol repositori**, `lliuraments`, creat a la T1. En acabar cada tasca s'hi posa una **etiqueta** de git (`t1`…`t8`), que és el que es lliura (tema 01, apartat 17).
 - **La feina que els alumnes fan pel seu compte és sempre la tasca del projecte**, al repositori `lliuraments`. Els altres repositoris (`ia-01-one-shot`, `ia-02-harness-sdd`, `ia-03-sudoku`, `ia-04-function-calling`) són per a les activitats guiades i les demostracions del docent.

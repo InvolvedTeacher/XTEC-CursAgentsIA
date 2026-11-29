@@ -2,7 +2,7 @@
 
 > Enunciat de la tasca de la sessió 01. La teoria i la pràctica són a [01 - Agents IA i OpenCode](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
 
-Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliuraments**, una web estàtica i una eina de línia de comandes per fer el seguiment de les pràctiques que han lliurat els alumnes. Sense login ni backend: les dades són en un JSON. Cada sessió hi afegeix una tasca petita; el [projecte final](../teoria/Projecte%20final.md) és un PDF que les recull totes, amb la teva valoració del curs.
+Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliuraments**, una aplicació web i una eina de línia de comandes perquè un docent porti el seguiment de les pràctiques que han lliurat els seus alumnes. És una eina per a un sol usuari, sense login: un servidor petit de Node desa les dades en un JSON. Cada sessió hi afegeix una tasca petita; el [projecte final](../teoria/Projecte%20final.md) és un PDF que les recull totes, amb la teva valoració del curs.
 
 **Objectiu:** repositori preparat i projecte planificat.
 
@@ -19,8 +19,9 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
 
 3. Amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`plan`**, executa aquest prompt:
    ```text
-   Vull fer "Lliuraments": una web estàtica (HTML, CSS i JavaScript, sense backend ni login) que mostra les pràctiques d'un grup i quins alumnes les han lliurat, si ho han fet tard i quines falten. Les dades són a data/lliuraments.json, amb tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Tota la web va a la carpeta webs/, i la carpeta data/ es queda a l'arrel del repositori, fora de webs/. La web se servirà des de l'arrel (npx serve .) i s'obrirà a http://localhost:3000/webs/, de manera que llegeix les dades amb la ruta relativa ../data/lliuraments.json. Ha de tenir l'aspecte d'un producte acabat: disseny net, adaptat a mòbil i accessible. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
-   Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
+   Vull fer "Lliuraments": una aplicació web perquè un docent porti el seguiment de les pràctiques del seu grup. Mostra una taula amb una fila per alumne i una columna per pràctica, i a cada cel·la si l'alumne l'ha lliurada, si ho ha fet tard o si la té pendent. El docent pot marcar i desmarcar lliuraments, i afegir, canviar i esborrar alumnes i pràctiques. Sota la taula hi ha un gràfic amb el percentatge de lliurament de cada pràctica. És una eina per a un sol usuari, que s'executa a l'ordinador del docent: no té login.
+   Tecnologia: HTML, CSS i JavaScript sense cap dependència ni pas de compilació, i un servidor petit de Node (només els mòduls node:http i node:fs) a server.js, a l'arrel del repositori, que serveix la web i una API JSON sota /api, i desa les dades a data/lliuraments.json. Tota la web va a la carpeta webs/. S'engega amb npm start i s'obre a http://localhost:3000. Les dades tenen tres llistes: practices (id, title, dueDate), students (id, name, group) i deliveries (studentId, practiceId, date). Els id són números enters (1, 2, 3…) i les dates tenen el format AAAA-MM-DD. Ha de tenir l'aspecte d'un producte acabat: disseny net, adaptat a mòbil i accessible. Els noms de fitxers, carpetes i funcions, i les claus JSON, en anglès.
+   Fes-ne el pla amb: objectiu, estructura de carpetes, model de dades, API i una llista de funcionalitats petites ordenades. Escriu el pla en anglès. No implementis res.
    ```
 
    L'agent `plan` no modifica el projecte: el pla queda a la conversa, no en cap arxiu del repositori. Llegeix-lo i demana-li els canvis que calguin.
@@ -30,7 +31,7 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
    Desa el pla que acabes de fer a PLAN.md, a l'arrel d'aquest projecte, sense canviar-ne el contingut. No implementis res més.
    ```
 
-   Comprova que `PLAN.md` és a l'arrel de `lliuraments` i té les quatre parts.
+   Comprova que `PLAN.md` és a l'arrel de `lliuraments` i té les cinc parts.
 
 5. Encara amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`build`**, executa aquest prompt per crear les dades:
    ```text
