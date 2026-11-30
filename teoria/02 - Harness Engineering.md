@@ -611,13 +611,16 @@ L'enunciat explica què són Node, `package.json` i les proves per a qui no hi h
 
 ### Les tasques
 
-«Lliuraments» és una aplicació perquè un docent porti el seguiment de les pràctiques del seu grup: un servidor petit de Node (`server.js`, sense dependències) serveix la pàgina i desa les dades en un JSON. L'app es divideix en tasques petites, i cadascuna té quatre criteris: què fa el servidor, quina funció pura hi ha al darrere, què s'ha de veure a la pàgina i quines proves ho demostren.
+«Lliuraments» és una aplicació perquè un docent porti el seguiment de les pràctiques del seu grup: un servidor petit de Node (`server.js`, sense dependències) serveix la pàgina i desa les dades en un JSON. L'app es divideix en tasques petites, que **surten del `PLAN.md` de cada alumne**: el model converteix les tres primeres funcionalitats del pla en tasques a `docs/tasks.json`, i l'alumne les revisa abans d'executar-ne cap. Per això cada alumne té unes tasques, i una aplicació, diferents. Totes les tasques tenen els mateixos quatre criteris:
 
-| Tasca | Què fa | Què es veu a la pàgina |
-|---|---|---|
-| T01 | El servidor serveix la web i les dades | La taula: una fila per alumne, una columna per pràctica i l'estat a cada cel·la |
-| T02 | El servidor desa i treu lliuraments | Un clic a una cel·la pendent demana la data i registra el lliurament; després queda bloquejada |
-| T03 | El servidor afegeix, canvia i esborra alumnes | Un formulari per afegir alumnes i, a cada fila, els botons Edita i Esborra |
+| Criteri | Què diu |
+|---|---|
+| Servidor | Què fa l'API i què respon quan les dades no són vàlides |
+| Lògica | Quina funció pura hi ha a `webs/lliuraments.js` |
+| Pàgina | Què s'ha de veure i poder fer, amb el text exacte dels botons |
+| Proves | Quins tests ho demostren |
+
+La T01 és sempre la mateixa: engegar el servidor i mostrar la taula.
 
 A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: mostra la taula però encara no es pot editar. La T02 i la T03 es queden pendents, i a la sessió 03 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
 

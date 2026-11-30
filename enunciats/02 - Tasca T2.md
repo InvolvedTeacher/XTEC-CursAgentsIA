@@ -10,7 +10,7 @@
 
 Aquest arnès és el del projecte del curs: **les tasques següents el faran créixer** (la T3, la T5 i la T8 el fan servir), de manera que ha de quedar complet.
 
-> **L'aplicació queda a mitges, i és expressament.** En aquesta tasca es munta l'arnès i es comprova que funciona fent **una sola tasca**, la T01. En acabar, l'aplicació s'engega i mostra la taula d'alumnes i pràctiques, però encara no es pot editar: la T02 i la T03 queden pendents a `docs/tasks.json`. No és feina que t'hagis deixat: a la sessió 03 veurem els **bucles agèntics**, i a la T3 serà l'agent qui acabi l'aplicació tot sol, tasca a tasca, mentre tu el supervises.
+> **L'aplicació queda a mitges, i és expressament.** En aquesta tasca es munta l'arnès i es comprova que funciona fent **una sola tasca**, la T01. En acabar, l'aplicació s'engega i mostra la taula d'alumnes i pràctiques, però encara no es pot editar: la T02 i la T03, que surten del teu pla, queden pendents a `docs/tasks.json`. No és feina que t'hagis deixat: a la sessió 03 veurem els **bucles agèntics**, i a la T3 serà l'agent qui acabi l'aplicació tot sol, tasca a tasca, mentre tu el supervises.
 
 > **Com fer servir els prompts.** Obre OpenCode a l'arrel del projecte: `cd lliuraments` i `opencode`. Els blocs `text` són prompts: s'enganxen a OpenCode, amb l'agent **`build`**, un cada vegada i en ordre. Els blocs `bash` i `powershell` van al terminal. Fes la comprovació de cada pas abans de passar al següent.
 
@@ -231,9 +231,8 @@ Crea dues skills, cadascuna amb name (igual que el nom de la carpeta) i descript
   - Taules: capçalera amb th i scope="col", el nom de cada fila en un th amb scope="row", files separades per una línia fina i espai suficient a les cel·les. En pantalles estretes la taula es desplaça horitzontalment dins del seu contenidor: la pàgina mai ha de tenir scroll horitzontal.
   - Estats: es mostren com a etiquetes (badges) amb el text i un color de fons suau: verd per a Lliurat, ambre per a Tard i gris per a Pendent. El color no pot ser mai l'única pista: el text hi és sempre.
   - Densitat: la taula principal és la peça central de la pàgina i ha de ser compacta. Cada fila té una sola línia de contingut i no passa de 56px d'alçada: dins d'una cel·la, l'estat i la data van de costat, mai l'un sota l'altre, i la data és un text petit. Les accions (Edita, Esborra) són botons petits, només de text, sense fons ni vora. A la fila d'un alumne van al costat del nom, a la mateixa línia. La capçalera d'una pràctica és estreta: la columna té una amplada màxima de 200px (max-width), el títol hi pot ocupar dues línies (white-space: normal) i, a sota, en una línia de text petit, van la data, els dies i les accions. La columna del nom de l'alumne no fa més de 280px. Així, amb tres pràctiques i les columnes de resum, tota la taula hi cap sense desplaçament horitzontal en una finestra de 1280px. La primera columna queda fixa (position: sticky) quan la taula es desplaça horitzontalment.
-  - Ordre de la pàgina: primer la taula, després els gràfics i, al final, els formularis per afegir elements.
+  - Ordre de la pàgina: primer la taula i, al final, els formularis per afegir elements.
   - Controls: tot el que es pot clicar és un element button amb text visible, i tot camp de formulari té el seu label. Els botons que esborren es distingeixen dels altres. Cada acció dona resposta visible: la taula s'actualitza i, si falla, surt un missatge.
-  - Gràfics: es dibuixen en un canvas amb els mateixos colors de les variables CSS, nítids en pantalles d'alta densitat, i el canvas porta role="img", un aria-label i un text alternatiu a dins amb les mateixes xifres. Un gràfic ocupa l'amplada de la seva targeta i no fa més de 320px d'alçada, i les etiquetes mai s'encavalquen: si un text no hi cap, s'escurça amb punts suspensius.
   - Accessibilitat: contrast de text AA, focus visible als elements interactius i res que depengui només del ratolí.
   - Responsive: s'ha de veure bé des de 360px d'amplada fins a l'escriptori.
   - Missatges: mentre es carreguen les dades, quan no es poden carregar o desar i quan una llista és buida, la pàgina mostra un missatge clar en català.
@@ -295,56 +294,35 @@ Ara no implementis l'aplicació.
 
 ## Pas 8 · Les tasques
 
-A SDD, l'especificació l'escrius tu: és el contracte que l'arnès ha de complir. Per això les tres tasques es donen escrites, amb els criteris d'acceptació exactes. Fixa't que cada tasca té quatre criteris: què ha de fer el servidor, quina funció pura hi ha al darrere, **què s'ha de veure i poder fer a la pàgina** i quines proves ho demostren.
+A SDD, l'especificació és el contracte que l'arnès ha de complir. Les tasques surten del teu `PLAN.md`: el model converteix les tres primeres funcionalitats del pla en tasques, i tu les revises abans d'executar-ne cap. Per això cada alumne tindrà unes tasques diferents, i una aplicació diferent.
 
-| Tasca | Què fa | Què es veu a la pàgina |
-|---|---|---|
-| T01 | El servidor serveix la web i les dades | La taula: una fila per alumne, una columna per pràctica i l'estat a cada cel·la |
-| T02 | El servidor desa i treu lliuraments | Un clic a una cel·la pendent demana la data i registra el lliurament. Un cop lliurada queda bloquejada: només es pot desfer amb confirmació |
-| T03 | El servidor afegeix, canvia i esborra alumnes | Un formulari per afegir alumnes i, a cada fila, els botons Edita i Esborra |
+Perquè una tasca es pugui validar, tindrà sempre quatre criteris d'acceptació:
+
+| Criteri | Què diu |
+|---|---|
+| Servidor | Què fa l'API: ruta, mètode, cos, i què respon quan les dades no són vàlides |
+| Lògica | Quina funció pura hi ha a `webs/lliuraments.js`, amb el nom, els paràmetres i què retorna |
+| Pàgina | **Què s'ha de veure i poder fer** a `webs/index.html`, amb el text exacte dels botons |
+| Proves | Quins tests ho demostren |
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Crea docs/tasks.json amb exactament aquest contingut, sense afegir-hi ni treure'n res. No implementis l'app.
-[
-  {
-    "id": "T01",
-    "title": "Serve the app and show the delivery table",
-    "status": "pending",
-    "acceptance": [
-      "server.js exports createServer(dataFile), which returns a node:http server: GET /api/data responds with the JSON content of dataFile, any other GET serves the matching file from webs/ (/ serves webs/index.html), and a path outside webs/ or a file that does not exist gets a 404",
-      "webs/lliuraments.js exports the pure functions sortByDueDate(practices) and sortByName(students), which return a new sorted array without modifying the original, isLate(date, dueDate), which is true only when date is after dueDate, and deliveryStatus(studentId, practiceId, practices, deliveries), which returns \"delivered\", \"late\" or \"pending\"",
-      "webs/index.html shows one table with one row per student, sorted by name, and one column per practice, sorted by due date, with the title and the due date as DD/MM/YYYY in the column header; every cell shows the status as visible text: Lliurat (delivered on or before the due date), Tard (delivered after the due date) or Pendent (no delivery)",
-      "npm test passes and includes tests for the four functions and an API test for GET /api/data"
-    ]
-  },
-  {
-    "id": "T02",
-    "title": "Mark and unmark deliveries from the table",
-    "status": "pending",
-    "acceptance": [
-      "The server accepts PUT /api/deliveries/:studentId/:practiceId with the body { \"date\": \"YYYY-MM-DD\" }, which creates or replaces that delivery, and DELETE /api/deliveries/:studentId/:practiceId, which removes it; an invalid date gets a 400 and a student or practice that does not exist gets a 404",
-      "webs/lliuraments.js exports the pure function isValidDate(text), which is true only for a real calendar date written as YYYY-MM-DD",
-      "In webs/index.html the status of a Pendent cell is a button: clicking it shows, inside the cell, an input of type date with today's date and the buttons Desa and Cancel·la, and Desa registers the delivery with that date. A cell with a delivery (Lliurat or Tard) is locked: it shows the status and the delivery date as text, DD/MM/YYYY, and neither can be edited; its only action is a small button Desfés, which asks for confirmation with window.confirm before removing the delivery. The table shows the new status without reloading the page, and the change is still there after reloading",
-      "npm test passes and includes a test for isValidDate and API tests for PUT and DELETE, including an invalid date"
-    ]
-  },
-  {
-    "id": "T03",
-    "title": "Manage the list of students",
-    "status": "pending",
-    "acceptance": [
-      "The server accepts POST /api/students with the body { \"name\": \"...\", \"group\": \"...\" }, where the new id is the highest id plus one, PUT /api/students/:id with the same body, and DELETE /api/students/:id, which also removes the deliveries of that student; an empty name gets a 400 and an id that does not exist gets a 404",
-      "webs/lliuraments.js exports the pure function isValidName(text), which is true only when the text is not empty after trimming",
-      "webs/index.html has a form with a text field for the name, a text field for the group and a button Afegeix alumne. Every row has a button Edita, which turns the name into a text field with the buttons Desa and Cancel·la, and a button Esborra, which asks for confirmation with window.confirm before deleting. An empty name shows a visible error message in Catalan and saves nothing",
-      "npm test passes and includes a test for isValidName and API tests for POST, PUT and DELETE, including an empty name"
-    ]
-  }
-]
+Llegeix PLAN.md i crea docs/tasks.json amb una tasca per a cadascuna de les tres primeres funcionalitats de la seva llista, en el mateix ordre. No implementis l'app.
+El fitxer és una llista JSON. Cada tasca té "id" ("T01", "T02", "T03"), "title", "status": "pending" i "acceptance", una llista amb exactament quatre criteris, en aquest ordre:
+1. Servidor: què fa l'API en aquesta tasca (mètode, ruta i cos de cada petició), i què respon amb una dada no vàlida (400) o un id que no existeix (404).
+2. Lògica: la funció pura, o les funcions, que webs/lliuraments.js exporta per a aquesta tasca, amb el nom, els paràmetres i què retorna.
+3. Pàgina: què es veu i què es pot fer a webs/index.html quan la tasca està acabada, amb el text exacte, en català, dels botons, les capçaleres i els missatges.
+4. Proves: npm test passa, i quins tests inclou de les funcions i de l'API d'aquesta tasca.
+Regles:
+- La T01 només engega el servidor i mostra la taula: createServer(dataFile) a server.js, GET /api/data, i la pàgina amb una fila per alumne, una columna per pràctica i l'estat a cada cel·la. Encara no es pot editar res.
+- Cada tasca fa una sola cosa, i no depèn de cap tasca posterior.
+- Cada criteri s'ha de poder comprovar llegint el codi o executant les proves: res de "funciona bé" o "és fàcil de fer servir".
+- Els criteris no poden contradir PLAN.md ni AGENTS.md.
+Escriu les tasques en anglès; el text que es veurà a la pàgina, en català.
 ```
 
-**Comprova-ho:** `docs/tasks.json` té T01, T02 i T03 amb `"status": "pending"`, cadascuna amb els seus quatre criteris.
+**Comprova-ho:** `docs/tasks.json` té T01, T02 i T03 amb `"status": "pending"`, cadascuna amb quatre criteris. Llegeix-les amb calma, perquè són el contracte: corresponen a les tres primeres funcionalitats del teu `PLAN.md`? El criteri de la pàgina diu prou clar què has de veure? Si un criteri és vague o no t'agrada, corregeix-lo a mà ara: després, l'arnès farà exactament el que hi digui.
 
 ## Pas 9 · Executa una tasca
 
@@ -352,7 +330,7 @@ Crea docs/tasks.json amb exactament aquest contingut, sense afegir-hi ni treure'
 2. Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-task` **una vegada**: l'orchestrator ha de triar la T01 i delegar-la al programmer i al reviewer.
 3. Comprova `docs/tasks.json`: la T01 ha passat a `done` i la T02 i la T03 continuen `pending`? Hi ha `server.js` i la pàgina `webs/index.html`? L'informe del reviewer inclou la sortida de `npm test`? Si la tasca queda `pending`, llegeix l'informe i decideix si cal corregir la tasca o l'arnès.
 4. Per veure l'aplicació, executa `npm start` en un altre terminal, des de `lliuraments`, i obre `http://localhost:3000`. Deixa aquest terminal obert mentre la fas servir; es para amb CTRL + C.
-5. **Què has de veure a la web:** una taula amb una fila per alumne, ordenades per nom, i una columna per pràctica, ordenades per data límit, amb el títol i la data a la capçalera. A cada cel·la hi ha l'estat: Lliurat, Tard o Pendent. Encara no es pot clicar res: això són la T02 i la T03. Canvia una data de lliurament a `data/lliuraments.json`, recarrega la pàgina i comprova que l'estat d'aquella cel·la canvia: el servidor llegeix les dades a cada petició, no les porta escrites.
+5. **Què has de veure a la web:** una taula amb una fila per alumne, ordenades per nom, i una columna per pràctica, ordenades per data límit, amb el títol i la data a la capçalera. A cada cel·la hi ha l'estat: Lliurat, Tard o Pendent. Encara no es pot editar res: això són les tasques següents. Canvia una data de lliurament a `data/lliuraments.json`, recarrega la pàgina i comprova que l'estat d'aquella cel·la canvia: el servidor llegeix les dades a cada petició, no les porta escrites.
 6. **Torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`) abans de continuar: la comanda deixa la conversa amb l'agent `orchestrator`, que no pot fer `git` ni editar la resta d'arxius.
 
 ## Pas 10 · Commit, etiqueta i push
