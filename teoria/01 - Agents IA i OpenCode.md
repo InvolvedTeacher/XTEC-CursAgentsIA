@@ -572,10 +572,11 @@ No es continua fins que tothom té un model que respon.
 
 1. Crea a GitHub un repositori nou i buit `ia-01-one-shot`, clona'l i obre-hi OpenCode (apartat 17). És un repositori de proves: no és el del projecte.
 2. Demana a l'agent el `.gitignore` i una carpeta `webs/` buida. El prompt és a [prompts-01-agents-opencode.md](assets/prompts-01-agents-opencode.md).
-3. Obre [one-shot-prompts.md](assets/one-shot-prompts.md) i enganxa **el del rellotge**, tal qual, en una sessió nova (`/new`) i amb l'agent `build`.
+3. Enganxa **el prompt del rellotge**, tal qual, en una sessió nova (`/new`) i amb l'agent `build`. És al mateix arxiu de prompts.
 4. Obre el resultat al navegador i prova'l. Què funciona i què no?
-5. Si no fa el que demanava el prompt, demana la correcció a l'agent, com les línies `modify` de l'arxiu. No toquis el codi a mà. Repeteix fins que funcioni.
+5. Si no fa el que demanava el prompt, demana la correcció a l'agent, com les línies `modify` de l'arxiu de prompts. No toquis el codi a mà. Repeteix fins que funcioni.
 6. Mira les estadístiques de la sessió: nombre de prompts, tokens i percentatge de context.
+7. Repeteix-ho amb **el prompt de la calculadora**, que porta una imatge de referència: copia abans `teoria/assets/calculator.png` a l'arrel de `ia-01-one-shot`; el prompt l'anomena amb `@calculator.png` (apartat 14).
 
 Comenteu-ho junts: a tothom li ha sortit igual? Quantes correccions ha calgut?
 

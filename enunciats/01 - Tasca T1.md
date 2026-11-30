@@ -6,8 +6,6 @@ Al llarg del curs construirem, sessió a sessió, un mateix projecte: **Lliurame
 
 **Objectiu:** repositori preparat i projecte planificat.
 
-> 📋 Els prompts de la T1 són a [prompts-01-agents-opencode.md](../teoria/assets/prompts-01-agents-opencode.md), en ordre i preparats per copiar i enganxar.
-
 1. Crea a GitHub un repositori nou i buit `lliuraments`, clona'l i obre-hi OpenCode (apartat 17).
 2. Si encara no tens el servidor IETI configurat, executa'n l'script (apartat 10): és global i només cal fer-ho un cop. Crea el `.gitignore` amb el prompt de l'apartat 17. Després, amb OpenCode obert a l'arrel del projecte `lliuraments` i l'agent **`build`**, executa aquest prompt:
    ```text
