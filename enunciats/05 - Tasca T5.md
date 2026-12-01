@@ -15,7 +15,7 @@
 | Què has de tenir | D'on surt |
 |---|---|
 | La web completa, amb `npm test` en verd | T2 i T3 |
-| L'arnès a `.agents/`, amb les comandes `/next-md-task` i `/run-tasks`, i `AGENTS.md` | T2 i T3 |
+| L'arnès a `.agents/`, amb les comandes `/next-task` (T2) i `/run-tasks` (T3), i `AGENTS.md` | T2 i T3 |
 | `PLAN.md` amb la secció `## Tasks` i la carpeta `tasks/` | T3 |
 | El token de GitHub a `~/.secrets/github_token` | Activitat guiada d'aquesta sessió (veure [Token i instal·lació dels MCPs](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#2-token-i-installació-dels-mcps)) |
 | Els MCP de GitHub i Playwright instal·lats globalment, i la secció `# MCPs` a `AGENTS.md` | Activitat guiada d'aquesta sessió (veure [Token i instal·lació dels MCPs](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#2-token-i-installació-dels-mcps)) |
@@ -49,7 +49,7 @@ L'agent no implementa la issue directament: primer la redacta com una tasca atò
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
 ```text
-Fes servir l'MCP de GitHub per llegir la issue oberta d'aquest repositori. Redacta-la com una tasca a tasks/TXX-name.md, numerada a continuació de les que ja hi ha a tasks/ i a docs/tasks.json, amb la mateixa plantilla que les altres tasques de tasks/ (Depends on, Goal, Context, Do not, Acceptance criteria, Tests). Posa el número de la issue a "Context".
+Fes servir l'MCP de GitHub per llegir la issue oberta d'aquest repositori. Redacta-la com una tasca a tasks/TXX-name.md, numerada a continuació de les que ja hi ha a tasks/, amb la mateixa plantilla que les altres tasques de tasks/ (Depends on, Goal, Context, Do not, Acceptance criteria, Tests). Posa el número de la issue a "Context".
 La tasca ha de tenir una sola responsabilitat i s'ha de poder validar amb npm test: la lògica va a webs/lliuraments.js com a funció pura, amb el seu test a tests/lliuraments.test.mjs.
 Escriu la tasca en anglès, encara que la issue sigui en català.
 Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següent i l'estat [ready]. No toquis la resta de PLAN.md. No implementis res.
@@ -59,7 +59,7 @@ Afegeix-la a la secció "## Tasks" de PLAN.md amb el número de prioritat següe
 
 ## Pas 4 · L'agent la implementa
 
-Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-md-task`: és la comanda de la T3, i fa la tasca que acabes de crear.
+Amb OpenCode obert a l'arrel del projecte `lliuraments`, escriu `/next-task`: és la comanda de la T2, i fa la tasca que acabes de crear.
 
 Quan acabi, **torna a l'agent `build`** amb MAJ + TAB (o obre una sessió nova amb `/new`): la comanda deixa la conversa amb l'agent `orchestrator`.
 
@@ -162,4 +162,4 @@ Fes un commit de tots els canvis, crea l'etiqueta t5 i fes push de la branca mai
   - task-contract MCP: the reviewer submits the final report of every task with submit_task_report.
   ```
 
-  Surt d'OpenCode, torna-hi a entrar i crea una issue més, converteix-la en tasca i executa `/next-md-task`: l'informe ha de quedar a `reports.jsonl`.
+  Surt d'OpenCode, torna-hi a entrar i crea una issue més, converteix-la en tasca i executa `/next-task`: l'informe ha de quedar a `reports.jsonl`.

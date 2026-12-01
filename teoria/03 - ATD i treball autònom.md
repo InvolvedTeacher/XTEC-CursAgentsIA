@@ -16,8 +16,8 @@
 | Explicació · part B: bucles agèntics (veure de [Què és un bucle](#9-què-és-un-bucle) a [Peces d'un bucle](#11-peces-dun-bucle)) | 12 min |
 | Explicació · part C: tasques programades, i part D: continuar més tard | 13 min |
 | Guiat · demostració del docent: el Sudoku, de les tasques en Markdown al bucle `/run-tasks` | 20 min |
-| Activitat · tasca T3, cada alumne pel seu compte: una tasca en Markdown, `/next-md-task` i el bucle, a `lliuraments` | 1 h 40 min |
-| **Total a classe** | **2 h 55 min** (55 min d'explicació, 20 min de demostració i 1 h 40 min d'activitat) |
+| Activitat · tasca T3, cada alumne pel seu compte: les tasques que falten i el bucle `/run-tasks`, a `lliuraments` | 1 h 20 min |
+| **Total a classe** | **2 h 35 min** (55 min d'explicació, 20 min de demostració i 1 h 20 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T3 |
 
 La tasca programada de la part C només s'explica: fer-la és una ampliació opcional de la T3.
@@ -135,7 +135,7 @@ I ha de demanar:
 
 ### 8. Tasques en Markdown: `PLAN.md` + `tasks/T*.md`
 
-A la sessió 02 les tasques eren a `docs/tasks.json` (SDD). Ara cada tasca té **el seu propi fitxer** i un `PLAN.md` en porta l'ordre i l'estat.
+A la sessió 02 ja vas escriure les tasques així: cada tasca té **el seu propi fitxer** i `PLAN.md` en porta l'ordre i l'estat. Aquí veiem el format amb detall, i per què convé.
 
 ```text
 PLAN.md                 ordre de les tasques i estat de cadascuna
@@ -207,16 +207,7 @@ Depends on: —
 ## Tests
 ```
 
-**JSON o Markdown?** Els dos formats conviuen al curs:
-
-| | SDD · `docs/tasks.json` (sessió 02) | Markdown · `PLAN.md` + `tasks/T*.md` |
-|---|---|---|
-| Cada tasca | Títol, estat i criteris d'acceptació | Un fitxer amb objectiu, context, dependències, límits, criteris i tests |
-| Context per tasca | Mínim: depèn de `AGENTS.md` i del codi | Autosuficient: la tasca explica tot el que cal |
-| Ideal per | Moltes tasques petites i semblants | Projectes grans, tasques amb dependències, models petits |
-| Estat | Camp `status` al JSON | Una línia per tasca a `PLAN.md` |
-
-Comença amb **SDD** si les tasques són petites i el model és bo. Passa a **Markdown** quan les tasques necessiten context propi, tenen dependències o treballes amb models petits. Com que són fitxers de text, també els pot llegir i corregir una persona, i queden versionats amb git.
+**Per què Markdown i no JSON?** Les tasques també es podrien desar en un sol fitxer JSON, amb un camp `status` per tasca. El Markdown és millor per descompondre: cada tasca porta el seu context en prosa, l'agent només obre el fitxer de la tasca que fa, i canviar `[ready]` per `[done]` en una línia de text no trenca res, mentre que una coma mal posada invalida tot un JSON. A més, són fitxers que una persona pot llegir i corregir, i queden versionats amb git. El JSON té sentit quan qui ha de llegir les tasques és un programa i no un agent.
 
 ---
 
@@ -327,15 +318,15 @@ Cal poder treure la revisió humana, amb tests o amb avaluacions fetes per subag
 
 ## Demostració del docent · Les comandes de tasca i de bucle
 
-Al repositori de la demostració, `ia-03-sudoku`. Primer, la comanda que fa **una** tasca: l'equivalent de `/next-task` de la sessió 02, però sobre `PLAN.md`. Executa aquest prompt a OpenCode dins del projecte:
+Al repositori de la demostració, `ia-03-sudoku`. Primer, la comanda que fa **una** tasca: és la mateixa `/next-task` de la sessió 02, adaptada als agents d'aquest projecte. Executa aquest prompt a OpenCode dins del projecte:
 
 ```text
-Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Després, afegeix a les permissions de l'orquestrador només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *".
+Crea l'arxiu .agents/commands/next-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Després, afegeix a les permissions de l'orquestrador només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *".
 ---
 description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
 agent: orchestrator
 ---
-# /next-md-task — one Markdown task
+# /next-task — one task
 
 Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
@@ -354,24 +345,24 @@ En un altre terminal, des de `ia-03-sudoku`, serveix el projecte i deixa'l obert
 npx serve .
 ```
 
-Prova `/next-md-task` un cop i revisa el diff i `PLAN.md`. Després, el bucle:
+Prova `/next-task` un cop i revisa el diff i `PLAN.md`. Després, el bucle:
 
 ```text
-Crea l'arxiu .agents/commands/run-tasks.md amb exactament aquest contingut, i a la línia agent: posa el mateix agent que a next-md-task.md:
+Crea l'arxiu .agents/commands/run-tasks.md amb exactament aquest contingut, i a la línia agent: posa el mateix agent que a next-task.md:
 ---
-description: Run the /next-md-task workflow in a loop until no [ready] task is left, a task fails or the limit is reached.
+description: Run the /next-task workflow in a loop until no [ready] task is left, a task fails or the limit is reached.
 agent: orchestrator
 ---
 # /run-tasks — task loop
 
-Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do not change or duplicate its rules.
+Read .agents/commands/next-task.md and follow its steps once per cycle. Do not change or duplicate its rules.
 - Process only one task per cycle. Never work on more than one task at a time.
 - Re-read PLAN.md before and after every cycle.
 - Stop when there are no [ready] tasks, as soon as a cycle fails, or after $ARGUMENTS completed tasks (10 if no number is given).
 - At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 ```
 
-A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segueixen `PLAN.md` i `git log` mentre treballa. Quan s'atura, s'obre el Sudoku a `http://localhost:3000`. A la T3 cada alumne crea aquestes dues comandes al seu projecte i executa el bucle amb les seves tasques.
+A la demostració s'executa `/run-tasks 3` (tres tasques com a màxim) i se segueixen `PLAN.md` i `git log` mentre treballa. Quan s'atura, s'obre el Sudoku a `http://localhost:3000`. A la T3 cada alumne ja té `/next-task`, de la T2: hi afegeix `/run-tasks` i executa el bucle amb les seves tasques.
 
 > El límit de tasques i l'aturada en cas d'error són fonamentals: un bucle sense límits pot gastar molts tokens o fer molts canvis incorrectes.
 
@@ -450,7 +441,7 @@ L'enunciat de la T3 és a [enunciats/03 - Tasca T3.md](../enunciats/03%20-%20Tas
 ## Resum
 
 - Objectiu → arnès → tasques atòmiques → implementació validada.
-- SDD (JSON) per a tasques petites i semblants; Markdown (`tasks/T*.md` + `PLAN.md`) per a tasques amb context propi i dependències.
+- Cada tasca, en un fitxer Markdown (`tasks/T*.md`) amb el seu context, i l'ordre i l'estat només a `PLAN.md`.
 - Planificar i implementar per separat; l'estat fora de la conversa, a `PLAN.md`.
 - Un bucle només si la tasca es repeteix i es pot validar automàticament; mai per a tasques amb responsabilitat humana.
 - `/run-tasks` fa una sola tasca per cicle, s'atura si falla i té un límit; una tasca que falla torna a `[ready]` amb el motiu.

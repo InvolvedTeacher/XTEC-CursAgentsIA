@@ -27,18 +27,15 @@ La T7 **és el darrer pas de la pràctica**: el RAG ja és configurat i indexat 
 
 **Lliurable:** enllaç a l'etiqueta `t7` de `lliuraments`, amb la secció *Local RAG* i la línia de `# MCPs` a `AGENTS.md`, i `docs/normativa.md` amb la font citada, i `AGENTS.md` actualitzat.
 
-**Ampliació (opcional):** afegeix a `documents/` una normativa de lliuraments (la del teu centre o una de curta escrita per tu: termini, penalització per dies de retard i quan ja no s'accepta un lliurament), torna a sincronitzar el RAG i afegeix aquesta tasca a `docs/tasks.json` per executar-la amb `/next-task`. Fes servir el primer `id` lliure: mira també els de la carpeta `tasks/`, que comparteixen numeració.
+**Ampliació (opcional):** afegeix a `documents/` una normativa de lliuraments (la del teu centre o una de curta escrita per tu: termini, penalització per dies de retard i quan ja no s'accepta un lliurament), torna a sincronitzar el RAG i crea aquesta tasca amb el prompt següent, per executar-la amb `/next-task`:
 
-```json
-{
-  "id": "T07",
-  "title": "Show the penalty of every late delivery according to the school rules in the local RAG.",
-  "status": "pending",
-  "acceptance": [
-    "docs/normativa.md quotes the rule and names the source document",
-    "The penalty logic is a pure function in webs/lliuraments.js",
-    "npm test passes and includes tests for on-time, late and not-accepted deliveries",
-    "The web shows the penalty next to every late delivery"
-  ]
-}
+```text
+Escriu a tasks/ una tasca nova, amb la mateixa plantilla que les altres i el primer id lliure, i afegeix-la a la secció "## Tasks" de PLAN.md amb l'estat [ready] i el número de prioritat següent:
+Title: "Show the penalty of every late delivery according to the school rules in the local RAG."
+Acceptance criteria:
+- docs/normativa.md quotes the rule and names the source document
+- The penalty logic is a pure function in webs/lliuraments.js
+- npm test passes and includes tests for on-time, late and not-accepted deliveries
+- The web shows the penalty next to every late delivery
+No la implementis.
 ```

@@ -172,7 +172,7 @@ L'MCP no sap quina és «aquesta carpeta»: l'agent primer llegeix el `remote` d
 
 ## 3. MCP de GitHub: crear issues
 
-> **Demostració del docent.** Els apartats [MCP de GitHub: crear issues](#3-mcp-de-github-crear-issues) i [MCP de Playwright](#4-mcp-de-playwright) els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T5, cadascú fa al seu projecte el cicle complet d'una issue (crear-la, convertir-la en tasca, que l'agent la implementi amb `/next-md-task` i tancar-la) i una captura amb Playwright.
+> **Demostració del docent.** Els apartats [MCP de GitHub: crear issues](#3-mcp-de-github-crear-issues) i [MCP de Playwright](#4-mcp-de-playwright) els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T5, cadascú fa al seu projecte el cicle complet d'una issue (crear-la, convertir-la en tasca, que l'agent la implementi amb `/next-task` i tancar-la) i una captura amb Playwright.
 
 `todo-app.html` és la pàgina de la demostració: una llista de tasques amb sis errors introduïts a propòsit. Abans del prompt, crea la carpeta `webs/` al repositori de la demostració i copia-hi [`assets/todo-app.html`](assets/todo-app.html).
 
@@ -347,7 +347,7 @@ Run tests:
 
 Per provar-lo s'envia un informe vàlid i un d'invàlid (pas 5 de l'enunciat): el primer queda a `reports.jsonl` i el segon torna un error que diu quin camp falla.
 
-**Estats de l'informe i de la tasca.** A `docs/tasks.json` una tasca només és `pending` o `done`. L'informe diu per què: `done` vol dir que la tasca passa a `done`; `failed` (els criteris no es compleixen) i `blocked` (falta alguna cosa externa) volen dir que es queda `pending`.
+**Estats de l'informe i de la tasca.** A `PLAN.md`, una tasca validada passa a `[done]` i una que no ho està torna a `[ready]`. L'informe diu per què: `done` vol dir que la tasca passa a `[done]`; `failed` (els criteris no es compleixen) i `blocked` (falta alguna cosa externa) volen dir que torna a `[ready]`.
 
 A la T5 l'MCP es crea i es prova al projecte `lliuraments`. Fer que el `reviewer` cridi `submit_task_report` en acabar cada tasca n'és l'ampliació opcional.
 

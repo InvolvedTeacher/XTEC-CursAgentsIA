@@ -135,13 +135,13 @@ Fes un commit de tots els canvis, crea l'etiqueta t7 i fes push de la branca mai
 Afegeix a `documents/` una normativa de lliuraments (termini, penalització per dies de retard i quan ja no s'accepta un lliurament) i torna a sincronitzar el RAG. Després:
 
 ```text
-Afegeix a docs/tasks.json aquesta tasca, amb el següent id lliure i status "pending", sense tocar les altres:
-title: "Show the penalty of every late delivery according to the school rules in the local RAG."
-acceptance:
-- "docs/normativa.md quotes the rule and names the source document"
-- "The penalty logic is a pure function in webs/lliuraments.js"
-- "npm test passes and includes tests for on-time, late and not-accepted deliveries"
-- "The web shows the penalty next to every late delivery"
+Escriu a tasks/ una tasca nova, amb la mateixa plantilla que les altres i el primer id lliure, i afegeix-la a la secció "## Tasks" de PLAN.md amb l'estat [ready] i el número de prioritat següent:
+Title: "Show the penalty of every late delivery according to the school rules in the local RAG."
+Acceptance criteria:
+- docs/normativa.md quotes the rule and names the source document
+- The penalty logic is a pure function in webs/lliuraments.js
+- npm test passes and includes tests for on-time, late and not-accepted deliveries
+- The web shows the penalty next to every late delivery
 No la implementis.
 ```
 

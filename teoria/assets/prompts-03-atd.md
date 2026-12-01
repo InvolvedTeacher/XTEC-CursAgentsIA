@@ -54,17 +54,17 @@ Genera AGENTS.md per a aquest projecte a partir de l'arnès, PLAN.md i les tasqu
 
 ---
 
-## Demostració del docent · `/next-md-task` i `/run-tasks`
+## Demostració del docent · `/next-task` i `/run-tasks`
 
-### Pas 5 · Comanda `/next-md-task`
+### Pas 5 · Comanda `/next-task`
 
 ```text
-Crea l'arxiu .agents/commands/next-md-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Després, afegeix a les permissions de l'orquestrador només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *".
+Crea l'arxiu .agents/commands/next-task.md amb exactament aquest contingut. Si l'agent orquestrador de .agents/agents/ no es diu orchestrator, posa el seu nom a la línia agent:. Després, afegeix a les permissions de l'orquestrador només el que li cal per a aquesta comanda, una regla per a cada cosa: edit sobre PLAN.md, i shell per a "git status *", "git diff *", "git log *", "git add *" i "git commit *".
 ---
 description: Implement and validate the highest-priority [ready] task in PLAN.md. One task only.
 agent: orchestrator
 ---
-# /next-md-task — one Markdown task
+# /next-task — one task
 
 Use the agents defined in .agents/agents/.
 1. Read PLAN.md. If a task is N:[in progress] or N:[in review] from an interrupted run, set it back to N:[ready]. Pick the N:[ready] task with the lowest N. If there is none, report it and stop.
@@ -85,19 +85,19 @@ En un altre terminal, des de `ia-03-sudoku`, i deixa'l obert:
 npx serve .
 ```
 
-Reinicia OpenCode i executa `/next-md-task` una vegada. **Comprova-ho:** el diff, el commit i `PLAN.md`.
+Reinicia OpenCode i executa `/next-task` una vegada. **Comprova-ho:** el diff, el commit i `PLAN.md`.
 
 ### Pas 7 · Comanda `/run-tasks`
 
 ```text
-Crea l'arxiu .agents/commands/run-tasks.md amb exactament aquest contingut, i a la línia agent: posa el mateix agent que a next-md-task.md:
+Crea l'arxiu .agents/commands/run-tasks.md amb exactament aquest contingut, i a la línia agent: posa el mateix agent que a next-task.md:
 ---
-description: Run the /next-md-task workflow in a loop until no [ready] task is left, a task fails or the limit is reached.
+description: Run the /next-task workflow in a loop until no [ready] task is left, a task fails or the limit is reached.
 agent: orchestrator
 ---
 # /run-tasks — task loop
 
-Read .agents/commands/next-md-task.md and follow its steps once per cycle. Do not change or duplicate its rules.
+Read .agents/commands/next-task.md and follow its steps once per cycle. Do not change or duplicate its rules.
 - Process only one task per cycle. Never work on more than one task at a time.
 - Re-read PLAN.md before and after every cycle.
 - Stop when there are no [ready] tasks, as soon as a cycle fails, or after $ARGUMENTS completed tasks (10 if no number is given).
@@ -153,6 +153,6 @@ tail -n 20 logs/resum-diari.log
 
 ## Tasca T3 · Projecte «Lliuraments»
 
-La T3 és la pràctica de la sessió: les tasques pendents de la T2 passades a Markdown, les comandes `/next-md-task` i `/run-tasks`, i el bucle que acaba l'aplicació, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
+La T3 és la pràctica de la sessió: les tasques que falten del pla, la comanda `/run-tasks` i el bucle que acaba l'aplicació, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
 👉 [enunciats/03 - Tasca T3.md](../../enunciats/03%20-%20Tasca%20T3.md)

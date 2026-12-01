@@ -54,7 +54,7 @@ Cada tema acaba amb una **tasca** petita (T1–T8) sobre un mateix projecte, amb
 |---|---|---|
 | [T1](../enunciats/01%20-%20Tasca%20T1.md) | Repositori, `opencode.json`, `PLAN.md` i dades | — |
 | [T2](../enunciats/02%20-%20Tasca%20T2.md) | Arnès SDD muntat de zero i una tasca amb `/next-task` (és la pràctica). L'aplicació queda a mitges | Les altres dues tasques, a mà |
-| [T3](../enunciats/03%20-%20Tasca%20T3.md) | Les tasques pendents de la T2 en Markdown, `/next-md-task` i el bucle `/run-tasks`, que acaba l'aplicació (és la pràctica) | Tasca programada, `DECISIONS.md` i `HANDOFF.md` |
+| [T3](../enunciats/03%20-%20Tasca%20T3.md) | Les tasques que falten del pla i el bucle `/run-tasks`, que acaba l'aplicació (és la pràctica) | Tasca programada, `DECISIONS.md` i `HANDOFF.md` |
 | [T4](../enunciats/04%20-%20Tasca%20T4.md) | L'eina `cli/` feta pas a pas, amb el proxy i amb Ollama (és la pràctica) | Més funcions i tests |
 | [T5](../enunciats/05%20-%20Tasca%20T5.md) | Una issue de principi a fi (creada, implementada i tancada), una captura amb Playwright i l'MCP `task-contract` (és la pràctica) | Més issues, i el `reviewer` amb Playwright i `task-contract` |
 | [T6](../enunciats/06%20-%20Tasca%20T6.md) | Resum per alumne a Google Sheets (és la pràctica) | Notes ponderades i Gmail |
@@ -65,9 +65,9 @@ El [projecte final](Projecte%20final.md) és un PDF que recull les tasques i la 
 
 ## Formats de tasques
 
-- **SDD · `docs/tasks.json`** (sessió 02): tasques curtes amb criteris d'acceptació, implementades i validades una a una amb `/next-task`. La validació és real: `npm test` (i, a l'ampliació de la T5, Playwright). A la T2 només se'n fa una; les altres queden pendents.
-- **Tasques en Markdown · `PLAN.md` + `tasks/T*.md`** (sessió 03): una tasca per fitxer amb context, dependències, límits i tests; `PLAN.md` en porta l'estat. `/next-md-task` en fa una i `/run-tasks` les fa en bucle, amb límits. A la T3, les tasques pendents de la T2 passen a aquest format i el bucle acaba l'aplicació.
-- Les issues de GitHub (sessió 05) descriuen els bugs i les funcionalitats. A la T5, la issue del projecte es converteix en una tasca en Markdown, l'agent la implementa amb `/next-md-task` i es tanca amb un comentari.
+- **SDD · `PLAN.md` + `tasks/T*.md`** (sessió 02): una tasca per fitxer amb context, límits, criteris d'acceptació i tests; la secció `## Tasks` de `PLAN.md` en porta l'ordre i l'estat. `/next-task` en fa una i la valida. La validació és real: `npm test` (i, a l'ampliació de la T5, Playwright). A la T2 només se'n fa una; les altres queden pendents.
+- **Descomposició atòmica i bucle** (sessió 03): com es descompon un projecte en tasques petites i validables, i `/run-tasks`, que repeteix `/next-task` en bucle, amb límits. A la T3 s'escriuen les tasques que falten del pla i el bucle acaba l'aplicació.
+- Les issues de GitHub (sessió 05) descriuen els bugs i les funcionalitats. A la T5, la issue del projecte es converteix en una tasca en Markdown, l'agent la implementa amb `/next-task` i es tanca amb un comentari.
 - L'MCP `task-contract` (sessió 05) valida l'informe final de cada tasca. Es crea i es prova a la T5; fer que el `reviewer` hi enviï els informes n'és l'ampliació opcional.
 
 ## Convencions

@@ -692,15 +692,27 @@ Obre `webs/clock.html` al navegador i comprova que el rellotge continua funciona
 
 ## 11. Tasca T2: arnès SDD a «Lliuraments»
 
-**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió es munta l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 03 farem que treballi sol, amb les tasques en fitxers Markdown (`tasks/T*.md`).
+**SDD** (*Spec Driven Development*): les tasques escrites defineixen què s'ha de construir i com es valida. En aquesta sessió es munta l'arnès que implementa **una** tasca cada cop amb `/next-task`. A la sessió 03 farem que treballi sol, amb un bucle.
+
+Les tasques són fitxers Markdown, un per tasca, a `tasks/`. Cada fitxer diu què s'ha d'aconseguir, el context, els límits (*Do not*), els criteris d'acceptació i les proves. L'ordre i l'estat de les tasques són en un sol lloc: la secció `## Tasks` de `PLAN.md`, amb una línia per tasca.
+
+```markdown
+## Tasks
+
+1:[done] T01 · Serve the app and show the table
+2:[ready] T02 · Mark a delivery
+3:[backlog] T03 · Manage the students
+```
+
+El número és la prioritat. Una tasca `[backlog]` depèn d'una altra que encara no està feta; `[ready]` es pot començar; mentre s'hi treballa passa per `[in progress]` i `[in review]`; i `[done]` vol dir validada i amb el seu commit. Si la validació falla, torna a `[ready]` amb el motiu escrit a la línia de sota. A la [sessió 03](03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md) veurem com es descompon un projecte en tasques d'aquesta mena.
 
 ```mermaid
 flowchart LR
-  P["/next-task"] --> O["Orchestrator<br/>llegeix docs/tasks.json<br/>tria la primera pendent"]
+  P["/next-task"] --> O["Orchestrator<br/>llegeix PLAN.md<br/>tria la primera [ready]"]
   O --> PR["Programmer<br/>implementa només<br/>aquesta tasca"]
   PR --> R["Reviewer<br/>valida criteris,<br/>projecte i accessibilitat"]
-  R -->|passa| D["Orchestrator<br/>marca done"]
-  R -->|falla| F["Queda pending<br/>+ informe"]
+  R -->|passa| D["Orchestrator<br/>marca [done]<br/>i fa el commit"]
+  R -->|falla| F["Torna a [ready]<br/>amb el motiu"]
 ```
 
 ### La pràctica és la tasca
@@ -712,7 +724,7 @@ En aquesta sessió no hi ha una pràctica a part: l'activitat és la **T2**, i e
 | Quan | Passos | Què es fa |
 |---|---|---|
 | Primer bloc (80 min) | 1–7 | L'arnès: enllaç `.opencode`, estructura, agents, `/next-task`, skills, validació amb `npm test` i `AGENTS.md` |
-| Segon bloc (35 min) | 8–10 | Les tres tasques a `docs/tasks.json`, una execució de `/next-task` (la T01), i commit amb l'etiqueta `t2` |
+| Segon bloc (35 min) | 8–10 | Les tres tasques a `tasks/` i la secció `## Tasks` de `PLAN.md`, una execució de `/next-task` (la T01), i l'etiqueta `t2` |
 
 El que es munta aquí no és un exercici que es llença: les tasques següents el fan créixer. La T3 hi afegeix una segona comanda amb tasques en Markdown i el bucle que acaba l'aplicació, la T5 els MCP i Playwright, i la T8 el fa servir per comparar models.
 

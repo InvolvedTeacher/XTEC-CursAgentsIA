@@ -39,10 +39,10 @@ Reinicia OpenCode i comprova que a `/models` surten el model del proxy (`ieti-ag
 
 ### T8.4 · La tasca de prova
 
-Des de la T3 no queda cap tasca pendent a `docs/tasks.json`, de manera que `/next-task` farà la que creïs ara:
+Des de la T3 no queda cap tasca per fer a `PLAN.md`, de manera que `/next-task` farà la que creïs ara:
 
 ```text
-Afegeix a docs/tasks.json una tasca nova, amb el primer número lliure (mira també els de la carpeta tasks/) i el mateix format que les altres: "Afegir el total de lliuraments tard a la capçalera de la web". Ha de tenir criteris d'acceptació i un test a npm test. No la implementis.
+Escriu a tasks/ una tasca nova, amb el primer número lliure i la mateixa plantilla que les altres: "Afegir el total de lliuraments tard a la capçalera de la web". Ha de tenir criteris d'acceptació i un test a npm test. Afegeix-la a la secció "## Tasks" de PLAN.md amb l'estat [ready] i el número de prioritat següent. No la implementis.
 Fes un commit amb el missatge "chore: add model comparison task".
 ```
 

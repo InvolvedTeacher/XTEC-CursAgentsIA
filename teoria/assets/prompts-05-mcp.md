@@ -133,6 +133,6 @@ Fes una captura del resultat, llegeix el número que mostra i comprova que és c
 
 # Tasca T5 · Projecte «Lliuraments»
 
-La T5 és la pràctica de la sessió: una issue de principi a fi (creada, implementada amb `/next-md-task` i tancada), una captura amb Playwright i l'MCP propi `task-contract`, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
+La T5 és la pràctica de la sessió: una issue de principi a fi (creada, implementada amb `/next-task` i tancada), una captura amb Playwright i l'MCP propi `task-contract`, tot al repositori `lliuraments`. Tots els prompts són a l'enunciat, en ordre i a punt per copiar.
 
 👉 [enunciats/05 - Tasca T5.md](../../enunciats/05%20-%20Tasca%20T5.md)

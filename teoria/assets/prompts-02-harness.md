@@ -6,7 +6,7 @@ Prompts de [02 - Harness Engineering](../02%20-%20Harness%20Engineering.md), en 
 
 - Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori (`ia-02-harness-sdd` per a l'exemple, `lliuraments` per a la tasca). Els blocs `bash` i `powershell` van al **terminal**.
 - Enganxa **un prompt cada vegada**, en ordre, i fes la comprovació abans de passar al següent.
-- Els prompts són en català, però demanen en **anglès** el contingut dels fitxers que es creen (agents, comandes, skills, `AGENTS.md`, codi) i els noms de fitxers, funcions i claus JSON. Els noms que ja surten als prompts (`orchestrator`, `docs/tasks.json`, `"pending"`…) no es tradueixen.
+- Els prompts són en català, però demanen en **anglès** el contingut dels fitxers que es creen (agents, comandes, skills, `AGENTS.md`, codi) i els noms de fitxers, funcions i claus JSON. Els noms que ja surten als prompts (`orchestrator`, `PLAN.md`, `[ready]`…) no es tradueixen.
 - Després de canviar agents, comandes o skills, surt d'OpenCode i torna-hi a entrar perquè els carregui.
 
 ---
