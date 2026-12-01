@@ -245,7 +245,7 @@ No creïs cap altra skill i no implementis cap tasca del projecte.
 
 ## Pas 6 · Validació
 
-Sense proves, el reviewer només pot *revisar* el codi: no el pot *validar* (secció 11).
+**Revisar no és validar.** Sense proves, el reviewer només pot *revisar* el codi: llegir-lo i dir si és coherent. No el pot *validar*. Per això, abans de crear les tasques, l'arnès es prepara perquè cada tasca es pugui comprovar amb proves automàtiques: la lògica de l'app són funcions pures, les proves s'executen amb `npm test`, i una tasca només és `done` si passen.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 

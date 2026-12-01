@@ -16,7 +16,7 @@ La T6 **és el resultat de la pràctica** de Google Sheets (seccions 1 i 2): com
 
    Comprova que hi surt l'MCP de Google Sheets a la secció `# MCPs` i quin full fa servir el projecte.
 
-4. Demana a l'agent el commit, l'etiqueta `t6` i el push (sessió 01, apartat 17). Comprova abans amb `git status` que `.secrets/` no hi apareix.
+4. Demana a l'agent el commit, l'etiqueta `t6` i el push (sessió 01, apartat 17). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-service-account.json` que el `.gitignore` la ignora: la clau del compte de servei no es puja mai.
 
 **Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb l'MCP de Google Sheets a `opencode.json` i la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
 

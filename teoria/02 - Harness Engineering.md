@@ -60,7 +60,7 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 ├── skills/            habilitats reutilitzables
 ├── commands/          ordres personalitzades (/nom)
 ├── plugins/           on viuen les tools pròpies (TypeScript/JavaScript)
-└── mcp/               servidors MCP propis (sessió 05)
+└── mcp/               servidors estàndard, MCP (sessió 05)
 ```
 
 OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A la secció 9 veurem com es crea l'enllaç i què es pot compartir entre programes.
@@ -78,15 +78,25 @@ Agents, skills i commands són arxius Markdown amb una **capçalera YAML** (*fro
 
 Fitxer a l'arrel del projecte amb les normes generals. **Funció principal: evitar que el model improvisi.**
 
+En un projecte de programació acostuma a tenir aquestes parts:
+
 ```text
 AGENTS.md
-├── Objectiu i estructura del projecte
-├── Normes de programació i estil
-├── Permisos i límits (què està prohibit)
-├── Protocol d'edició segura
-├── Criteris de verificació
-└── Flux de treball i ús d'agents, skills i eines
+├── Project      què és i com s'organitza
+├── Commands     instal·lar, executar i provar
+├── Code style   noms, format i idioma
+├── Testing      què ha de passar abans d'acabar
+├── Boundaries   què no es pot tocar ni instal·lar
+└── Workflow     commits, branques i revisió
 ```
+
+Per què serveix:
+
+- **Sempre és al context.** Tots els agents el llegeixen a cada conversa.
+- **Hi va el que el model no pot deduir** llegint el codi: les ordres, les normes i els límits del projecte.
+- **Evita que improvisi:** el mateix estil i les mateixes proves cada vegada.
+- **Ha de ser curt i concret,** perquè cada línia gasta context a totes les converses. El que és llarg i només cal de tant en tant va a una skill (secció 5).
+- **És el format comú.** Claude Code llegeix `CLAUDE.md`, i per això en fem un enllaç a `AGENTS.md` (secció 9).
 
 Exemples de normes útils:
 
@@ -190,11 +200,13 @@ Atribut recomanat: `description` (és el que llegeix el model per decidir quin s
 |---|---|---|
 | `action` | L'eina o acció | `read`, `grep`, `glob`, `edit`, `shell`, `subagent`, `skill`, `webfetch`, `websearch`, o `<servidor>_<eina>` per a un MCP |
 | `resource` | Sobre què s'aplica: una ruta, una ordre, el nom d'un agent o d'una skill. Accepta `*` | `"*"`, `"git status *"`, `"code_reviewer"` |
-| `effect` | Què passa | `allow`, `ask` (demana permís) o `deny` |
+| `effect` | Què passa | `allow` (permet), `ask` (demana permís a l'usuari) o `deny` (bloqueja) |
 
 > **Format d'OpenCode 2.** En molts exemples d'internet trobaràs el format d'OpenCode 1: `permission` (un objecte), `bash` en lloc de `shell`, `task` en lloc de `subagent`, i `tools`. OpenCode 2 encara el llegeix, però el considera obsolet, i cada arxiu es llegeix en un sol format: no barregis camps dels dos en una mateixa capçalera.
 
-> **Ordre de les regles:** quan diverses regles coincideixen, **guanya l'última**. Per això la regla general va primer i les excepcions després. Un agent nou ho té **tot permès** per defecte: si vols que només pugui fer unes quantes coses, comença amb la regla que ho denega tot (`action: "*"`, `resource: "*"`, `effect: deny`) i afegeix a sota el que sí que pot fer. Si la posessis al final, no podria fer res.
+`ask` serveix per a qualsevol acció, també per a `subagent`: es pot fer que un agent hagi de demanar permís abans de cridar-ne un altre, o abans de consultar una pàgina web.
+
+> **Ordre de les regles:** quan diverses regles coincideixen, **guanya l'última**. Per això la regla general va primer i les excepcions després. Un agent nou, també un de propi, ho té **tot permès** per defecte (l'única excepció és llegir arxius `.env`, que demana permís): si vols que només pugui fer unes quantes coses, comença amb la regla que ho denega tot (`action: "*"`, `resource: "*"`, `effect: deny`) i afegeix a sota el que sí que pot fer. Si la posessis al final, no podria fer res.
 
 ### Exemples d'agents
 
@@ -208,7 +220,7 @@ Un equip de cinc agents curts, en anglès com la resta de prompts de l'arnès: u
 | [`implementer`](.agents/agents/implementer.md) | Fa un canvi petit i diu quins arxius ha tocat | Pot editar; `shell` demana permís excepte `ls`, `node --check` i `npm test`; només la skill `static-web` |
 | [`project_explorer`](.agents/agents/project_explorer.md) | Troba on és cada cosa al projecte i com es relacionen els arxius | `read`, `grep`, `glob`; no pot editar ni executar res |
 | [`web_researcher`](.agents/agents/web_researcher.md) | Respon una pregunta externa amb fonts | Només `webfetch` i `websearch`; no veu el projecte |
-| [`code_reviewer`](.agents/agents/code_reviewer.md) | Revisa un canvi i informa dels problemes, sense corregir-los | Només lectura (ni `edit` ni `shell`), i només les skills `code-review` i `static-web` |
+| [`code_reviewer`](.agents/agents/code_reviewer.md) | Revisa un canvi i informa dels problemes, sense corregir-los | Només lectura (ni `edit` ni `shell`), i només les skills `code-review` i `static-web`. Per consultar una pàgina web (`webfetch`) ha de demanar permís |
 
 Tots acaben amb un **format de resposta fix** (`status: …` i una línia per troballa). L'agent que els crida rep un resum curt i previsible, no tot el que han llegit.
 
@@ -276,7 +288,7 @@ permissions:
   - action: "*"
     resource: "*"
     effect: deny
-  # … read, grep i glob
+  # … read, grep i glob (allow) i webfetch (ask)
   - action: skill
     resource: "code-review"
     effect: allow
@@ -513,6 +525,18 @@ A Windows, crear enllaços simbòlics necessita el **mode de desenvolupador** ac
 
 ### Què no és fiable
 
+Tenir una sola carpeta per a tots els programes té un preu. Aquesta taula resumeix què es comparteix de debò:
+
+| Peça | Es comparteix? | Què cal vigilar |
+|---|---|---|
+| `AGENTS.md` | Sí | Claude Code llegeix `CLAUDE.md`: fes-ne un enllaç a `AGENTS.md` |
+| Skills | Sí | Amb l'enllaç, OpenCode les pot trobar dues vegades |
+| Agents | A mitges | Els permisos i el model canvien: comparteix només `description` i les instruccions |
+| Commands | A mitges | `agent`, `subagent` i `$ARGUMENTS` no s'interpreten igual |
+| Plugins | No | Només els entén OpenCode |
+
+En detall:
+
 - **El format dels agents no és el mateix a tots els programes.** A OpenCode la capçalera fa servir `mode`, `permissions` i `model` amb noms de proveïdor d'OpenCode; Claude Code, per exemple, fa servir `tools` i altres noms de model. Un agent compartit pot funcionar en un programa i en un altre perdre els permisos sense avisar. Comparteix agents només si fas servir els camps comuns (`description` i el text de les instruccions) i deixa els permisos a cada programa.
 - **Els commands** tenen el mateix problema: `agent`, `subagent` o els arguments (`$ARGUMENTS`) no s'interpreten igual a tots els programes.
 - **Els enllaços simbòlics no estan documentats a OpenCode.** Avui funcionen perquè el sistema operatiu els resol, però no hi ha cap garantia. Si un agent o una skill no apareix, comprova primer l'enllaç (`ls -l` o `Get-Item`).
@@ -692,26 +716,7 @@ En aquesta sessió no hi ha una pràctica a part: l'activitat és la **T2**, i e
 
 El que es munta aquí no és un exercici que es llença: les tasques següents el fan créixer. La T3 hi afegeix una segona comanda amb tasques en Markdown i el bucle que acaba l'aplicació, la T5 els MCP i Playwright, i la T8 el fa servir per comparar models.
 
-### Revisar no és validar
-
-Sense proves, el reviewer només pot *revisar* el codi: llegir-lo i dir si és coherent. No el pot *validar*. Per això, abans de crear les tasques, l'arnès es prepara perquè cada tasca es pugui comprovar amb proves automàtiques: la lògica de l'app són funcions pures a `webs/lliuraments.js`, amb les proves a `tests/lliuraments.test.mjs`; les proves de l'API del servidor són a `tests/api.test.mjs`; i una tasca només és `done` si `npm test` passa.
-
-> **Per què `npm test`?** No cal instal·lar res: el *test runner* `node:test` ja ve amb Node. El `package.json` no té dependències, només defineix dues ordres: `"test": "node --test"` i `"start": "node server.js"`, que engega l'aplicació. Així `npm test` és sempre la mateixa ordre, la que executa el reviewer i la que farem servir als projectes següents.
-
-L'enunciat explica què són Node, `package.json` i les proves per a qui no hi hagi treballat mai.
-
-### Les tasques
-
-«Lliuraments» és una aplicació perquè un docent porti el seguiment de les pràctiques del seu grup: un servidor petit de Node (`server.js`, sense dependències) serveix la pàgina i desa les dades en un JSON. L'app es divideix en tasques petites, que **surten del `PLAN.md` de cada alumne**: el model converteix les tres primeres funcionalitats del pla en tasques a `docs/tasks.json`, i l'alumne les revisa abans d'executar-ne cap. Per això cada alumne té unes tasques, i una aplicació, diferents. Totes les tasques tenen els mateixos quatre criteris:
-
-| Criteri | Què diu |
-|---|---|
-| Servidor | Què fa l'API i què respon quan les dades no són vàlides |
-| Lògica | Quina funció pura hi ha a `webs/lliuraments.js` |
-| Pàgina | Què s'ha de veure i poder fer, amb el text exacte dels botons |
-| Proves | Quins tests ho demostren |
-
-La T01 és sempre la mateixa: engegar el servidor i mostrar la taula.
+L'enunciat també explica per què una tasca s'ha de **validar** amb proves i no només revisar, i com surten les tasques del `PLAN.md` de cada alumne.
 
 A classe només s'executa `/next-task` un cop, per fer la T01. **L'aplicació queda a mitges expressament**: mostra la taula però encara no es pot editar. La T02 i la T03 es queden pendents, i a la sessió 03 serà un bucle agèntic qui les faci, sense que calgui tornar a escriure la comanda. Fer-les ara a mà és una ampliació opcional.
 

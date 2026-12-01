@@ -14,6 +14,9 @@ permissions:
   - action: glob
     resource: "*"
     effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: ask
   - action: skill
     resource: "code-review"
     effect: allow
