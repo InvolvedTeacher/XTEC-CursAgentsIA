@@ -59,7 +59,7 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 ├── agents/            agents i subagents especialitzats
 ├── skills/            habilitats reutilitzables
 ├── commands/          ordres personalitzades (/nom)
-├── plugins/           eines pròpies (TypeScript/JavaScript)
+├── plugins/           on viuen les tools pròpies (TypeScript/JavaScript)
 └── mcp/               servidors MCP propis (sessió 05)
 ```
 
@@ -72,7 +72,7 @@ ln -s .agents .opencode      # OpenCode busca agents i commands a .opencode/
 ln -s AGENTS.md CLAUDE.md    # Claude Code llegeix CLAUDE.md; OpenCode, AGENTS.md
 ```
 
-Agents, skills i commands són arxius Markdown amb una **capçalera YAML** (*frontmatter*) que com a mínim inclou una `description`. Les eines pròpies, en canvi, són plugins escrits en TypeScript o JavaScript.
+Agents, skills i commands són arxius Markdown amb una **capçalera YAML** (*frontmatter*) que com a mínim inclou una `description`. Les eines pròpies, en canvi, es defineixen dins d'un **plugin**: un programa en TypeScript o JavaScript que OpenCode carrega des de `.agents/plugins/`.
 
 ## 3. `AGENTS.md`
 
@@ -413,7 +413,7 @@ S'executa amb el `coordinator` (agent primari), que planifica i delega: l'`imple
 Una **eina** és una acció que el model pot cridar: llegir un arxiu, executar una ordre, obrir una pàgina.
 
 - **Integrades.** OpenCode ja en porta: `read`, `edit`, `shell`, `webfetch`… Són les que surten a `action` als permisos.
-- **Pròpies.** N'hi podem afegir amb petits programes en TypeScript o JavaScript a `.agents/plugins/`. Un exemple complet és a [`assets/plugin-validate-json.ts`](assets/plugin-validate-json.ts).
+- **Pròpies.** Es defineixen dins d'un **plugin**: un programa en TypeScript o JavaScript que OpenCode carrega des de `.agents/plugins/`. Un plugin no és el mateix que una eina: pot afegir eines, però també altres coses (ganxos, comandes, agents). Al curs només el farem servir per afegir eines. Un exemple complet és a [`assets/plugin-validate-json.ts`](assets/plugin-validate-json.ts): un plugin que registra l'eina `validate_json`.
 
 **Les eines no són compatibles entre programes.** OpenCode, Claude Code o Codex defineixen les eines cadascun a la seva manera, i les d'un no serveixen per a un altre. Per això no hi entrem en detall: al curs en farem servir molt poques de pròpies.
 
