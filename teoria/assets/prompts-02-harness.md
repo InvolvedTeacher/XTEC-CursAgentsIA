@@ -21,15 +21,58 @@ El mateix de la sessió 01, al repositori nou `ia-02-harness-sdd`.
 Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, node_modules/ i .DS_Store. Després fes-ne commit amb el missatge "chore: add .gitignore" i fes push.
 ```
 
-### `/implement` · El rellotge suís
+### El rellotge de mostra
 
-Primer copia la carpeta `teoria/.agents` del repositori del curs a l'arrel del teu i crea l'enllaç `.opencode` (secció 10, pas 2). Surt i torna a entrar a OpenCode.
+Perquè hi hagi alguna cosa per auditar, copia [clock-audit.html](clock-audit.html), d'aquesta mateixa carpeta, al repositori nou amb el nom `webs/clock.html` (secció 10, pas 1). És un rellotge amb errors posats expressament.
+
+### Crea la comanda `/audit`
+
+Primer copia la carpeta `teoria/.agents` del repositori del curs a l'arrel del teu i crea l'enllaç `.opencode` (secció 10, pas 2). Surt i torna a entrar a OpenCode. Després, amb l'agent `build`:
 
 ```text
-/implement Crea un fitxer nou anomenat clock.html a la carpeta webs que mostri un rellotge analògic circular, dibuixat en un canvas i actualitzat cada segon. Ha de semblar un rellotge de les estacions de tren suïsses: busca a internet com són. Escriu el codi, els noms i els comentaris en anglès.
+Crea l'arxiu .agents/commands/audit.md amb exactament aquest contingut, sense afegir-hi ni treure'n res:
+---
+description: Audit a file, a folder or the whole project and report problems. Read-only.
+agent: code_reviewer
+subagent: true
+---
+
+Audit this project and report the problems you find. Do not change any file.
+
+Request: $ARGUMENTS
+
+- Target: the file or folder named in the request. If there is none, the whole project, without `.agents/`, `.git/` and `node_modules/`.
+- Focus: security, interface, patterns, accessibility or performance, as named in the request, in any language. Report only findings of that focus. If no focus is named, do a general audit.
+- Report at most 10 findings, the most serious first. Use this format instead of your usual answer format, one line per finding: severity (high, medium or low), file and line, the problem, and the proposed fix.
+- If the project is large, audit the main files and list the ones you skipped.
+- Write the report in Catalan.
 ```
 
-**Comprova-ho:** el `coordinator` fa un pla i delega als subagents. Obre `webs/clock.html` al navegador.
+Surt i torna a entrar a OpenCode perquè carregui la comanda.
+
+### Fes servir `/audit`
+
+```text
+/audit webs/clock.html
+```
+
+```text
+/audit webs/clock.html seguretat
+```
+
+```text
+/audit accessibilitat
+```
+
+**Comprova-ho:** cada informe té com a màxim deu troballes, amb fitxer i línia. L'auditoria no ha modificat `webs/clock.html`: el revisor no pot editar.
+
+### `/implement` · Corregeix una troballa
+
+```text
+/implement A webs/clock.html, corregeix aquesta troballa de l'auditoria: <enganxa aquí la línia de la troballa>
+```
+
+**Comprova-ho:** el `coordinator` fa un pla i delega als subagents. Obre `webs/clock.html` al navegador: el rellotge continua funcionant.
 
 ---
 

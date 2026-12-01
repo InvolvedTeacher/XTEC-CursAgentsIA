@@ -2,7 +2,7 @@
 
 > **Objectius de la sessió**
 > - Entendre les peces d'un arnès: `AGENTS.md`, agents, skills, commands, eines pròpies i MCP.
-> - Veure un equip d'agents en marxa (`/implement`) i compartir l'arnès amb `.agents/`.
+> - Crear una comanda pròpia (`/audit`), veure un equip d'agents en marxa (`/implement`) i compartir l'arnès amb `.agents/`.
 > - Construir un arnès SDD mínim que implementa i valida una tasca cada cop (`/next-task`).
 
 | Bloc | Temps |
@@ -357,6 +357,24 @@ opencode run --file .agents/commands/review.md "Segueix les instruccions de l'ar
 
 Així l'agent rep el text de la comanda, però les marques `$ARGUMENTS` i `` !`ordre` `` no s'expandeixen. A la sessió 03 farem servir aquesta manera de treballar per a les tasques programades.
 
+### Commands a altres programes
+
+Les comandes **no són compatibles entre programes**: cada un les defineix a la seva manera, i Codex ni tan sols té una carpeta de comandes al projecte.
+
+| | OpenCode | Claude Code | Codex |
+|---|---|---|---|
+| On es defineix | `nom.md` a `.opencode/commands/` (al curs, `.agents/commands/`) | `nom.md` a `.claude/commands/` | No en té, fa servir skills |
+| Com es crida | `/nom` | `/nom` | `$nom` (d'una skill) |
+| Arguments | `$ARGUMENTS`, `$1`, `$2`… | `$ARGUMENTS` | El text que escrius després del nom |
+| Exemple: el fitxer diu `Revisa $ARGUMENTS` | `/review app.js` → «Revisa app.js» | `/review app.js` → «Revisa app.js» | `$review app.js` → la skill rep «app.js» |
+| La pot activar el model tot sol? | No: només quan l'escrius | Sí, tret que hi posis `disable-model-invocation: true` | Sí, si la tasca encaixa amb la descripció |
+
+- **OpenCode** manté els dos conceptes separats: la comanda la dispara l'usuari, i la skill la carrega l'agent quan la necessita.
+- **Codex** tenia comandes personals a `~/.codex/prompts/`, cridades amb `/prompts:nom`, però estan obsoletes: ara el procediment s'escriu com a skill i es crida pel nom.
+- **Claude Code** ha unit les comandes amb les skills: els fitxers de `.claude/commands/` continuen funcionant, però es comporten com una skill que també es pot cridar amb `/nom`.
+
+A la pràctica, una comanda del curs (`/review`, `/implement`) no es pot copiar tal qual a un altre programa: cal tornar-la a escriure. Les skills sí que es comparteixen (secció 9).
+
 ### La comanda `/review`
 
 Revisa els canvis que encara no tenen commit. Es pot escriure sola o seguida d'un text en llenguatge natural que diu en què s'ha de fixar el revisor; la comanda l'afegeix al prompt amb `$ARGUMENTS`:
@@ -390,7 +408,7 @@ S'executa amb el `coordinator` (agent primari), que planifica i delega: l'`imple
 
 ## 7. Eines i MCP
 
-### Eines
+### Tools (eines pròpies)
 
 Una **eina** és una acció que el model pot cridar: llegir un arxiu, executar una ordre, obrir una pàgina.
 
@@ -507,13 +525,13 @@ A Windows, crear enllaços simbòlics necessita el **mode de desenvolupador** ac
 
 ## 10. L'arnès d'exemple en marxa
 
-Fins ara hem vist les peces per separat. Ara les fem treballar juntes en un projecte real: demanem una web i observem com el `coordinator` delega, com els subagents carreguen skills i com el revisor torna el canvi si no és correcte.
+Fins ara hem vist les peces per separat. Ara les fem treballar juntes en un projecte real: creem una comanda nova, `/audit`, l'apliquem a un rellotge de mostra i després demanem una correcció per observar com el `coordinator` delega, com els subagents carreguen skills i com el revisor torna el canvi si no és correcte.
 
 > **Quin repositori?** En aquesta sessió en fas servir dos, i no es barregen mai:
 >
 > | Repositori | Què hi va |
 > |---|---|
-> | `ia-02-harness-sdd` (nou) | Només l'exemple del rellotge (secció 10) |
+> | `ia-02-harness-sdd` (nou) | Només l'exemple d'aquesta secció |
 > | `lliuraments` (el de la T1) | La tasca T2 (secció 11): l'arnès del projecte del curs |
 >
 > Obre sempre OpenCode dins de la carpeta del repositori on vols treballar.
@@ -521,6 +539,15 @@ Fins ara hem vist les peces per separat. Ara les fem treballar juntes en un proj
 ### Pas 1 · Repositori nou i buit
 
 Crea a GitHub un repositori nou i buit `ia-02-harness-sdd`, clona'l i obre OpenCode **dins de la carpeta del repositori** (`cd ia-02-harness-sdd` i `opencode`), com a la sessió 01 (apartat 17). L'exemple s'executa en aquesta carpeta. Demana a l'agent el `.gitignore` amb el mateix prompt de la sessió 01.
+
+Perquè hi hagi alguna cosa per auditar, copia-hi el rellotge de mostra [`assets/clock-audit.html`](assets/clock-audit.html) del repositori del curs, amb el nom `webs/clock.html`. És un rellotge senzill amb uns quants errors posats expressament:
+
+```bash
+mkdir webs
+cp <repositori-del-curs>/teoria/assets/clock-audit.html webs/clock.html
+```
+
+A PowerShell: `mkdir webs` i `Copy-Item <repositori-del-curs>\teoria\assets\clock-audit.html webs\clock.html`.
 
 ### Pas 2 · Copia l'arnès d'exemple
 
@@ -535,21 +562,81 @@ A PowerShell: `Copy-Item -Recurse <repositori-del-curs>\teoria\.agents .` i `cmd
 
 Surt d'OpenCode i torna-hi a entrar perquè carregui l'arnès. Amb MAJ + TAB hauria d'aparèixer l'agent `coordinator`; escrivint `/` hi ha d'haver `/implement`, `/review`, `/explain` i `/commit`.
 
-### Pas 3 · Demana una implementació
+### Pas 3 · Crea la comanda `/audit`
 
-Escriu `/implement` i, a continuació, la petició: el prompt del rellotge suís. Fes-ho a OpenCode, dins del projecte (`ia-02-harness-sdd`). El tens sencer, a punt per copiar, a [prompts-02-harness.md](assets/prompts-02-harness.md):
+L'arnès d'exemple porta quatre comandes. N'hi afegim una de nostra: `/audit`, que audita un fitxer, una carpeta o tot el projecte i en fa un informe, sense tocar res. El que escrius després de la comanda diu **què** s'audita i **amb quin enfocament**.
+
+Amb l'agent `build` (MAJ + TAB), executa aquest prompt. El tens a punt per copiar a [prompts-02-harness.md](assets/prompts-02-harness.md):
+
 ```text
-/implement Crea un fitxer nou anomenat clock.html a la carpeta webs que mostri un rellotge analògic circular, dibuixat en un canvas i actualitzat cada segon. Ha de semblar un rellotge de les estacions de tren suïsses: busca a internet com són. Escriu el codi, els noms i els comentaris en anglès.
+Crea l'arxiu .agents/commands/audit.md amb exactament aquest contingut, sense afegir-hi ni treure'n res:
+---
+description: Audit a file, a folder or the whole project and report problems. Read-only.
+agent: code_reviewer
+subagent: true
+---
+
+Audit this project and report the problems you find. Do not change any file.
+
+Request: $ARGUMENTS
+
+- Target: the file or folder named in the request. If there is none, the whole project, without `.agents/`, `.git/` and `node_modules/`.
+- Focus: security, interface, patterns, accessibility or performance, as named in the request, in any language. Report only findings of that focus. If no focus is named, do a general audit.
+- Report at most 10 findings, the most serious first. Use this format instead of your usual answer format, one line per finding: severity (high, medium or low), file and line, the problem, and the proposed fix.
+- If the project is large, audit the main files and list the ones you skipped.
+- Write the report in Catalan.
 ```
 
-És el mateix encàrrec del rellotge de la sessió 01 (allà el prompt era en anglès, a `assets/one-shot-prompts.md`). Llavors el feia `build` sol; ara el fa un equip.
+Fixa't en les tres peces de la comanda (secció 6):
 
-### Pas 4 · Què has d'observar
+| Peça | Què fa |
+|---|---|
+| `agent: code_reviewer` | L'executa el revisor, que només pot llegir: una auditoria no ha de canviar res |
+| `subagent: true` | S'executa en una sessió filla, i a la conversa principal només hi arriba l'informe |
+| `$ARGUMENTS` | El text que escrius després de `/audit`: què s'audita i amb quin enfocament |
+
+Surt d'OpenCode i torna-hi a entrar perquè carregui la comanda: escrivint `/` hi ha d'haver `/audit`.
+
+### Pas 4 · Fes servir `/audit`
+
+Prova-la tres vegades, una cada cop. Primer, una auditoria **general** d'un fitxer:
+
+```text
+/audit webs/clock.html
+```
+
+Després, del mateix fitxer, però **només de seguretat**:
+
+```text
+/audit webs/clock.html seguretat
+```
+
+I sense dir cap fitxer, de **tot el projecte** i només d'accessibilitat:
+
+```text
+/audit accessibilitat
+```
+
+Els enfocaments són `seguretat`, `interfície`, `patrons`, `accessibilitat` i `rendiment`. L'informe té com a màxim deu troballes, de més greu a menys, cadascuna amb el fitxer i la línia, el problema i la correcció proposada.
+
+**Comprova-ho:** les tres respostes són diferents? La de seguretat només parla de seguretat? Obre `webs/clock.html`: l'auditoria no l'ha tocat, perquè el revisor no pot editar.
+
+### Pas 5 · Corregeix una troballa amb `/implement`
+
+Tria una troballa de l'informe i demana'n la correcció. Copia la línia de la troballa darrere del prompt:
+
+```text
+/implement A webs/clock.html, corregeix aquesta troballa de l'auditoria: <enganxa aquí la línia de la troballa>
+```
+
+`/audit` la feia un sol agent, de només lectura. `/implement` la fa l'equip sencer.
+
+### Pas 6 · Què has d'observar
 
 ```mermaid
 flowchart LR
   U["/implement"] --> C["coordinator<br/>primari: pla"]
-  C -->|subagent| W["web_researcher<br/>com és el rellotge"]
+  C -->|subagent| W["web_researcher<br/>si cal buscar informació"]
   C -->|subagent| I["implementer<br/>skill static-web"]
   I --> C
   C -->|subagent| R["code_reviewer<br/>skills code-review<br/>i static-web"]
@@ -567,9 +654,9 @@ flowchart LR
 | **Bucle de revisió** | Si el revisor respon `CHANGES_REQUIRED`, el `coordinator` torna les línies de problema a l'`implementer` (com a màxim dues vegades) |
 | **Context net** | A la sessió principal només arriben les respostes curtes amb format fix (`status: …`), no tot el que han llegit els subagents. Cada subagent ha treballat amb un context curt i just (secció 4) |
 
-Obre `webs/clock.html` al navegador. Compara-ho amb el resultat de la sessió 01: ha calgut corregir menys? Quants tokens ha gastat (ho mostra la informació de la sessió)?
+Obre `webs/clock.html` al navegador i comprova que el rellotge continua funcionant. Torna a executar `/audit` amb el mateix enfocament: la troballa ha desaparegut? Quants tokens ha gastat la correcció (ho mostra la informació de la sessió)?
 
-### Pas 5 · Revisa i fes el commit
+### Pas 7 · Revisa i fes el commit
 
 1. `/review`: torna a revisar els canvis, ara amb el diff enganxat per la comanda.
 2. `/commit`: proposa un missatge seguint la skill `commit-message` i el mostra abans de fer el commit.

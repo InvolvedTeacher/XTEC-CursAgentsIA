@@ -1,0 +1,82 @@
+<html>
+<head>
+  <title>Clock</title>
+  <style>
+    body {
+      background: #eee;
+      font-family: Arial;
+    }
+
+    canvas {
+      display: block;
+      margin: 40px auto;
+    }
+
+    #msg {
+      color: #bbb;
+      font-size: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="clock" width="400" height="400"></canvas>
+  <div id="msg"></div>
+
+  <script>
+    var canvas = document.getElementById("clock");
+    var ctx = canvas.getContext("2d");
+
+    function drawHand(angle, length, width, color) {
+      ctx.save();
+      ctx.translate(200, 200);
+      ctx.rotate(angle * Math.PI / 180);
+      ctx.fillStyle = color;
+      ctx.fillRect(-width / 2, -length, width, length + 20);
+      ctx.restore();
+    }
+
+    function draw() {
+      var now = new Date();
+      var seconds = now.getSeconds();
+      var minutes = now.getMinutes();
+      var hours = now.getHours() % 12;
+
+      // Clock face
+      ctx.clearRect(0, 0, 400, 400);
+      ctx.beginPath();
+      ctx.arc(200, 200, 190, 0, 7);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.stroke();
+
+      // Minute and hour marks
+      for (var i = 0; i < 60; i++) {
+        ctx.save();
+        ctx.translate(200, 200);
+        ctx.rotate(i * Math.PI / 30);
+        ctx.fillStyle = "#000";
+        if (i % 5 == 0) {
+          ctx.fillRect(-3, -185, 6, 30);
+        } else {
+          ctx.fillRect(-1, -185, 2, 10);
+        }
+        ctx.restore();
+      }
+
+      // Hands
+      drawHand(hours * 30 + minutes / 2, 110, 12, "#000");
+      drawHand(minutes * 6, 160, 8, "#000");
+      drawHand(seconds * 6, 150, 3, "#d00");
+
+      // Greeting, with the name taken from the URL: clock.html?name=Anna
+      var name = new URLSearchParams(location.search).get("name");
+      var time = eval("hours + ':' + minutes");
+      document.getElementById("msg").innerHTML = "Hello " + name + ", it is " + time;
+    }
+
+    setInterval(draw, 10);
+  </script>
+</body>
+</html>

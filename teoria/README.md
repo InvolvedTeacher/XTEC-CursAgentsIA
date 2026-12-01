@@ -34,7 +34,7 @@ Els apunts i les tasques no anomenen cap model concret, perquè canvien d'una ed
 | Tema | Continguts | Tasca | Prerequisits |
 |---|---|---|---|
 | [01 · Agents IA i OpenCode](01%20-%20Agents%20IA%20i%20OpenCode.md) | LLM, context, ReAct, eines · instal·lar i configurar OpenCode, `opencode.json`, claus segures | T1 | — |
-| [02 · Harness Engineering](02%20-%20Harness%20Engineering.md) | `AGENTS.md`, agents, skills, commands, eines pròpies (plugins) · compartir amb `.agents/` · equip d'exemple en marxa (`/implement`) · arnès SDD d'una tasca (`/next-task`) | T2 | 01 |
+| [02 · Harness Engineering](02%20-%20Harness%20Engineering.md) | `AGENTS.md`, agents, skills, commands, eines pròpies (plugins) · compartir amb `.agents/` · comanda pròpia (`/audit`) i equip d'exemple en marxa (`/implement`) · arnès SDD d'una tasca (`/next-task`) | T2 | 01 |
 | [03 · ATD i treball autònom](03%20-%20ATD%20i%20treball%20autònom.md) | Descomposició atòmica · `PLAN.md` + `tasks/T*.md` · bucles agèntics (`/run-tasks`) · tasques programades amb `opencode run` | T3 | 02 |
 | [04 · Function calling i models locals](04%20-%20Function%20calling%20i%20models%20locals.md) | Crides a funcions pas a pas (CLI d'una pregunta) · Ollama | T4 | 01 |
 | [05 · MCPs GitHub, Playwright i MCP propi](05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md) | MCP de GitHub, Playwright i `computer-use` · MCP propi `task-contract` | T5 | 02, 03 |

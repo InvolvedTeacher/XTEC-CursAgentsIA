@@ -587,7 +587,7 @@ Cadascú tria un altre prompt de [one-shot-prompts.md](assets/one-shot-prompts.m
 - un que hagi de buscar a internet (el temps, guia de viatge, museus, pescamines…), o
 - un joc o editor amb canvas (paint, marcianets, asteroides…).
 
-En acabar, poseu en comú quins han sortit bé a la primera, quins no, i per què (prompt ambigu, cerca web, massa coses alhora…). Aquest repositori es conserva: a la sessió 02 compararem el rellotge amb el que fa un equip d'agents.
+En acabar, poseu en comú quins han sortit bé a la primera, quins no, i per què (prompt ambigu, cerca web, massa coses alhora…).
 
 ## Tasca de la sessió · Projecte «Lliuraments» (T1)
 
