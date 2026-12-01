@@ -633,6 +633,10 @@ Tria una troballa de l'informe i demana'n la correcció. Copia la línia de la t
 
 ### Pas 6 · Què has d'observar
 
+Amb `/audit` ja has vist dues coses: **els arguments canvien l'informe**, i **el revisor no pot editar**, només informa. No és una promesa del model: és el permís de l'agent `code_reviewer`.
+
+Amb `/implement` treballa l'equip sencer. Fixa't en el recorregut:
+
 ```mermaid
 flowchart LR
   U["/implement"] --> C["coordinator<br/>primari: pla"]
