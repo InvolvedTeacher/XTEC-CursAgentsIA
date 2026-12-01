@@ -1,6 +1,6 @@
 # T4 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 04, que és també la pràctica de la sessió. La teoria és a [04 - Function calling i models locals](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 04, que és també la pràctica de la sessió. La teoria és a [04 - Function calling i models locals](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** construir, pas a pas, una eina de línia de comandes que respon preguntes sobre les dades del projecte amb *function calling*, i fer-la funcionar també amb un model local.
 
@@ -19,7 +19,7 @@ Aquesta tasca es fa amb l'agent **`build`**, directament, sense `/next-task`: l'
 | `data/lliuraments.json`, amb `practices`, `students` i `deliveries` | T1 |
 | El `.gitignore` amb la regla `*.env` | T1 |
 | La teva clau del servidor IETI | Sessió 01 |
-| Ollama instal·lat i el model local d'aquesta edició descarregat (el nom és al [README](../teoria/README.md), apartat «Models d'aquesta edició») | Abans de classe (secció 9) |
+| Ollama instal·lat i el model local d'aquesta edició descarregat (el nom és al [README](../teoria/README.md), apartat «Models d'aquesta edició») | Abans de classe (veure [No cal un servidor remot](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md#9-no-cal-un-servidor-remot)) |
 
 ## Pas 1 · El projecte
 
@@ -59,7 +59,7 @@ Ha de mostrar `Lliuraments CLI`. Comprova també que `git check-ignore -v cli/se
 
 ## Pas 2 · Les funcions locals
 
-Són les accions que el model podrà demanar (secció 5). Encara no hi ha cap model.
+Són les accions que el model podrà demanar (veure [Com es descriu una funció al model](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md#5-com-es-descriu-una-funció-al-model)). Encara no hi ha cap model.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -79,7 +79,7 @@ Escriu en anglès el codi, els noms de funcions, variables i fitxers, els coment
 
 ## Pas 3 · Les definicions de les eines
 
-El model no veu el codi: només llegeix aquesta descripció (secció 5).
+El model no veu el codi: només llegeix aquesta descripció (veure [Com es descriu una funció al model](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md#5-com-es-descriu-una-funció-al-model)).
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -195,7 +195,7 @@ Als logs, la primera pregunta fa dues voltes (`get_student_by_name` i després u
 
 ## Pas 9 · El mateix, amb un model local
 
-No cal canviar cap línia de codi: el format de la petició és el mateix (secció 9). Edita `cli/settings.env`: comenta les línies del proxy i activa les d'Ollama, sense clau.
+No cal canviar cap línia de codi: el format de la petició és el mateix (veure [No cal un servidor remot](../teoria/04%20-%20Function%20calling%20i%20models%20locals.md#9-no-cal-un-servidor-remot)). Edita `cli/settings.env`: comenta les línies del proxy i activa les d'Ollama, sense clau.
 
 ```ini
 # Proxy del curs

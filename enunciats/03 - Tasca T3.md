@@ -1,6 +1,6 @@
 # T3 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 03, que és també la pràctica de la sessió. La teoria és a [03 - ATD i treball autònom](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 03, que és també la pràctica de la sessió. La teoria és a [03 - ATD i treball autònom](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** acabar l'aplicació que a la T2 va quedar a mitges, primer amb una tasca en Markdown feta amb una comanda i després amb un **bucle agèntic** que fa la resta tot sol mentre tu el supervises.
 
@@ -18,7 +18,7 @@
 | `docs/tasks.json` amb la T01 `done` i la T02 i la T03 `pending` | T2 |
 | `PLAN.md` a l'arrel | T1 |
 
-Fins ara les tasques eren a `docs/tasks.json` i les feia `/next-task`, una cada vegada que tu ho demanaves. Aquí passen a un segon format, en Markdown, on cada tasca té el seu fitxer amb context i límits (secció 8), i una comanda nova les pot fer en bucle. `/next-task` no es toca: els dos formats conviuen.
+Fins ara les tasques eren a `docs/tasks.json` i les feia `/next-task`, una cada vegada que tu ho demanaves. Aquí passen a un segon format, en Markdown, on cada tasca té el seu fitxer amb context i límits (veure [Tasques en Markdown: `PLAN.md` + `tasks/T*.md`](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#8-tasques-en-markdown-planmd--taskstmd)), i una comanda nova les pot fer en bucle. `/next-task` no es toca: els dos formats conviuen.
 
 ## Pas 1 · Les tasques pendents, en Markdown
 
@@ -45,7 +45,7 @@ Escriu les tasques en anglès. No implementis res.
 
 ## Pas 2 · La comanda `/next-md-task`
 
-És l'equivalent de `/next-task`, però sobre `PLAN.md` (secció 11). La fan els mateixos tres agents de la T2.
+És l'equivalent de `/next-task`, però sobre `PLAN.md` (veure [Peces d'un bucle](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#11-peces-dun-bucle)). La fan els mateixos tres agents de la T2.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -105,7 +105,7 @@ No toquis .agents/commands/next-task.md.
 
 ## Pas 4 · Les tasques que falten, a partir del pla
 
-Ara descompon el que falta en tasques atòmiques (seccions 1–5). Al teu `PLAN.md` hi ha sis funcionalitats i només tres tenen tasca: les altres tres encara s'han d'escriure. Cada una ha de ser petita, amb una sola responsabilitat i amb criteris que es puguin comprovar.
+Ara descompon el que falta en tasques atòmiques (veure de [Per què](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#1-per-què) a [Tasques atòmiques](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#5-tasques-atòmiques)). Al teu `PLAN.md` hi ha sis funcionalitats i només tres tenen tasca: les altres tres encara s'han d'escriure. Cada una ha de ser petita, amb una sola responsabilitat i amb criteris que es puguin comprovar.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -125,7 +125,7 @@ Afegeix-les a la secció "## Tasks" de PLAN.md amb els números de prioritat seg
 
 ## Pas 5 · El bucle `/run-tasks`
 
-Un bucle repeteix la comanda d'una tasca fins que no en queden, una falla o s'arriba al límit (seccions 9–11).
+Un bucle repeteix la comanda d'una tasca fins que no en queden, una falla o s'arriba al límit (veure de [Què és un bucle](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#9-què-és-un-bucle) a [Peces d'un bucle](../teoria/03%20-%20ATD%20i%20treball%20aut%C3%B2nom.md#11-peces-dun-bucle)).
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 

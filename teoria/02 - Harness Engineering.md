@@ -7,10 +7,10 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · les peces de l'arnès (§1–9) | 45 min |
-| Explicació · l'arnès d'exemple en marxa, guiat (§10) | 15 min |
-| Activitat · T2, primer bloc: muntar l'arnès a `lliuraments`, passos 1–7 (§11) | 80 min |
-| Activitat · T2, segon bloc: tasques i un `/next-task`, passos 8–10 (§11) | 35 min |
+| Explicació · les peces de l'arnès (veure de [Què és l'arnès](#1-què-és-larnès) a [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)) | 45 min |
+| Explicació · l'arnès d'exemple en marxa, guiat (veure [L'arnès d'exemple en marxa](#10-larnès-dexemple-en-marxa)) | 15 min |
+| Activitat · T2, primer bloc: muntar l'arnès a `lliuraments`, passos 1–7 (veure [Tasca T2: arnès SDD a «Lliuraments»](#11-tasca-t2-arnès-sdd-a-lliuraments)) | 80 min |
+| Activitat · T2, segon bloc: tasques i un `/next-task`, passos 8–10 (veure [Tasca T2: arnès SDD a «Lliuraments»](#11-tasca-t2-arnès-sdd-a-lliuraments)) | 35 min |
 | **Total a classe** | **2 h 55 min** (1 h d'explicació i 1 h 55 min d'activitat) |
 | Fora de classe | Res. Opcional: la T02 i la T03 |
 
@@ -52,9 +52,9 @@ L'objectiu no és escriure molt, sinó escriure **el mínim necessari i ben orga
 
 ```text
 AGENTS.md              instruccions generals del projecte
-CLAUDE.md → AGENTS.md  enllaç simbòlic: Claude Code llegeix CLAUDE.md (secció 9)
+CLAUDE.md → AGENTS.md  enllaç simbòlic: Claude Code llegeix CLAUDE.md
 opencode.json          configuració d'OpenCode (models, MCPs)
-.opencode → .agents    enllaç simbòlic (secció 9)
+.opencode → .agents    enllaç simbòlic
 .agents/
 ├── agents/            agents i subagents especialitzats
 ├── skills/            habilitats reutilitzables
@@ -63,9 +63,9 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 └── mcp/               servidors estàndard, MCP (sessió 05)
 ```
 
-OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A la secció 9 veurem com es crea l'enllaç i què es pot compartir entre programes.
+OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents) veurem com es crea l'enllaç i què es pot compartir entre programes.
 
-Els dos enllaços es creen un sol cop, des de l'arrel del projecte (els detalls i les ordres de Windows són a la secció 9):
+Els dos enllaços es creen un sol cop, des de l'arrel del projecte (els detalls i les ordres de Windows són a l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)):
 
 ```bash
 ln -s .agents .opencode      # OpenCode busca agents i commands a .opencode/
@@ -95,8 +95,8 @@ Per què serveix:
 - **Sempre és al context.** Tots els agents el llegeixen a cada conversa.
 - **Hi va el que el model no pot deduir** llegint el codi: les ordres, les normes i els límits del projecte.
 - **Evita que improvisi:** el mateix estil i les mateixes proves cada vegada.
-- **Ha de ser curt i concret,** perquè cada línia gasta context a totes les converses. El que és llarg i només cal de tant en tant va a una skill (secció 5).
-- **És el format comú.** Claude Code llegeix `CLAUDE.md`, i per això en fem un enllaç a `AGENTS.md` (secció 9).
+- **Ha de ser curt i concret,** perquè cada línia gasta context a totes les converses. El que és llarg i només cal de tant en tant va a una skill (veure [Skills](#5-skills-agentsskills)).
+- **És el format comú.** Claude Code llegeix `CLAUDE.md`, i per això en fem un enllaç a `AGENTS.md` (veure [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)).
 
 Exemples de normes útils:
 
@@ -232,7 +232,7 @@ Tots acaben amb un **format de resposta fix** (`status: …` i una línia per tr
 | `lesson-reviewer` | Revisa que les lliçons siguin assequibles |
 | `lesson-selector` | Escull una lliçó a partir d'un prompt |
 
-Cada lliçó té tres arxius: la teoria de la lliçó, `exercises` (activitats pràctiques) i `assessment` (criteris per valorar si s'han assolit els resultats d'aprenentatge). Com la resta d'arnesos del curs, els agents són a `.agents/agents/` i `.opencode` és un enllaç a `.agents`. Si en copiar la carpeta l'enllaç no es conserva (passa a Windows sense el mode de desenvolupador), torna'l a crear com a la secció 9. Per fer-ho servir: copia la carpeta `assets/projecteTeach/` fora del repositori de teoria, obre-hi OpenCode (`cd projecteTeach` i `opencode`), escull `guided-teacher` amb MAJ + TAB i demana «Anem a estudiar css-flexbox». Amb `"default_agent": "guided-teacher"` a `opencode.json` ja s'inicia amb aquest agent.
+Cada lliçó té tres arxius: la teoria de la lliçó, `exercises` (activitats pràctiques) i `assessment` (criteris per valorar si s'han assolit els resultats d'aprenentatge). Com la resta d'arnesos del curs, els agents són a `.agents/agents/` i `.opencode` és un enllaç a `.agents`. Si en copiar la carpeta l'enllaç no es conserva (passa a Windows sense el mode de desenvolupador), torna'l a crear com a l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents). Per fer-ho servir: copia la carpeta `assets/projecteTeach/` fora del repositori de teoria, obre-hi OpenCode (`cd projecteTeach` i `opencode`), escull `guided-teacher` amb MAJ + TAB i demana «Anem a estudiar css-flexbox». Amb `"default_agent": "guided-teacher"` a `opencode.json` ja s'inicia amb aquest agent.
 
 **Altres idees d'agents de desenvolupament**
 
@@ -361,7 +361,7 @@ Amb `` !`git diff HEAD` `` el revisor rep el diff ja fet, i per això pot trebal
 /commit
 ```
 
-**Des del terminal.** `opencode run` (sessió 01, apartat 16) no executa comandes `/nom`: envia el text tal com l'escrius, sense expandir-lo (comprovat amb OpenCode 2.2.7). Per fer servir una comanda en un script, adjunta-li l'arxiu:
+**Des del terminal.** `opencode run` (veure [OpenCode des de la línia de comandes](01%20-%20Agents%20IA%20i%20OpenCode.md#16-opencode-des-de-la-línia-de-comandes)) no executa comandes `/nom`: envia el text tal com l'escrius, sense expandir-lo (comprovat amb OpenCode 2.2.7). Per fer servir una comanda en un script, adjunta-li l'arxiu:
 
 ```bash
 opencode run --file .agents/commands/review.md "Segueix les instruccions de l'arxiu adjunt"
@@ -385,7 +385,7 @@ Les comandes **no són compatibles entre programes**: cada un les defineix a la 
 - **Codex** tenia comandes personals a `~/.codex/prompts/`, cridades amb `/prompts:nom`, però estan obsoletes: ara el procediment s'escriu com a skill i es crida pel nom.
 - **Claude Code** ha unit les comandes amb les skills: els fitxers de `.claude/commands/` continuen funcionant, però es comporten com una skill que també es pot cridar amb `/nom`.
 
-A la pràctica, una comanda del curs (`/review`, `/implement`) no es pot copiar tal qual a un altre programa: cal tornar-la a escriure. Les skills sí que es comparteixen (secció 9).
+A la pràctica, una comanda del curs (`/review`, `/implement`) no es pot copiar tal qual a un altre programa: cal tornar-la a escriure. Les skills sí que es comparteixen (veure [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)).
 
 ### La comanda `/review`
 
@@ -416,7 +416,7 @@ Altres idees: `/review-current-task`, `/check-harness`, `/generate-tasks`, `/ver
 /implement Afegeix un mode fosc a clock.html
 ```
 
-S'executa amb el `coordinator` (agent primari), que planifica i delega: l'`implementer` fa el canvi carregant la skill `static-web`, i el `code_reviewer` el revisa amb `code-review`. Si el revisor troba problemes, el `coordinator` els torna a l'`implementer`. La veurem en marxa a la secció 10.
+S'executa amb el `coordinator` (agent primari), que planifica i delega: l'`implementer` fa el canvi carregant la skill `static-web`, i el `code_reviewer` el revisa amb `code-review`. Si el revisor troba problemes, el `coordinator` els torna a l'`implementer`. La veurem en marxa a l'apartat [L'arnès d'exemple en marxa](#10-larnès-dexemple-en-marxa).
 
 ## 7. Eines i MCP
 
@@ -490,7 +490,7 @@ projecte/
 
 ### Crear l'enllaç
 
-Executa-ho des de l'arrel del projecte. Si un projecte ja té un `.opencode/` real (per exemple, un projecte anterior al curs), primer canvia-li el nom a `.agents`; si no, crea `.agents` buida. A l'exemple de la secció 10, el pas 2 ja crea l'enllaç.
+Executa-ho des de l'arrel del projecte. Si un projecte ja té un `.opencode/` real (per exemple, un projecte anterior al curs), primer canvia-li el nom a `.agents`; si no, crea `.agents` buida. A l'exemple de l'apartat [L'arnès d'exemple en marxa](#10-larnès-dexemple-en-marxa), el pas 2 ja crea l'enllaç.
 
 **Linux / macOS**
 
@@ -541,8 +541,8 @@ En detall:
 - **Els commands** tenen el mateix problema: `agent`, `subagent` o els arguments (`$ARGUMENTS`) no s'interpreten igual a tots els programes.
 - **Els enllaços simbòlics no estan documentats a OpenCode.** Avui funcionen perquè el sistema operatiu els resol, però no hi ha cap garantia. Si un agent o una skill no apareix, comprova primer l'enllaç (`ls -l` o `Get-Item`).
 - **Cada skill es troba dues vegades.** OpenCode busca skills a `.opencode/skills/` i també a `.agents/skills/`, i amb l'enllaç són la mateixa carpeta. Són el mateix arxiu, de manera que el contingut no pot ser diferent, però no està documentat si OpenCode les compta un cop o dues. Si veus una skill repetida o un avís de nom duplicat, és per això.
-- **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (secció 7), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 05 també viu aquí (`.agents/mcp/task-contract/`).
-- **Els altres programes veuen agents amb format d'OpenCode.** Vegeu el primer punt: és el preu de tenir una sola carpeta.
+- **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (veure [Eines i MCP](#7-eines-i-mcp)), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 05 també viu aquí (`.agents/mcp/task-contract/`).
+- **Els altres programes veuen agents amb format d'OpenCode.** Veure el primer punt: és el preu de tenir una sola carpeta.
 - **OpenCode no llegeix `CLAUDE.md`.** OpenCode 1 el feia servir si no hi havia `AGENTS.md`; OpenCode 2 només llegeix `AGENTS.md`. Per això l'arxiu real és `AGENTS.md` i `CLAUDE.md` n'és l'enllaç, i no al revés. Posa les instruccions comunes a `AGENTS.md` i no esperis que es combinin amb les d'un altre arxiu.
 
 ---
@@ -556,13 +556,13 @@ Fins ara hem vist les peces per separat. Ara les fem treballar juntes en un proj
 > | Repositori | Què hi va |
 > |---|---|
 > | `ia-02-harness-sdd` (nou) | Només l'exemple d'aquesta secció |
-> | `lliuraments` (el de la T1) | La tasca T2 (secció 11): l'arnès del projecte del curs |
+> | `lliuraments` (el de la T1) | La tasca T2 (veure [Tasca T2: arnès SDD a «Lliuraments»](#11-tasca-t2-arnès-sdd-a-lliuraments)): l'arnès del projecte del curs |
 >
 > Obre sempre OpenCode dins de la carpeta del repositori on vols treballar.
 
 ### Pas 1 · Repositori nou i buit
 
-Crea a GitHub un repositori nou i buit `ia-02-harness-sdd`, clona'l i obre OpenCode **dins de la carpeta del repositori** (`cd ia-02-harness-sdd` i `opencode`), com a la sessió 01 (apartat 17). L'exemple s'executa en aquesta carpeta. Demana a l'agent el `.gitignore` amb el mateix prompt de la sessió 01.
+Crea a GitHub un repositori nou i buit `ia-02-harness-sdd`, clona'l i obre OpenCode **dins de la carpeta del repositori** (`cd ia-02-harness-sdd` i `opencode`), com a la sessió 01 (veure [Git sense comandes](01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). L'exemple s'executa en aquesta carpeta. Demana a l'agent el `.gitignore` amb el mateix prompt de la sessió 01.
 
 Perquè hi hagi alguna cosa per auditar, copia-hi el rellotge de mostra [`assets/clock-audit.html`](assets/clock-audit.html) del repositori del curs, amb el nom `webs/clock.html`. És un rellotge senzill amb uns quants errors posats expressament:
 
@@ -575,7 +575,7 @@ A PowerShell: `mkdir webs` i `Copy-Item <repositori-del-curs>\teoria\assets\cloc
 
 ### Pas 2 · Copia l'arnès d'exemple
 
-L'arnès d'exemple és la carpeta [`teoria/.agents`](.agents/) del repositori del curs (la que hi ha al costat d'aquests apunts, no cap altra). Copia-la a l'arrel del teu repositori i crea l'enllaç (secció 9):
+L'arnès d'exemple és la carpeta [`teoria/.agents`](.agents/) del repositori del curs (la que hi ha al costat d'aquests apunts, no cap altra). Copia-la a l'arrel del teu repositori i crea l'enllaç (veure [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)):
 
 ```bash
 cp -R <repositori-del-curs>/teoria/.agents .
@@ -611,7 +611,7 @@ Request: $ARGUMENTS
 - Write the report in Catalan.
 ```
 
-Fixa't en les tres peces de la comanda (secció 6):
+Fixa't en les tres peces de la comanda (veure [Commands](#6-commands-agentscommands)):
 
 | Peça | Què fa |
 |---|---|
@@ -680,7 +680,7 @@ flowchart LR
 | **Skills** | Dins de la sessió filla, una crida `skill` amb `static-web` o `code-review` |
 | **Permisos** | Si l'`implementer` vol executar una ordre que no és a la llista, OpenCode te'n demana permís. El `coordinator` no pot editar: si ho intenta, no pot |
 | **Bucle de revisió** | Si el revisor respon `CHANGES_REQUIRED`, el `coordinator` torna les línies de problema a l'`implementer` (com a màxim dues vegades) |
-| **Context net** | A la sessió principal només arriben les respostes curtes amb format fix (`status: …`), no tot el que han llegit els subagents. Cada subagent ha treballat amb un context curt i just (secció 4) |
+| **Context net** | A la sessió principal només arriben les respostes curtes amb format fix (`status: …`), no tot el que han llegit els subagents. Cada subagent ha treballat amb un context curt i just (veure [Agents](#4-agents-agentsagents)) |
 
 Obre `webs/clock.html` al navegador i comprova que el rellotge continua funcionant. Torna a executar `/audit` amb el mateix enfocament: la troballa ha desaparegut? Quants tokens ha gastat la correcció (ho mostra la informació de la sessió)?
 

@@ -7,8 +7,8 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · part A: function calling (§1–8) | 30 min |
-| Explicació · part B: models locals (§9) | 10 min |
+| Explicació · part A: function calling (veure de [Tool calling i function calling](#1-tool-calling-i-function-calling) a [Seguretat: valida i limita](#8-seguretat-valida-i-limita)) | 30 min |
+| Explicació · part B: models locals (veure [No cal un servidor remot](#9-no-cal-un-servidor-remot)) | 10 min |
 | Guiat · demostració del docent: una eina CMD ja feta, pregunta a pregunta, llegint els logs | 15 min |
 | Activitat · tasca T4, cada alumne pel seu compte: l'eina `cli/` de `lliuraments`, amb el proxy i amb Ollama | 1 h 25 min |
 | **Total a classe** | **2 h 20 min** (40 min d'explicació, 15 min de demostració i 1 h 25 min d'activitat) |
@@ -115,7 +115,7 @@ Cada volta del bucle és un viatge d'anada i tornada:
 | **Petició** | programa → model | El `body`: `model`, `messages`, `tools`, `tool_choice`… |
 | **Resposta** | model → programa | Un sol missatge `assistant`: text **o** `tool_calls` |
 
-La resposta del servidor arriba dins de `choices[0].message`. A la primera crida de l'exemple de la Júlia (§3), el model no respon amb text: demana una funció.
+La resposta del servidor arriba dins de `choices[0].message`. A la primera crida de l'exemple de la Júlia (veure [El bucle de function calling](#3-el-bucle-de-function-calling)), el model no respon amb text: demana una funció.
 
 ```js
 // RESPOSTA de la 1a crida (model → programa)
@@ -148,7 +148,7 @@ const messages = [
 
 El model no recorda res entre crides. Per això el programa li torna a enviar la seva pròpia resposta anterior (`assistant`) al costat del resultat (`tool`).
 
-`TOOL_DEFINITIONS` és sempre el mateix a cada crida. Té una entrada per funció, amb el format del §5. El model només veu aquestes descripcions, mai el codi de les funcions:
+`TOOL_DEFINITIONS` és sempre el mateix a cada crida. Té una entrada per funció, amb el format de l'apartat [Com es descriu una funció al model](#5-com-es-descriu-una-funció-al-model). El model només veu aquestes descripcions, mai el codi de les funcions:
 
 ```js
 const TOOL_DEFINITIONS = [
@@ -276,7 +276,7 @@ L'error torna al model com a missatge `tool`: pot corregir la crida o explicar-h
 
 > **Demostració.** Aquesta eina la porta feta el docent, en un repositori seu de proves, i n'ensenya el funcionament: fa les preguntes del final i llegeix els logs amb el grup. Els vuit passos amb què s'ha construït es deixen aquí com a referència. A la T4 cada alumne en construeix una d'igual, pas a pas, sobre les dades del seu projecte: els prompts són a l'[enunciat de la T4](../enunciats/04%20-%20Tasca%20T4.md).
 
-Crea a GitHub un repositori nou i buit `ia-04-function-calling`, clona'l i obre-hi OpenCode, com a la sessió 01 (apartat 17). Demana a l'agent el `.gitignore` amb el prompt del pas 0 del [fitxer de prompts](assets/prompts-04-function-calling.md) (el mateix de la sessió 01): ignora `*.env` i `node_modules/`.
+Crea a GitHub un repositori nou i buit `ia-04-function-calling`, clona'l i obre-hi OpenCode, com a la sessió 01 (veure [Git sense comandes](01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Demana a l'agent el `.gitignore` amb el prompt del pas 0 del [fitxer de prompts](assets/prompts-04-function-calling.md) (el mateix de la sessió 01): ignora `*.env` i `node_modules/`.
 
 ```bash
 git clone https://github.com/<usuari>/ia-04-function-calling.git

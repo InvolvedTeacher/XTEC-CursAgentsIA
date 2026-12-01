@@ -1,6 +1,6 @@
 # T2 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 02, que és també la pràctica de la sessió. La teoria és a [02 - Harness Engineering](../teoria/02%20-%20Harness%20Engineering.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 02, que és també la pràctica de la sessió. La teoria és a [02 - Harness Engineering](../teoria/02%20-%20Harness%20Engineering.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** muntar de zero l'arnès SDD del projecte, peça a peça, i fer-li implementar i validar la primera funcionalitat.
 
@@ -92,9 +92,9 @@ No creïs cap altre fitxer.
 
 ## Pas 3 · Agents
 
-Tres rols (secció 4): un agent primari que coordina i dos subagents, cadascun amb els permisos justos.
+Tres rols (veure [Agents](../teoria/02%20-%20Harness%20Engineering.md#4-agents-agentsagents)): un agent primari que coordina i dos subagents, cadascun amb els permisos justos.
 
-La **capçalera** de cada agent es dona escrita, perquè els permisos són la part que no pot fallar: guanya l'última regla que coincideix, i per això primer es denega tot i després es permet només el que cal (secció 4). El **cos**, que són les instruccions del rol, l'escriu l'agent a partir de la teva descripció. Fixa't que la capçalera ja preveu el que vindrà als passos 5 i 6: les skills i `npm test`.
+La **capçalera** de cada agent es dona escrita, perquè els permisos són la part que no pot fallar: guanya l'última regla que coincideix, i per això primer es denega tot i després es permet només el que cal (veure [Agents](../teoria/02%20-%20Harness%20Engineering.md#4-agents-agentsagents)). El **cos**, que són les instruccions del rol, l'escriu l'agent a partir de la teva descripció. Fixa't que la capçalera ja preveu el que vindrà als passos 5 i 6: les skills i `npm test`.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -196,7 +196,7 @@ Encara no implementis la web. Crea només els tres agents.
 
 ## Pas 4 · La comanda `/next-task`
 
-Una comanda és un prompt desat (secció 6). Aquesta posa en marxa l'equip per fer **una** tasca.
+Una comanda és un prompt desat (veure [Commands](../teoria/02%20-%20Harness%20Engineering.md#6-commands-agentscommands)). Aquesta posa en marxa l'equip per fer **una** tasca.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -218,7 +218,7 @@ Ara no implementis cap tasca del projecte.
 
 ## Pas 5 · Skills
 
-Les skills donen experiència en un camp (secció 5): una per revisar i una per dissenyar. Aquí és on es decideix si el resultat semblarà un prototip o un producte acabat: l'agent no endevina el nivell de qualitat que vols, l'has d'escriure. Per això la skill de disseny no diu «fes-ho bonic», sinó regles concretes que el reviewer pot comprovar.
+Les skills donen experiència en un camp (veure [Skills](../teoria/02%20-%20Harness%20Engineering.md#5-skills-agentsskills)): una per revisar i una per dissenyar. Aquí és on es decideix si el resultat semblarà un prototip o un producte acabat: l'agent no endevina el nivell de qualitat que vols, l'has d'escriure. Per això la skill de disseny no diu «fes-ho bonic», sinó regles concretes que el reviewer pot comprovar.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
@@ -271,7 +271,7 @@ Ara no implementis cap funcionalitat de l'app.
 
 ## Pas 7 · `AGENTS.md`
 
-`AGENTS.md` és sempre al context de tots els agents (secció 3). Documenta l'arnès que acabes de muntar.
+`AGENTS.md` és sempre al context de tots els agents (veure [`AGENTS.md`](../teoria/02%20-%20Harness%20Engineering.md#3-agentsmd)). Documenta l'arnès que acabes de muntar.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 

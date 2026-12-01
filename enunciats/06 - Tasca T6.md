@@ -1,10 +1,10 @@
 # T6 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 06. La teoria i la pràctica són a [06 - Serveis de Google per a agents](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 06. La teoria i la pràctica són a [06 - Serveis de Google per a agents](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** que l'agent publiqui el resum per alumne en un full de càlcul.
 
-La T6 **és el resultat de la pràctica** de Google Sheets (seccions 1 i 2): com que l'has fet al repositori `lliuraments`, no hi ha feina a part.
+La T6 **és el resultat de la pràctica** de Google Sheets (veure [Compte de servei (Sheets i Drive)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-compte-de-servei-sheets-i-drive) i [MCP de Google Sheets](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#2-mcp-de-google-sheets)): com que l'has fet al repositori `lliuraments`, no hi ha feina a part.
 
 1. Comprova que el full «Lliuraments» té una fila per alumne i que els números són correctes.
 2. Comparteix el full amb el professor (només lectura).
@@ -16,11 +16,11 @@ La T6 **és el resultat de la pràctica** de Google Sheets (seccions 1 i 2): com
 
    Comprova que hi surt l'MCP de Google Sheets a la secció `# MCPs` i quin full fa servir el projecte.
 
-4. Demana a l'agent el commit, l'etiqueta `t6` i el push (sessió 01, apartat 17). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-service-account.json` que el `.gitignore` la ignora: la clau del compte de servei no es puja mai.
+4. Demana a l'agent el commit, l'etiqueta `t6` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-service-account.json` que el `.gitignore` la ignora: la clau del compte de servei no es puja mai.
 
 **Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb l'MCP de Google Sheets a `opencode.json` i la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
 
 **Ampliació (opcional):**
 
 - Crea un segon full, «Notes», i demana a l'agent dades d'exemple per a 5 alumnes amb les notes «Ex, Pr1, Pr2, Obs», els pesos a la fila 2 (40%, 20%, 20%, 20%) i una columna «Total» amb la mitjana ponderada calculada amb una **fórmula** del full.
-- Fes tu la part de Gmail (seccions 3–5).
+- Fes tu la part de Gmail (veure de [OAuth (Gmail)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-oauth-gmail) a [Una comanda per a Gmail](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#5-una-comanda-per-a-gmail)).

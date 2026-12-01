@@ -6,8 +6,8 @@ Prompts de [06 - Serveis de Google per a agents](../06%20-%20Serveis%20de%20Goog
 
 - Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori on treballes. Els blocs `bash` i `powershell` van al **terminal**.
 - Enganxa **un prompt cada vegada** i revisa el resultat abans del següent.
-- Abans de començar, fes els passos de la consola de Google de la lliçó (seccions 1 i 3): els prompts necessiten les credencials a `.secrets/`, la carpeta compartida i el full `Lliuraments`.
-- Requisits: Node.js 24.22 o superior (`node --version`) i `uv` (`uvx --version`). Vegeu la secció 0 de la lliçó.
+- Abans de començar, fes els passos de la consola de Google de la lliçó (veure [Compte de servei (Sheets i Drive)](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-compte-de-servei-sheets-i-drive) i [OAuth (Gmail)](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-oauth-gmail)): els prompts necessiten les credencials a `.secrets/`, la carpeta compartida i el full `Lliuraments`.
+- Requisits: Node.js 24.22 o superior (`node --version`) i `uv` (`uvx --version`). Veure [Requisits](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#0-requisits).
 
 ---
 
@@ -86,7 +86,7 @@ Fes servir l'MCP de Gmail per resumir els 10 correus més importants dels dos ú
 
 ### Pas 6 · Comanda `/gmail-important`
 
-Crea `.agents/commands/gmail-important.md` amb el contingut de la lliçó (secció 5), o demana-ho a l'agent:
+Crea `.agents/commands/gmail-important.md` amb el contingut de la lliçó (veure [Una comanda per a Gmail](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#5-una-comanda-per-a-gmail)), o demana-ho a l'agent:
 
 ```text
 Crea l'arxiu .agents/commands/gmail-important.md amb exactament aquest contingut:
@@ -106,7 +106,7 @@ Return only a numbered list with subject, sender and received date.
 Do not modify, archive, mark as read, delete or reply to any email.
 ```
 
-Si no hi ha l'enllaç `.opencode` → `.agents`, crea'l (sessió 02, secció 9). Reinicia OpenCode i executa `/gmail-important`.
+Si no hi ha l'enllaç `.opencode` → `.agents`, crea'l (veure [Compartir l'arnès amb altres programes](../02%20-%20Harness%20Engineering.md#9-compartir-larnès-amb-altres-programes-agents)). Reinicia OpenCode i executa `/gmail-important`.
 
 ---
 

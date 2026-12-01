@@ -12,8 +12,8 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · part A: ATD i format de tasques (§1–8) | 30 min |
-| Explicació · part B: bucles agèntics (§9–11) | 12 min |
+| Explicació · part A: ATD i format de tasques (veure de [Per què](#1-per-què) a [Tasques en Markdown: `PLAN.md` + `tasks/T*.md`](#8-tasques-en-markdown-planmd--taskstmd)) | 30 min |
+| Explicació · part B: bucles agèntics (veure de [Què és un bucle](#9-què-és-un-bucle) a [Peces d'un bucle](#11-peces-dun-bucle)) | 12 min |
 | Explicació · part C: tasques programades, i part D: continuar més tard | 13 min |
 | Guiat · demostració del docent: el Sudoku, de les tasques en Markdown al bucle `/run-tasks` | 20 min |
 | Activitat · tasca T3, cada alumne pel seu compte: una tasca en Markdown, `/next-md-task` i el bucle, a `lliuraments` | 1 h 40 min |

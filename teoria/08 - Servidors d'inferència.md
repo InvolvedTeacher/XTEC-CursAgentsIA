@@ -13,16 +13,16 @@ Aquesta sessió amplia la part de models locals de la sessió 04 (Ollama) i és 
 
 | Bloc | Temps |
 |---|---|
-| Explicació · conceptes: memòria, KV cache, context, quantització, quin servidor (§1–9) | 30 min |
-| Explicació · velocitat en equips petits i paràmetres dels models (§10–11) | 10 min |
-| Explicació · demostració: connectar OpenCode al servidor i proxy (§17–18) | 15 min |
-| Explicació · on són els flags de vLLM, llama.cpp, Docker i `compose` (§12–16) | 5 min |
+| Explicació · conceptes: memòria, KV cache, context, quantització, quin servidor (veure de [On som](#1-on-som) a [Quin servidor?](#9-quin-servidor)) | 30 min |
+| Explicació · velocitat en equips petits i paràmetres dels models (veure de [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits) a [Paràmetres dels models](#11-paràmetres-dels-models)) | 10 min |
+| Explicació · demostració: connectar OpenCode al servidor i proxy (veure de [Connectar OpenCode al servidor](#17-connectar-opencode-al-servidor) a [Arquitectura recomanada: proxy](#18-arquitectura-recomanada-proxy)) | 15 min |
+| Explicació · on són els flags de vLLM, llama.cpp, Docker i `compose` (veure de [vLLM](#12-vllm) a [Patrons dels `compose-*.yml`](#16-patrons-dels-compose-yml)) | 5 min |
 | Activitat · tasca T8, passos 1–4 | 1 h 30 min |
 | Activitat · presentació del projecte final | 20 min |
 | **Total a classe** | **2 h 50 min** (1 h d'explicació i 1 h 50 min d'activitat) |
 | Fora de classe | Redactar el projecte final (PDF). Opcional: passos 5 i 6 de la T8 |
 
-> A classe, la part 2 es fa com a demostració del professor sobre el servidor del curs. De la secció 10 s'expliquen el perquè i les tres tècniques; el detall de TensorFold i Strata és lectura. Les taules de paràmetres de les seccions 12–16 són material de consulta: no cal memoritzar-les. Els flags corresponen a vLLM 0.32 i llama.cpp b12321 (novembre de 2026); canvien sovint, comprova'ls amb `--help`.
+> A classe, la part 2 es fa com a demostració del professor sobre el servidor del curs. De l'apartat [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits) s'expliquen el perquè i les tres tècniques; el detall de TensorFold i Strata és lectura. Les taules de paràmetres dels apartats [vLLM](#12-vllm) a [Patrons dels `compose-*.yml`](#16-patrons-dels-compose-yml) són material de consulta: no cal memoritzar-les. Els flags corresponen a vLLM 0.32 i llama.cpp b12321 (novembre de 2026); canvien sovint, comprova'ls amb `--help`.
 
 ---
 
@@ -46,7 +46,7 @@ Un **servidor d'inferència** ha de respondre peticions a un model, **diverses a
 | Clàssica | La GPU té la seva **VRAM**; la CPU té la RAM del sistema | PCs i servidors amb gràfica NVIDIA |
 | Unificada | CPU i GPU (i NPU, si n'hi ha) accedeixen a la mateixa RAM (no hi ha VRAM separada) | Apple Silicon, NVIDIA DGX Spark, AMD Strix Halo |
 
-La velocitat d'accés a la memòria (**ample de banda**, GB/s) limita la velocitat del sistema. La memòria unificada sol ser més gran (models més grans) però més lenta (respostes més lentes). La secció 10 en treu les conseqüències.
+La velocitat d'accés a la memòria (**ample de banda**, GB/s) limita la velocitat del sistema. La memòria unificada sol ser més gran (models més grans) però més lenta (respostes més lentes). L'apartat [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits) en treu les conseqüències.
 
 ## 3. Què ha de cabre a la VRAM
 
@@ -126,7 +126,7 @@ Conceptes bàsics:
 | FP8 | Mitjana (1 byte) | Bona | vLLM en servidors mitjans |
 | Q8 | Mitjana (~1 byte) | Molt bona | llama.cpp |
 | Q4 | Baixa (~0,5 bytes) | Acceptable | Màquines locals |
-| Q2–Q3 | Molt baixa | Dolenta en models petits; acceptable en MoE molt grans | Maquinari molt limitat (Strata, secció 10) |
+| Q2–Q3 | Molt baixa | Dolenta en models petits; acceptable en MoE molt grans | Maquinari molt limitat (Strata, veure [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits)) |
 
 ### Mètodes de quantització
 
@@ -205,7 +205,7 @@ Conseqüències: un MoE amb pocs paràmetres actius és molt més ràpid que un 
 
 | Tècnica | Idea | La fan servir |
 |---|---|---|
-| **Descodificació especulativa** | Un model petit (*drafter*) o els caps MTP del mateix model (secció 11) proposen diversos tokens; el model gran els **verifica tots en una sola passada**. Si n'encerta 3 de 4, una lectura dels pesos dona 3 tokens. El resultat és el mateix que sense especulació: només canvia la velocitat | vLLM (`--speculative-config`), llama.cpp, TensorFold, Strata |
+| **Descodificació especulativa** | Un model petit (*drafter*) o els caps MTP del mateix model (veure [Paràmetres dels models](#11-paràmetres-dels-models)) proposen diversos tokens; el model gran els **verifica tots en una sola passada**. Si n'encerta 3 de 4, una lectura dels pesos dona 3 tokens. El resultat és el mateix que sense especulació: només canvia la velocitat | vLLM (`--speculative-config`), llama.cpp, TensorFold, Strata |
 | **MoE repartit entre memòries** | L'atenció i els experts que més es fan servir van a la VRAM; la resta, a la RAM, calculats per la CPU. Un model de 100B+ funciona amb una gràfica de 12 GB | llama.cpp (`--n-cpu-moe`), Strata |
 | **Cache de prefix** | Guarda la KV cache del principi del prompt (sistema + `AGENTS.md` + fitxers) i la reaprofita a la petició següent. En un agent, el *prefill* passa de segons a gairebé res | vLLM (per defecte), llama.cpp, TensorFold, Strata (també a disc) |
 
@@ -255,7 +255,7 @@ strata connect opencode                                   # mostra la configurac
 strata bench run                                          # mesura la velocitat
 ```
 
-Altres opcions: `--context 32k|64k|128k`, `--parallel N` (per defecte, una conversa alhora) i `--access local|lan|tailscale|cloudflare`. Si l'obres a la xarxa, posa-hi una clau (`--api-key-env`) i, per a més d'una persona, un proxy (secció 18).
+Altres opcions: `--context 32k|64k|128k`, `--parallel N` (per defecte, una conversa alhora) i `--access local|lan|tailscale|cloudflare`. Si l'obres a la xarxa, posa-hi una clau (`--api-key-env`) i, per a més d'una persona, un proxy (veure [Arquitectura recomanada: proxy](#18-arquitectura-recomanada-proxy)).
 
 Xifres **publicades pel mateix projecte** (RTX 5070 de 12 GB, 64 GB de DDR5, Qwen3.8 Flash Next Q2_0): 87 tok/s amb 1k de context, 82 amb 32k i 74 amb 128k; *prefill* de 1.300–2.100 tok/s. Amb la quantització IQ3_S, més qualitat, ~52 tok/s.
 
@@ -280,7 +280,7 @@ A més del servidor, cal configurar el model. **No tots els models tenen totes l
 | thinking / reasoning | Activa o desactiva el raonament |
 | tools | Format de sortida de les crides a eines |
 | multimodal | Processament d'imatges i àudio |
-| MTP | *Multi-Token Prediction*: el model porta uns caps extra que proposen diversos tokens; el servidor els verifica (descodificació especulativa, secció 10). Només accelera si el servidor l'activa |
+| MTP | *Multi-Token Prediction*: el model porta uns caps extra que proposen diversos tokens; el servidor els verifica (descodificació especulativa, veure [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits)). Només accelera si el servidor l'activa |
 | instruct | Model entrenat per seguir instruccions en format conversa (no garanteix *tool calling*) |
 | chat template | Format de conversa del model; ha de ser compatible entre el servidor i el model |
 
@@ -309,7 +309,7 @@ API compatible amb OpenAI, funciona molt bé amb Docker Compose.
 | `--tool-call-parser` | Com s'interpreten les crides a eines del model (format OpenAI) |
 | `--reasoning-parser` | Com se separa el raonament de la resposta (depèn del model) |
 | `--limit-mm-per-prompt` | Límits multimodals, p. ex. `'{"image":4,"video":0}'` |
-| `--speculative-config` | Descodificació especulativa (secció 10), p. ex. amb els caps MTP del model: `'{"method":"mtp","num_speculative_tokens":3}'` |
+| `--speculative-config` | Descodificació especulativa (veure [Velocitat d'inferència en equips petits](#10-velocitat-dinferència-en-equips-petits)), p. ex. amb els caps MTP del model: `'{"method":"mtp","num_speculative_tokens":3}'` |
 
 La cache de prefix i el *chunked prefill* estan activats per defecte: ja no cal posar `--enable-prefix-caching` ni `--enable-chunked-prefill`.
 
@@ -429,7 +429,7 @@ Errors típics sense token: `401 Unauthorized`, `403 Forbidden`, `Repository not
 
 ### Exemple mínim
 
-Un `compose-qwen36.yml` per a vLLM. `tokens.env` conté una línia `HF_TOKEN=…`, i els flags de `command` són els de les seccions 12 i 17:
+Un `compose-qwen36.yml` per a vLLM. `tokens.env` conté una línia `HF_TOKEN=…`, i els flags de `command` són els dels apartats [vLLM](#12-vllm) i [Connectar OpenCode al servidor](#17-connectar-opencode-al-servidor):
 
 ```yaml
 services:

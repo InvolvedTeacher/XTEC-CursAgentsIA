@@ -11,10 +11,10 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · dades, RAG, fragments, embeddings, conservar els originals (§1–6) | 30 min |
-| Explicació · cadena de decisions de l'agent (§8) | 5 min |
+| Explicació · dades, RAG, fragments, embeddings, conservar els originals (veure de [Tipus de dades per a un agent](#1-tipus-de-dades-per-a-un-agent) a [Puc esborrar els documents originals després d'indexar?](#6-puc-esborrar-els-documents-originals-després-dindexar)) | 30 min |
+| Explicació · cadena de decisions de l'agent (veure [Cadena de decisions de l'agent](#8-cadena-de-decisions-de-lagent)) | 5 min |
 | Activitat · pràctica: RAG local (configurar, indexar, consultar, `AGENTS.md`) | 50 min |
-| Activitat · com saber si el RAG funciona bé (§7) | 10 min |
+| Activitat · com saber si el RAG funciona bé (veure [Com saber si el RAG funciona bé](#7-com-saber-si-el-rag-funciona-bé)) | 10 min |
 | Activitat · tasca T7 | 10 min |
 | **Total a classe** | **1 h 45 min** (35 min d'explicació i 1 h 10 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T7 |
@@ -86,7 +86,7 @@ V1 i V2 són propers; V3 queda lluny.
 
 `mcp-local-rag` fa servir per defecte el model d'embeddings `Xenova/all-MiniLM-L6-v2`, de 384 dimensions. Es descarrega el primer cop (uns 90 MB) a `CACHE_DIR`. La cerca és **híbrida**: combina la proximitat dels vectors amb la coincidència de paraules clau.
 
-> **Documents en català.** `all-MiniLM-L6-v2` està entrenat sobretot amb anglès. Amb documents en català funciona gràcies a la part de paraules clau, però un model multilingüe pot trobar millor els fragments quan la pregunta fa servir paraules diferents de les del document. Es canvia amb la variable `MODEL_NAME` (per exemple, `Xenova/paraphrase-multilingual-MiniLM-L12-v2`). Si ho proves, fes-ho amb un `DB_PATH` nou i compara les respostes amb les preguntes de la secció 7.
+> **Documents en català.** `all-MiniLM-L6-v2` està entrenat sobretot amb anglès. Amb documents en català funciona gràcies a la part de paraules clau, però un model multilingüe pot trobar millor els fragments quan la pregunta fa servir paraules diferents de les del document. Es canvia amb la variable `MODEL_NAME` (per exemple, `Xenova/paraphrase-multilingual-MiniLM-L12-v2`). Si ho proves, fes-ho amb un `DB_PATH` nou i compara les respostes amb les preguntes de l'apartat [Com saber si el RAG funciona bé](#7-com-saber-si-el-rag-funciona-bé).
 
 ## 6. Puc esborrar els documents originals després d'indexar?
 
@@ -201,7 +201,7 @@ Per posar l'índex al dia amb tota la carpeta (fitxers nous, modificats i elimin
 Sincronitza el RAG local amb la carpeta documents/ i digues quins fitxers s'han afegit, actualitzat o eliminat de l'índex.
 ```
 
-Recorda (secció 6): la sincronització elimina de l'índex els documents que ja no són a la carpeta. Els originals s'han de quedar a `documents/`.
+Recorda (veure [Puc esborrar els documents originals després d'indexar?](#6-puc-esborrar-els-documents-originals-després-dindexar)): la sincronització elimina de l'índex els documents que ja no són a la carpeta. Els originals s'han de quedar a `documents/`.
 
 ## 7. Com saber si el RAG funciona bé
 
@@ -209,7 +209,7 @@ Un RAG pot respondre amb seguretat… a partir del fragment equivocat. Comprova-
 
 1. Prepara 5–10 preguntes de les quals **saps la resposta i en quin document és**.
 2. Demana a l'agent que respongui **citant el document i el fragment** que ha fet servir.
-3. Si el fragment no és el correcte: reformula amb termes del document, prova un model multilingüe (secció 5) o comprova que el document s'ha indexat (els PDFs escanejats sense text no s'indexen: l'eina no fa OCR).
+3. Si el fragment no és el correcte: reformula amb termes del document, prova un model multilingüe (veure [LanceDB](#5-lancedb)) o comprova que el document s'ha indexat (els PDFs escanejats sense text no s'indexen: l'eina no fa OCR).
 4. Si la resposta no és als documents, l'agent ha de dir-ho, no inventar-la. Per això la secció *Local RAG* d'`AGENTS.md` ho diu a l'última línia.
 
 ---

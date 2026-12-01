@@ -103,7 +103,7 @@ Fes servir l'MCP de Playwright per obrir http://localhost:3000/todo-app.html. Af
 
 ### Pas 5 · MCP d'escriptori `computer-use`
 
-Abans, revisa els permisos del teu sistema (secció 5 de la lliçó, «Requisits i permisos»). A macOS, dona permís d'**Accessibilitat** i de **Gravació de pantalla** (i, si vols, de **Monitoratge de l'entrada**) a l'aplicació des d'on executes OpenCode. A Linux, instal·la les eines de la teva sessió (X11 o Wayland) i AT-SPI. A Windows no cal res més. No toquis el ratolí ni el teclat mentre treballa; `ctrl+alt+escape` l'atura.
+Abans, revisa els permisos del teu sistema (veure [MCP d'escriptori: `computer-use`](../05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#5-mcp-descriptori-computer-use), «Requisits i permisos»). A macOS, dona permís d'**Accessibilitat** i de **Gravació de pantalla** (i, si vols, de **Monitoratge de l'entrada**) a l'aplicació des d'on executes OpenCode. A Linux, instal·la les eines de la teva sessió (X11 o Wayland) i AT-SPI. A Windows no cal res més. No toquis el ratolí ni el teclat mentre treballa; `ctrl+alt+escape` l'atura.
 
 ```text
 Afegeix a l'opencode.json d'aquest projecte l'MCP computer-use, seguint https://github.com/zavora-ai/computer-use-mcp:

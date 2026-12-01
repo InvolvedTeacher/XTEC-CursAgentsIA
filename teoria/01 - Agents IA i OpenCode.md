@@ -7,14 +7,14 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · part A: agents basats en LLMs (§1–7) | 30 min |
-| Explicació · part B: OpenCode (§8–17) | 25 min |
-| Guiat · instal·lar OpenCode i connectar-lo al servidor IETI (§9–10): el docent ho projecta i cada alumne ho fa alhora | 20 min |
+| Explicació · part A: agents basats en LLMs (veure de [Les peces d'un agent](#1-les-peces-dun-agent) a [Un primer cop d'ull a l'arnès (harness)](#7-un-primer-cop-dull-a-larnès-harness)) | 30 min |
+| Explicació · part B: OpenCode (veure de [Eines agèntiques](#8-eines-agèntiques) a [Git sense comandes](#17-git-sense-comandes)) | 25 min |
+| Guiat · instal·lar OpenCode i connectar-lo al servidor IETI (veure de [Instal·lació i primera arrencada](#9-installació-i-primera-arrencada) a [Connectar amb un proveïdor](#10-connectar-amb-un-proveïdor)): el docent ho projecta i cada alumne ho fa alhora | 20 min |
 | Guiat · prompts *one-shot*: el docent en fa un en directe i cada alumne el segueix | 45 min |
 | Activitat · tasca T1, cada alumne pel seu compte | 45 min |
 | **Total a classe** | **2 h 45 min** (55 min d'explicació, 1 h 5 min de treball guiat i 45 min d'activitat) |
 
-Material de consulta, que no s'explica a classe: la taula de claus d'`opencode.json` (§11), les opcions d'`opencode run` (§16) i els exemples de branques de git (§17).
+Material de consulta, que no s'explica a classe: la taula de claus d'`opencode.json` (veure [Anatomia de `opencode.json`](#11-anatomia-de-opencodejson)), les opcions d'`opencode run` (veure [OpenCode des de la línia de comandes](#16-opencode-des-de-la-línia-de-comandes)) i els exemples de branques de git (veure [Git sense comandes](#17-git-sense-comandes)).
 
 ## Part A · Agents IA basats en LLMs
 
@@ -221,7 +221,7 @@ El servidor **IETI Agents** és el servidor de models del curs, de l'**Institut 
 
 > Torna a executar l'script per actualitzar els models disponibles si han canviat.
 
-> La clau queda fora de qualsevol repositori, a la teva carpeta d'usuari. A l'`opencode.json` global només hi ha la referència `{file:…}` (vegeu l'apartat 12). L'script no toca l'`opencode.json` de cap projecte.
+> La clau queda fora de qualsevol repositori, a la teva carpeta d'usuari. A l'`opencode.json` global només hi ha la referència `{file:…}` (veure [Claus d'API segures](#12-claus-dapi-segures)). L'script no toca l'`opencode.json` de cap projecte.
 
 #### OpenCode ZEN (gratuït)
 
@@ -257,7 +257,7 @@ opencode auth logout
 
 OpenCode llegeix dos arxius i els combina: la **configuració global** de l'usuari, que val per a tots els projectes, i l'`opencode.json` de l'arrel de cada projecte. Si una clau és a tots dos llocs, guanya la del projecte.
 
-**L'`opencode.json` del projecte.** Només hi va el que és propi del projecte. Com que el servidor IETI ja és a la configuració global (apartat 10), n'hi ha prou amb això:
+**L'`opencode.json` del projecte.** Només hi va el que és propi del projecte. Com que el servidor IETI ja és a la configuració global (veure [Connectar amb un proveïdor](#10-connectar-amb-un-proveïdor)), n'hi ha prou amb això:
 
 ```json
 {
@@ -344,7 +344,7 @@ L'script escriu la ruta de la clau **absoluta**, amb la teva carpeta d'usuari: `
 | Clau | Per a què serveix |
 |---|---|
 | `model` | Model per defecte del projecte (`proveïdor/model`) |
-| `default_agent` | Agent amb què s'inicia la sessió: `build` o `plan` (apartat 13) |
+| `default_agent` | Agent amb què s'inicia la sessió: `build` o `plan` (veure [Agents per defecte: `build` i `plan`](#13-agents-per-defecte-build-i-plan)) |
 | `instructions` | Arxius que l'agent llegeix sempre, normalment `AGENTS.md` (sessió 02) |
 | `permissions` | Regles que permeten (`allow`), prohibeixen (`deny`) o fan demanar confirmació (`ask`) abans que l'agent faci servir una eina. A l'exemple, OpenCode pregunta abans de qualsevol `git push` |
 | `watcher.ignore` | Carpetes i arxius que OpenCode no vigila |
@@ -372,7 +372,7 @@ A `opencode.json` s'hi fa referència amb `{env:NOM_VARIABLE}`. A l'exemple, l'�
 
 **Opció 2: carpeta `.secrets/` del projecte (recomanada al curs).** La clau va a un arxiu dins de `.secrets/`, a l'arrel del projecte, i l'`opencode.json` del projecte hi fa referència. Així no calen variables d'entorn i funciona també amb **OpenCode Desktop**.
 
-> **Per al servidor IETI no cal fer res d'això.** El seu script (apartat 10) ja guarda la clau a la teva carpeta d'usuari i configura el proveïdor de manera global. `.secrets/` és per a les credencials que només fa servir **un projecte concret**: un servidor de models propi (sessió 08), les credencials de Google (sessió 06)…
+> **Per al servidor IETI no cal fer res d'això.** El seu script (veure [Connectar amb un proveïdor](#10-connectar-amb-un-proveïdor)) ja guarda la clau a la teva carpeta d'usuari i configura el proveïdor de manera global. `.secrets/` és per a les credencials que només fa servir **un projecte concret**: un servidor de models propi (sessió 08), les credencials de Google (sessió 06)…
 
 ![Claus a .secrets](assets/images/captures/01-proxy-secrets.png)
 
@@ -533,7 +533,7 @@ cd ia-01-one-shot
 opencode
 ```
 
-El primer que ha de tenir el projecte és un `.gitignore` amb `.secrets/` i `keys.env` (apartat 12). Pots demanar-ho a l'agent. Executa aquest prompt a OpenCode dins del projecte (el tens també a [prompts-01-agents-opencode.md](assets/prompts-01-agents-opencode.md)):
+El primer que ha de tenir el projecte és un `.gitignore` amb `.secrets/` i `keys.env` (veure [Claus d'API segures](#12-claus-dapi-segures)). Pots demanar-ho a l'agent. Executa aquest prompt a OpenCode dins del projecte (el tens també a [prompts-01-agents-opencode.md](assets/prompts-01-agents-opencode.md)):
 ```text
 Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, node_modules/ i .DS_Store. Després fes-ne commit amb el missatge "chore: add .gitignore" i fes push.
 ```
@@ -562,21 +562,21 @@ Aquesta part **es fa amb el docent**: ell ho projecta i cada alumne ho va fent a
 
 ### 1 · Instal·lar i connectar (20 min)
 
-1. Instal·la OpenCode (apartat 9).
-2. Connecta't al **servidor IETI** amb l'script de [agents.ieti.site](https://agents.ieti.site) (apartat 10). És una configuració global: només cal fer-ho un cop.
+1. Instal·la OpenCode (veure [Instal·lació i primera arrencada](#9-installació-i-primera-arrencada)).
+2. Connecta't al **servidor IETI** amb l'script de [agents.ieti.site](https://agents.ieti.site) (veure [Connectar amb un proveïdor](#10-connectar-amb-un-proveïdor)). És una configuració global: només cal fer-ho un cop.
 3. Obre OpenCode i comprova amb `/models` que surten els models `ieti-agents`.
 
 No es continua fins que tothom té un model que respon.
 
 ### 2 · El primer prompt, tots alhora (25 min)
 
-1. Crea a GitHub un repositori nou i buit `ia-01-one-shot`, clona'l i obre-hi OpenCode (apartat 17). És un repositori de proves: no és el del projecte.
+1. Crea a GitHub un repositori nou i buit `ia-01-one-shot`, clona'l i obre-hi OpenCode (veure [Git sense comandes](#17-git-sense-comandes)). És un repositori de proves: no és el del projecte.
 2. Demana a l'agent el `.gitignore` i una carpeta `webs/` buida. El prompt és a [prompts-01-agents-opencode.md](assets/prompts-01-agents-opencode.md).
 3. Enganxa **el prompt del rellotge**, tal qual, en una sessió nova (`/new`) i amb l'agent `build`. És al mateix arxiu de prompts.
 4. Obre el resultat al navegador i prova'l. Què funciona i què no?
 5. Si no fa el que demanava el prompt, demana la correcció a l'agent, com les línies `modify` de l'arxiu de prompts. No toquis el codi a mà. Repeteix fins que funcioni.
 6. Mira les estadístiques de la sessió: nombre de prompts, tokens i percentatge de context.
-7. Repeteix-ho amb **el prompt de la calculadora**, que porta una imatge de referència: copia abans `teoria/assets/calculator.png` a l'arrel de `ia-01-one-shot`; el prompt l'anomena amb `@calculator.png` (apartat 14).
+7. Repeteix-ho amb **el prompt de la calculadora**, que porta una imatge de referència: copia abans `teoria/assets/calculator.png` a l'arrel de `ia-01-one-shot`; el prompt l'anomena amb `@calculator.png` (veure [Comandes i dreceres](#14-comandes-i-dreceres)).
 
 Comenteu-ho junts: a tothom li ha sortit igual? Quantes correccions ha calgut?
 

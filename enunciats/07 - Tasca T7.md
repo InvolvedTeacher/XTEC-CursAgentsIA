@@ -1,6 +1,6 @@
 # T7 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 07. La teoria i la pràctica són a [07 - RAGs i serveis de dades](../teoria/07%20-%20RAGs%20i%20serveis%20de%20dades.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 07. La teoria i la pràctica són a [07 - RAGs i serveis de dades](../teoria/07%20-%20RAGs%20i%20serveis%20de%20dades.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** que l'agent consulti la normativa del centre i en citi la font.
 
@@ -23,7 +23,7 @@ La T7 **és el darrer pas de la pràctica**: el RAG ja és configurat i indexat 
 
    Comprova que hi surt la secció *Local RAG* i la línia de `# MCPs`, i que `docs/normativa.md` surt de la normativa indexada.
 
-4. Demana a l'agent el commit, l'etiqueta `t7` i el push (sessió 01, apartat 17). `.rag/` no s'hi puja; `documents/` només si els documents no són confidencials.
+4. Demana a l'agent el commit, l'etiqueta `t7` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). `.rag/` no s'hi puja; `documents/` només si els documents no són confidencials.
 
 **Lliurable:** enllaç a l'etiqueta `t7` de `lliuraments`, amb la secció *Local RAG* i la línia de `# MCPs` a `AGENTS.md`, i `docs/normativa.md` amb la font citada, i `AGENTS.md` actualitzat.
 

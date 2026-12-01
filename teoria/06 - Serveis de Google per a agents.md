@@ -11,11 +11,11 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · dues maneres d'accedir a Google, global o al projecte, requisits (§0) | 10 min |
-| Explicació · OAuth, MCP de Gmail i `/gmail-important`, com a demostració del professor (§3–5) | 15 min |
-| Activitat · compte de servei i MCP de Google Sheets, que inclou la tasca T6 (§1–2) | 45 min |
+| Explicació · dues maneres d'accedir a Google, global o al projecte, requisits (veure [Requisits](#0-requisits)) | 10 min |
+| Explicació · OAuth, MCP de Gmail i `/gmail-important`, com a demostració del professor (veure de [OAuth (Gmail)](#3-oauth-gmail) a [Una comanda per a Gmail](#5-una-comanda-per-a-gmail)) | 15 min |
+| Activitat · compte de servei i MCP de Google Sheets, que inclou la tasca T6 (veure de [Compte de servei (Sheets i Drive)](#1-compte-de-servei-sheets-i-drive) a [MCP de Google Sheets](#2-mcp-de-google-sheets)) | 45 min |
 | **Total a classe** | **1 h 10 min** (25 min d'explicació i 45 min d'activitat) |
-| Fora de classe | Res. Opcional: fer tu la part de Gmail (§3–5), ≈ 1 h |
+| Fora de classe | Res. Opcional: fer tu la part de Gmail (veure de [OAuth (Gmail)](#3-oauth-gmail) a [Una comanda per a Gmail](#5-una-comanda-per-a-gmail)), ≈ 1 h |
 
 Aquest tema es fa el mateix dia que el [tema 07](07%20-%20RAGs%20i%20serveis%20de%20dades.md): entre tots dos, 1 h d'explicació i 1 h 50 min d'activitat.
 
@@ -108,7 +108,7 @@ La fila 1 és la capçalera: Alumne, Lliurades, Tard, Pendents. Els alumnes van 
 
 Gmail necessita accedir com **a tu**, no com a compte de servei: cal OAuth.
 
-> **A classe** les seccions 3, 4 i 5 són una demostració del professor. Fer-les amb el teu compte és opcional, i la T6 no les necessita.
+> **A classe** els apartats [OAuth (Gmail)](#3-oauth-gmail), [MCP de Gmail](#4-mcp-de-gmail) i [Una comanda per a Gmail](#5-una-comanda-per-a-gmail) són una demostració del professor. Fer-les amb el teu compte és opcional, i la T6 no les necessita.
 
 > ⚠️ **Privacitat.** Quan l'agent llegeix o resumeix correus, el contingut s'envia al proveïdor del model. Si el compte de l'escola té correus amb dades d'alumnes o famílies, fes la pràctica amb un **compte personal o de proves**.
 
@@ -165,7 +165,7 @@ Fes servir l'MCP de Gmail per resumir els 10 correus més importants dels dos ú
 
 ## 5. Una comanda per a Gmail
 
-Crea l'arxiu `.agents/commands/gmail-important.md`. OpenCode només troba les comandes a `.opencode/`: si `lliuraments` encara no té l'enllaç `.opencode` → `.agents`, crea'l com a la sessió 02 (secció 9).
+Crea l'arxiu `.agents/commands/gmail-important.md`. OpenCode només troba les comandes a `.opencode/`: si `lliuraments` encara no té l'enllaç `.opencode` → `.agents`, crea'l com a la sessió 02 (veure [Compartir l'arnès amb altres programes](02%20-%20Harness%20Engineering.md#9-compartir-larnès-amb-altres-programes-agents)).
 
 ```markdown
 ---

@@ -16,7 +16,7 @@ Al repositori `lliuraments`.
 
 ### T8.2 · Model local (terminal)
 
-Amb Ollama, descarrega un model i arrenca'l amb un context de 32k (atura abans el servei d'Ollama si ja està en marxa). Canvia `<MODEL_LOCAL>` per un model de [ollama.com/library](https://ollama.com/library) que hi càpiga a la teva màquina (secció 3 de la lliçó), millor un MoE com Qwen3.6 35B A3B si tens 32 GB o més:
+Amb Ollama, descarrega un model i arrenca'l amb un context de 32k (atura abans el servei d'Ollama si ja està en marxa). Canvia `<MODEL_LOCAL>` per un model de [ollama.com/library](https://ollama.com/library) que hi càpiga a la teva màquina (veure [Què ha de cabre a la VRAM](../08%20-%20Servidors%20d'infer%C3%A8ncia.md#3-què-ha-de-cabre-a-la-vram)), millor un MoE com Qwen3.6 35B A3B si tens 32 GB o més:
 
 ```bash
 ollama pull <MODEL_LOCAL>

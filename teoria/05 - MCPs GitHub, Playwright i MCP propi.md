@@ -9,11 +9,11 @@
 
 | Bloc | Temps |
 |---|---|
-| Explicació · què és MCP (§1) | 10 min |
+| Explicació · què és MCP (veure [Què és MCP](#1-què-és-mcp)) | 10 min |
 | Explicació · presentació de cada bloc: GitHub, Playwright i `task-contract` | 15 min |
-| Explicació · MCP d'escriptori `computer-use`, com a demostració del professor (§5) | 15 min |
-| Guiat · token i instal·lació dels MCPs (§2): el docent ho projecta i cada alumne ho fa alhora, a `lliuraments` | 30 min |
-| Guiat · demostració del docent: sis issues i un bug reproduït amb Playwright (§3–4) | 15 min |
+| Explicació · MCP d'escriptori `computer-use`, com a demostració del professor (veure [MCP d'escriptori: `computer-use`](#5-mcp-descriptori-computer-use)) | 15 min |
+| Guiat · token i instal·lació dels MCPs (veure [Token i instal·lació dels MCPs](#2-token-i-installació-dels-mcps)): el docent ho projecta i cada alumne ho fa alhora, a `lliuraments` | 30 min |
+| Guiat · demostració del docent: sis issues i un bug reproduït amb Playwright (veure de [MCP de GitHub: crear issues](#3-mcp-de-github-crear-issues) a [MCP de Playwright](#4-mcp-de-playwright)) | 15 min |
 | Activitat · tasca T5, cada alumne pel seu compte: una issue de principi a fi, una captura i l'MCP `task-contract` | 70 min |
 | **Total a classe** | **2 h 35 min** (40 min d'explicació, 45 min de treball guiat i 1 h 10 min d'activitat) |
 | Fora de classe | Res. Opcional: l'ampliació de la T5 |
@@ -172,7 +172,7 @@ L'MCP no sap quina és «aquesta carpeta»: l'agent primer llegeix el `remote` d
 
 ## 3. MCP de GitHub: crear issues
 
-> **Demostració del docent.** Els apartats 3 i 4 els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T5, cadascú fa al seu projecte el cicle complet d'una issue (crear-la, convertir-la en tasca, que l'agent la implementi amb `/next-md-task` i tancar-la) i una captura amb Playwright.
+> **Demostració del docent.** Els apartats [MCP de GitHub: crear issues](#3-mcp-de-github-crear-issues) i [MCP de Playwright](#4-mcp-de-playwright) els fa el docent en un repositori seu de proves; els alumnes miren. Després, a la T5, cadascú fa al seu projecte el cicle complet d'una issue (crear-la, convertir-la en tasca, que l'agent la implementi amb `/next-md-task` i tancar-la) i una captura amb Playwright.
 
 `todo-app.html` és la pàgina de la demostració: una llista de tasques amb sis errors introduïts a propòsit. Abans del prompt, crea la carpeta `webs/` al repositori de la demostració i copia-hi [`assets/todo-app.html`](assets/todo-app.html).
 

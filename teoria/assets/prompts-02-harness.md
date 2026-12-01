@@ -11,7 +11,7 @@ Prompts de [02 - Harness Engineering](../02%20-%20Harness%20Engineering.md), en 
 
 ---
 
-## Exemple · L'arnès d'exemple en marxa (secció 10)
+## Exemple · L'arnès d'exemple en marxa
 
 ### `.gitignore`
 
@@ -23,11 +23,11 @@ Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, 
 
 ### El rellotge de mostra
 
-Perquè hi hagi alguna cosa per auditar, copia [clock-audit.html](clock-audit.html), d'aquesta mateixa carpeta, al repositori nou amb el nom `webs/clock.html` (secció 10, pas 1). És un rellotge amb errors posats expressament.
+Perquè hi hagi alguna cosa per auditar, copia [clock-audit.html](clock-audit.html), d'aquesta mateixa carpeta, al repositori nou amb el nom `webs/clock.html` (veure [L'arnès d'exemple en marxa](../02%20-%20Harness%20Engineering.md#10-larnès-dexemple-en-marxa), pas 1). És un rellotge amb errors posats expressament.
 
 ### Crea la comanda `/audit`
 
-Primer copia la carpeta `teoria/.agents` del repositori del curs a l'arrel del teu i crea l'enllaç `.opencode` (secció 10, pas 2). Surt i torna a entrar a OpenCode. Després, amb l'agent `build`:
+Primer copia la carpeta `teoria/.agents` del repositori del curs a l'arrel del teu i crea l'enllaç `.opencode` (veure [L'arnès d'exemple en marxa](../02%20-%20Harness%20Engineering.md#10-larnès-dexemple-en-marxa), pas 2). Surt i torna a entrar a OpenCode. Després, amb l'agent `build`:
 
 ```text
 Crea l'arxiu .agents/commands/audit.md amb exactament aquest contingut, sense afegir-hi ni treure'n res:

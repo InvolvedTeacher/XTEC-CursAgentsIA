@@ -1,6 +1,6 @@
 # T5 · Projecte «Lliuraments»
 
-> Enunciat de la tasca de la sessió 05, que és també la pràctica de la sessió. La teoria és a [05 - MCPs GitHub, Playwright i MCP propi](../teoria/05%20-%20MCPs%20GitHub%2C%20Playwright%20i%20MCP%20propi.md): els apartats i les seccions que se citen aquí són d'aquests apunts.
+> Enunciat de la tasca de la sessió 05, que és també la pràctica de la sessió. La teoria és a [05 - MCPs GitHub, Playwright i MCP propi](../teoria/05%20-%20MCPs%20GitHub%2C%20Playwright%20i%20MCP%20propi.md): els enllaços «veure …» d'aquest enunciat porten a l'apartat corresponent d'aquests apunts.
 
 **Objectiu:** fer el cicle complet d'una issue de GitHub (crear-la, que l'agent la implementi i tancar-la), veure la web amb un navegador real i afegir al projecte un MCP propi que valida els informes de les tasques.
 
@@ -17,8 +17,8 @@
 | La web completa, amb `npm test` en verd | T2 i T3 |
 | L'arnès a `.agents/`, amb les comandes `/next-md-task` i `/run-tasks`, i `AGENTS.md` | T2 i T3 |
 | `PLAN.md` amb la secció `## Tasks` i la carpeta `tasks/` | T3 |
-| El token de GitHub a `~/.secrets/github_token` | Activitat guiada d'aquesta sessió (secció 2) |
-| Els MCP de GitHub i Playwright instal·lats globalment, i la secció `# MCPs` a `AGENTS.md` | Activitat guiada d'aquesta sessió (secció 2) |
+| El token de GitHub a `~/.secrets/github_token` | Activitat guiada d'aquesta sessió (veure [Token i instal·lació dels MCPs](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#2-token-i-installació-dels-mcps)) |
+| Els MCP de GitHub i Playwright instal·lats globalment, i la secció `# MCPs` a `AGENTS.md` | Activitat guiada d'aquesta sessió (veure [Token i instal·lació dels MCPs](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#2-token-i-installació-dels-mcps)) |
 
 ## Pas 1 · Comprova els MCP (terminal)
 
@@ -26,7 +26,7 @@
 opencode mcp list
 ```
 
-**Comprova-ho:** `github` i `playwright` surten connectats, i `AGENTS.md` té la secció `# MCPs`. Si no, repeteix l'activitat guiada (secció 2).
+**Comprova-ho:** `github` i `playwright` surten connectats, i `AGENTS.md` té la secció `# MCPs`. Si no, repeteix l'activitat guiada (veure [Token i instal·lació dels MCPs](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#2-token-i-installació-dels-mcps)).
 
 ## Pas 2 · Una issue amb l'MCP de GitHub
 
@@ -93,7 +93,7 @@ Fes servir l'MCP de GitHub per afegir a la issue un comentari que enllaci el com
 
 ## Pas 7 · Un MCP propi: `task-contract`
 
-Un MCP propi pot obligar els agents a retornar una estructura validada (secció 6). Aquest valida l'informe final de cada tasca.
+Un MCP propi pot obligar els agents a retornar una estructura validada (veure [Crear un MCP propi: `task-contract`](../teoria/05%20-%20MCPs%20GitHub,%20Playwright%20i%20MCP%20propi.md#6-crear-un-mcp-propi-task-contract)). Aquest valida l'informe final de cada tasca.
 
 Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
