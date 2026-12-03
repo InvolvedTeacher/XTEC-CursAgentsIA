@@ -260,6 +260,17 @@ Cada skill és una carpeta amb un arxiu `SKILL.md`. Exemples d'aquesta carpeta, 
 └── commit-message/SKILL.md   format dels missatges de commit
 ```
 
+**Per què una carpeta i no un sol fitxer?** Perquè una skill és un paquet: `SKILL.md` és l'entrada, l'únic fitxer obligatori, i la carpeta és el lloc on guardar tot el que les instruccions necessiten.
+
+| Què hi ha | Què hi va | Exemple |
+|---|---|---|
+| `SKILL.md` | Les instruccions i quan s'ha de fer servir (obligatori) | Les normes de les webs del projecte |
+| `scripts/` | Codi que l'agent executa en lloc de reescriure'l cada vegada | Un script que comprova els enllaços |
+| `references/` | Documentació llarga, que només es llegeix quan cal | Una guia d'estil o la descripció d'una API |
+| `assets/` | Fitxers que l'agent copia o omple | Una plantilla de pàgina |
+
+L'agent només obre aquests fitxers quan `SKILL.md` l'hi diu («llegeix `references/guia.md`», «executa `scripts/comprova.js`»), de manera que no gasten context fins que calen. Les rutes són relatives a la carpeta de la skill, i per això funciona igual on es copiï. Dos avisos: un script només s'executa si l'agent té permís de `shell` per fer-ho, i el nom de la carpeta ha de coincidir amb el `name` de la capçalera perquè la skill funcioni també en altres programes. Les skills del curs són d'un sol fitxer.
+
 El `SKILL.md` comença amb la capçalera i continua amb el contingut en Markdown:
 
 ```markdown
