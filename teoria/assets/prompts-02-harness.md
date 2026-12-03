@@ -53,11 +53,11 @@ Surt i torna a entrar a OpenCode perquè carregui la comanda.
 ### Fes servir `/audit`
 
 ```text
-/audit webs/clock.html
+/audit @webs/clock.html
 ```
 
 ```text
-/audit webs/clock.html seguretat
+/audit @webs/clock.html seguretat
 ```
 
 ```text
