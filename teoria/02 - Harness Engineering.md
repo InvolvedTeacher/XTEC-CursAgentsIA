@@ -350,13 +350,19 @@ Diff:
 !`git diff HEAD`
 ```
 
-L'arxiu té la mateixa estructura que un agent: capçalera YAML i cos. Atribut recomanat: `description` (és el text que surt a la llista de comandes). `agent` és opcional: si no s'indica, la comanda s'executa amb l'agent actual; si és un subagent, s'executa en una sessió filla, en segon pla (`subagent: true` ho força, encara que l'agent sigui primari). El cos de l'arxiu és el prompt que s'envia, i pot fer servir:
+**Una command és un sol fitxer**, i no una carpeta com una skill, perquè és un sol prompt: no hi ha res per empaquetar. Això és el que hi pot haver:
 
-| Marca | Què fa | Exemple |
+| Què hi ha | Què fa | Exemple |
 |---|---|---|
-| `$ARGUMENTS` | El text que escrius després de la comanda | `/explain com es desen les notes` |
+| `description` | El text que surt a la llista de comandes | `Review the uncommitted changes` |
+| `agent` | Qui l'executa; sense, l'agent actual | `agent: code_reviewer` |
+| `subagent` | `true`: en una sessió filla, i només en torna l'informe | `subagent: true` |
+| El cos | El prompt que s'envia a l'agent | `Review the uncommitted changes…` |
+| `$ARGUMENTS` | El text que s'escriu després de la comanda | `/audit webs/clock.html seguretat` |
 | `$1`, `$2`… | Cada argument per separat | `/compara main dev` |
-| `` !`ordre` `` | Executa l'ordre i n'enganxa la sortida al prompt | `` !`git diff HEAD` `` |
+| `` !`ordre` `` | Executa una ordre i n'enganxa la sortida al prompt | `` !`git diff HEAD` `` |
+
+L'arxiu té la mateixa estructura que un agent: capçalera YAML i cos. Atribut recomanat: `description` (és el text que surt a la llista de comandes). `agent` és opcional: si no s'indica, la comanda s'executa amb l'agent actual; si és un subagent, s'executa en una sessió filla, en segon pla (`subagent: true` ho força, encara que l'agent sigui primari). El cos de l'arxiu és el prompt que s'envia, i pot fer servir:
 
 Amb `` !`git diff HEAD` `` el revisor rep el diff ja fet, i per això pot treballar sense permís de `shell`. `git diff` no mostra els arxius nous que encara no són a git: per això la comanda també enganxa la llista de `git status`, amb `--untracked-files=all`, i el revisor els llegeix amb `read`. Dins d'una comanda desada, `@arxiu` no s'expandeix: és text normal. Si cal el contingut d'un arxiu, demana a l'agent que el llegeixi o enganxa'l amb `` !`cat arxiu` ``.
 
