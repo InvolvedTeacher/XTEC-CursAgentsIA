@@ -635,7 +635,7 @@ Surt d'OpenCode i torna-hi a entrar perquè carregui la comanda: escrivint `/` h
 
 ### Pas 4 · Fes servir `/audit`
 
-Prova-la tres vegades, una cada cop. Primer, una auditoria **general** d'un fitxer:
+Prova-la dues vegades, una cada cop. Primer, una auditoria **general** d'un fitxer:
 
 ```text
 /audit webs/clock.html
@@ -647,19 +647,19 @@ Després, del mateix fitxer, però **només de seguretat**:
 /audit webs/clock.html seguretat
 ```
 
-I sense dir cap fitxer, de **tot el projecte** i només d'accessibilitat:
-
-```text
-/audit accessibilitat
-```
-
 Els enfocaments són `seguretat`, `interfície`, `patrons`, `accessibilitat` i `rendiment`. L'informe té com a màxim deu troballes, de més greu a menys, cadascuna amb el fitxer i la línia, el problema i la correcció proposada.
 
-**Comprova-ho:** les tres respostes són diferents? La de seguretat només parla de seguretat? Obre `webs/clock.html`: l'auditoria no l'ha tocat, perquè el revisor no pot editar.
+**Comprova-ho:** les dues respostes són diferents? La de seguretat només parla de seguretat? Obre `webs/clock.html`: l'auditoria no l'ha tocat, perquè el revisor no pot editar.
 
-### Pas 5 · Corregeix una troballa amb `/implement`
+### Pas 5 · Corregeix les troballes amb `/implement`
 
-Tria una troballa de l'informe i demana'n la correcció. Copia la línia de la troballa darrere del prompt:
+L'informe diu què falla i proposa la correcció, però no canvia res. Per aplicar les correccions, demana-les a l'equip a la mateixa sessió, just després de l'auditoria de seguretat, perquè l'informe encara és a la conversa:
+
+```text
+/implement Corregeix a webs/clock.html les troballes de l'informe de seguretat
+```
+
+Si només en vols corregir una, o has obert una sessió nova i l'informe ja no hi és, copia la línia de la troballa darrere del prompt:
 
 ```text
 /implement A webs/clock.html, corregeix aquesta troballa de l'auditoria: <enganxa aquí la línia de la troballa>
@@ -694,7 +694,7 @@ flowchart LR
 | **Bucle de revisió** | Si el revisor respon `CHANGES_REQUIRED`, el `coordinator` torna les línies de problema a l'`implementer` (com a màxim dues vegades) |
 | **Context net** | A la sessió principal només arriben les respostes curtes amb format fix (`status: …`), no tot el que han llegit els subagents. Cada subagent ha treballat amb un context curt i just (veure [Agents](#4-agents-agentsagents)) |
 
-Obre `webs/clock.html` al navegador i comprova que el rellotge continua funcionant. Torna a executar `/audit` amb el mateix enfocament: la troballa ha desaparegut? Quants tokens ha gastat la correcció (ho mostra la informació de la sessió)?
+Obre `webs/clock.html` al navegador i comprova que el rellotge continua funcionant. Torna a executar `/audit webs/clock.html seguretat`: les troballes han desaparegut? Quants tokens ha gastat la correcció (ho mostra la informació de la sessió)?
 
 ### Pas 7 · Revisa i fes el commit
 

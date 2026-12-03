@@ -25,9 +25,27 @@ Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, 
 
 Perquè hi hagi alguna cosa per auditar, copia [clock-audit.html](clock-audit.html), d'aquesta mateixa carpeta, al repositori nou amb el nom `webs/clock.html` (veure [L'arnès d'exemple en marxa](../02%20-%20Harness%20Engineering.md#10-larnès-dexemple-en-marxa), pas 1). És un rellotge amb errors posats expressament.
 
+### Copia l'arnès d'exemple i crea l'enllaç
+
+Al terminal, dins la carpeta del teu repositori, copia la carpeta `teoria/.agents` del repositori del curs i crea l'enllaç `.opencode` → `.agents` (veure [L'arnès d'exemple en marxa](../02%20-%20Harness%20Engineering.md#10-larnès-dexemple-en-marxa), pas 2). Sense l'enllaç, OpenCode no troba els agents ni les comandes.
+
+```bash
+cp -R <repositori-del-curs>/teoria/.agents .
+ln -s .agents .opencode
+```
+
+```powershell
+Copy-Item -Recurse <repositori-del-curs>\teoria\.agents .
+cmd /c mklink /D .opencode .agents
+```
+
+Surt d'OpenCode i torna-hi a entrar perquè carregui l'arnès.
+
+**Comprova-ho:** amb MAJ + TAB apareix l'agent `coordinator`, i escrivint `/` hi ha `/implement`, `/review`, `/explain` i `/commit`.
+
 ### Crea la comanda `/audit`
 
-Primer copia la carpeta `teoria/.agents` del repositori del curs a l'arrel del teu i crea l'enllaç `.opencode` (veure [L'arnès d'exemple en marxa](../02%20-%20Harness%20Engineering.md#10-larnès-dexemple-en-marxa), pas 2). Surt i torna a entrar a OpenCode. Després, amb l'agent `build`:
+Amb l'agent `build`:
 
 ```text
 Crea l'arxiu .agents/commands/audit.md amb exactament aquest contingut, sense afegir-hi ni treure'n res:
@@ -60,19 +78,23 @@ Surt i torna a entrar a OpenCode perquè carregui la comanda.
 /audit @webs/clock.html seguretat
 ```
 
-```text
-/audit accessibilitat
-```
-
 **Comprova-ho:** cada informe té com a màxim deu troballes, amb fitxer i línia. L'auditoria no ha modificat `webs/clock.html`: el revisor no pot editar.
 
-### `/implement` · Corregeix una troballa
+### `/implement` · Corregeix les troballes
+
+A la mateixa sessió, just després de l'auditoria de seguretat, perquè l'informe encara és a la conversa:
+
+```text
+/implement Corregeix a webs/clock.html les troballes de l'informe de seguretat
+```
+
+Si només en vols corregir una, o l'informe ja no és a la conversa:
 
 ```text
 /implement A webs/clock.html, corregeix aquesta troballa de l'auditoria: <enganxa aquí la línia de la troballa>
 ```
 
-**Comprova-ho:** el `coordinator` fa un pla i delega als subagents. Obre `webs/clock.html` al navegador: el rellotge continua funcionant.
+**Comprova-ho:** el `coordinator` fa un pla i delega als subagents. Obre `webs/clock.html` al navegador: el rellotge continua funcionant. Torna a executar `/audit @webs/clock.html seguretat`: les troballes han desaparegut.
 
 ---
 
