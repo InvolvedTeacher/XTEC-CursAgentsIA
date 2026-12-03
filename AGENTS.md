@@ -50,4 +50,4 @@ El número `0X` lliga les quatre peces. **Un canvi de contingut s'ha de reflecti
 ## Git
 
 - Commits directes a `main`, amb missatge en anglès. Commit i push només quan es demani.
-- Aquest `AGENTS.md` es publica. `CLAUDE.md` (enllaç simbòlic a `AGENTS.md`), `.agents/`, `.opencode/` i `opencode.json` de l'arrel són locals i el git els ignora, igual que `teoria/AGENTS.md`. Els de `teoria/.agents` i `teoria/assets/projecteTeach` són exemples del curs i sí que es publiquen.
+- Aquest `AGENTS.md` es publica. `.agents/`, `.opencode/` i `opencode.json` de l'arrel són locals i el git els ignora, igual que `teoria/AGENTS.md`. Els de `teoria/.agents` i `teoria/assets/projecteTeach` són exemples del curs i sí que es publiquen.

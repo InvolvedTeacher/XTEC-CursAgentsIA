@@ -52,7 +52,6 @@ L'objectiu no és escriure molt, sinó escriure **el mínim necessari i ben orga
 
 ```text
 AGENTS.md              instruccions generals del projecte
-CLAUDE.md → AGENTS.md  enllaç simbòlic: Claude Code llegeix CLAUDE.md
 opencode.json          configuració d'OpenCode (models, MCPs)
 .opencode → .agents    enllaç simbòlic
 .agents/
@@ -65,11 +64,10 @@ opencode.json          configuració d'OpenCode (models, MCPs)
 
 OpenCode busca les peces a `.opencode/`; altres programes (Claude Code, Codex…) fan servir `.agents/` o `.claude/`, però els conceptes són els mateixos. **Al curs, l'arnès viu a `.agents/`** i `.opencode` és un enllaç simbòlic a aquesta carpeta: OpenCode el troba igual i els altres programes també. A l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents) veurem com es crea l'enllaç i què es pot compartir entre programes.
 
-Els dos enllaços es creen un sol cop, des de l'arrel del projecte (els detalls i les ordres de Windows són a l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)):
+L'enllaç es crea un sol cop, des de l'arrel del projecte (els detalls i les ordres de Windows són a l'apartat [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)):
 
 ```bash
 ln -s .agents .opencode      # OpenCode busca agents i commands a .opencode/
-ln -s AGENTS.md CLAUDE.md    # Claude Code llegeix CLAUDE.md; OpenCode, AGENTS.md
 ```
 
 Agents, skills i commands són arxius Markdown amb una **capçalera YAML** (*frontmatter*) que com a mínim inclou una `description`. Les eines pròpies, en canvi, es defineixen dins d'un **plugin**: un programa en TypeScript o JavaScript que OpenCode carrega des de `.agents/plugins/`.
@@ -96,7 +94,7 @@ Per què serveix:
 - **Hi va el que el model no pot deduir** llegint el codi: les ordres, les normes i els límits del projecte.
 - **Evita que improvisi:** el mateix estil i les mateixes proves cada vegada.
 - **Ha de ser curt i concret,** perquè cada línia gasta context a totes les converses. El que és llarg i només cal de tant en tant va a una skill (veure [Skills](#5-skills-agentsskills)).
-- **És el format comú.** Claude Code llegeix `CLAUDE.md`, i per això en fem un enllaç a `AGENTS.md` (veure [Compartir l'arnès amb altres programes](#9-compartir-larnès-amb-altres-programes-agents)).
+- **És el format comú.** El llegeixen OpenCode, Codex i les versions actuals de Claude Code, sense fer res. Compte: si al projecte hi ha també un `CLAUDE.md`, Claude Code llegeix només aquell.
 
 Exemples de normes útils:
 
@@ -473,12 +471,11 @@ Si fas servir més d'un agent (OpenCode, Claude Code, Codex…), no vols manteni
 
 Proposta del curs: **tot l'arnès viu a `.agents/`** (agents, commands, skills, plugins) i `.opencode` és només un **enllaç simbòlic** a `.agents`. Així hi ha una sola còpia, OpenCode la veu com a `.opencode/` i els altres programes la troben a `.agents/`.
 
-Amb les instruccions passa el mateix: OpenCode llegeix `AGENTS.md` i Claude Code llegeix `CLAUDE.md`. En lloc de mantenir dos arxius, `CLAUDE.md` és un **enllaç simbòlic** a `AGENTS.md`.
+Per a les instruccions no cal cap enllaç: OpenCode, Codex i les versions actuals de Claude Code llegeixen `AGENTS.md`.
 
 ```text
 projecte/
 ├── AGENTS.md
-├── CLAUDE.md → AGENTS.md ← enllaç
 ├── opencode.json
 ├── .agents/            ← carpeta real
 │   ├── agents/
@@ -497,8 +494,7 @@ Executa-ho des de l'arrel del projecte. Si un projecte ja té un `.opencode/` re
 ```bash
 mv .opencode .agents          # si ja existeix .opencode/; si no: mkdir .agents
 ln -s .agents .opencode
-ln -s AGENTS.md CLAUDE.md     # quan ja existeixi AGENTS.md
-ls -l                         # ha de mostrar: .opencode -> .agents i CLAUDE.md -> AGENTS.md
+ls -l                         # ha de mostrar: .opencode -> .agents
 ```
 
 L'ordre és `ln -s DESTÍ NOM_DE_L_ENLLAÇ`: primer la carpeta real, després el nom de l'enllaç. La ruta del destí és relativa a la carpeta on es crea l'enllaç; com que totes dues són a l'arrel, n'hi ha prou amb `.agents`, i l'enllaç continua funcionant si mous o clones el projecte.
@@ -508,8 +504,7 @@ L'ordre és `ln -s DESTÍ NOM_DE_L_ENLLAÇ`: primer la carpeta real, després el
 ```powershell
 Rename-Item .opencode .agents          # si ja existeix .opencode\; si no: New-Item -ItemType Directory .agents
 cmd /c mklink /D .opencode .agents
-cmd /c mklink CLAUDE.md AGENTS.md      # sense /D: és un arxiu, no una carpeta
-Get-Item .opencode, CLAUDE.md | Select-Object Name, LinkType, Target
+Get-Item .opencode | Select-Object Name, LinkType, Target
 ```
 
 Fem servir `mklink` (a través de `cmd /c`) perquè desa la ruta relativa tal com l'escrius, igual que `ln -s`. Amb `New-Item -ItemType SymbolicLink`, Windows PowerShell 5.1 resol la ruta relativa respecte a la carpeta actual i la desa com a absoluta.
@@ -529,7 +524,7 @@ Tenir una sola carpeta per a tots els programes té un preu. Aquesta taula resum
 
 | Peça | Es comparteix? | Què cal vigilar |
 |---|---|---|
-| `AGENTS.md` | Sí | Claude Code llegeix `CLAUDE.md`: fes-ne un enllaç a `AGENTS.md` |
+| `AGENTS.md` | Sí | El llegeixen tots tres. Si hi ha també un `CLAUDE.md`, Claude Code llegeix només aquell |
 | Skills | Sí | Amb l'enllaç, OpenCode les pot trobar dues vegades |
 | Agents | A mitges | Els permisos i el model canvien: comparteix només `description` i les instruccions |
 | Commands | A mitges | `agent`, `subagent` i `$ARGUMENTS` no s'interpreten igual |
@@ -543,7 +538,7 @@ En detall:
 - **Cada skill es troba dues vegades.** OpenCode busca skills a `.opencode/skills/` i també a `.agents/skills/`, i amb l'enllaç són la mateixa carpeta. Són el mateix arxiu, de manera que el contingut no pot ser diferent, però no està documentat si OpenCode les compta un cop o dues. Si veus una skill repetida o un avís de nom duplicat, és per això.
 - **Arxius propis d'OpenCode dins `.agents/`.** Si fas servir plugins (veure [Eines i MCP](#7-eines-i-mcp)), OpenCode hi pot crear `package.json` i `node_modules/`. Afegeix `.agents/node_modules/` al `.gitignore`. L'MCP propi de la sessió 05 també viu aquí (`.agents/mcp/task-contract/`).
 - **Els altres programes veuen agents amb format d'OpenCode.** Veure el primer punt: és el preu de tenir una sola carpeta.
-- **OpenCode no llegeix `CLAUDE.md`.** OpenCode 1 el feia servir si no hi havia `AGENTS.md`; OpenCode 2 només llegeix `AGENTS.md`. Per això l'arxiu real és `AGENTS.md` i `CLAUDE.md` n'és l'enllaç, i no al revés. Posa les instruccions comunes a `AGENTS.md` i no esperis que es combinin amb les d'un altre arxiu.
+- **Un sol arxiu d'instruccions.** OpenCode 2 només llegeix `AGENTS.md` (OpenCode 1 feia servir `CLAUDE.md` si no n'hi havia). Claude Code llegeix `AGENTS.md` quan no hi ha cap `CLAUDE.md`; si hi són tots dos, només fa cas del `CLAUDE.md`. En un projecte antic que tingui tots dos, passa'n el contingut a `AGENTS.md` i esborra el `CLAUDE.md`.
 
 ---
 
