@@ -97,13 +97,13 @@ Crea un .gitignore per a aquest projecte que ignori .secrets/, keys.env, *.env, 
 | Classic | `ghp_…` | Per *scopes* generals, a tots els teus repositoris | **Al curs**: un sol token serveix per a tots els repositoris, també els de pràctiques que crearàs més endavant |
 | Fine-grained | `github_pat_…` | Per repositori i per permís, molt personalitzables | En un projecte real: només els repositoris i els permisos que calen |
 
-**Classic**: *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token (classic)*. Marca només els *scopes* `repo`, `workflow` i `read:org`. Així el mateix token serveix per a `lliuraments` i per als repositoris de les sessions següents, sense haver-lo de tocar cada vegada que en crees un.
+**Classic**: *foto de perfil › Settings › Access › Credentials › Personal Access Token (Classic) › Generate a new token (Classic)*. Marca només els *scopes* `repo`, `workflow` i `read:org`. Així el mateix token serveix per a `lliuraments` i per als repositoris de les sessions següents, sense haver-lo de tocar cada vegada que en crees un.
 
 > ⚠️ És un token de **proves**: qui el tingui pot llegir i modificar tots els teus repositoris, també els privats. Posa-hi una caducitat curta (per exemple, 30 dies), no el comparteixis mai i **revoca'l** en acabar el curs. En un projecte real, fes servir un token *fine-grained* amb *Only select repositories* i només els permisos que calguin.
 
 ![Token classic](assets/images/captures/05-github-token-classic.png)
 
-**Fine-grained** (per a projectes reals): *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token*. Tria els repositoris i els permisos un per un. És més segur, però cal afegir-hi cada repositori nou: per això al curs fem servir el *classic*.
+**Fine-grained** (per a projectes reals): al mateix apartat *Settings › Access › Credentials*, l'opció dels tokens *fine-grained*. Tria els repositoris i els permisos un per un. És més segur, però cal afegir-hi cada repositori nou: per això al curs fem servir el *classic*.
 
 ![Token fine-grained](assets/images/captures/05-github-token-fine-grained.png)
 
