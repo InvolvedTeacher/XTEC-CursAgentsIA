@@ -39,7 +39,7 @@ Els apunts i les tasques no anomenen cap model concret, perquè canvien d'una ed
 | [03 · ATD i treball autònom](03%20-%20ATD%20i%20treball%20autònom.md) | Descomposició atòmica · `PLAN.md` + `tasks/T*.md` · bucles agèntics (`/run-tasks`) · tasques programades amb `opencode run` | T3 | 02 |
 | [04 · Function calling i models locals](04%20-%20Function%20calling%20i%20models%20locals.md) | Crides a funcions pas a pas (CLI d'una pregunta) · Ollama | T4 | 01 |
 | [05 · MCPs](05%20-%20MCPs.md) | MCP de GitHub, Playwright i `computer-use` · MCP propi `deliveries` | T5 | 02, 03 |
-| [06 · Serveis de Google per a agents](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md) | Compte de servei i Google Sheets · quan cal OAuth · el navegador integrat (demostració) · Gmail amb OAuth (ampliació) | T6 | 05 |
+| [06 · Serveis de Google per a agents](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md) | OAuth i els MCP oficials de Google Drive i Google Sheets · abast i regles de `permissions` · MCP o navegador integrat (demostració) · Gmail amb OAuth (ampliació) | T6 | 05 |
 | [07 · RAGs i serveis de dades](07%20-%20RAGs%20i%20serveis%20de%20dades.md) | Embeddings, fragments, LanceDB, `mcp-local-rag`; un assistent de normativa amb cites, agent de només consulta i joc de proves | T7 | 06 |
 | [08 · Servidors d'inferència](08%20-%20Servidors%20d'inferència.md) | Part 1: VRAM, KV cache, mida de models, quantització, servidors, velocitat en equips petits (TensorFold, Strata) · Part 2: vLLM, llama.cpp, Docker, `docker compose`, proxy | T8 | 02, 03, 04 |
 | [Projecte final](Projecte%20final.md) | Recull de les tasques T1–T8 en un PDF, amb una valoració inicial del curs. És el que s'avalua | — | 01–08 |
@@ -58,7 +58,7 @@ Cada tema acaba amb una **tasca** petita (T1–T8) sobre un mateix projecte, amb
 | [T3](../enunciats/03%20-%20Tasca%20T3.md) | Les tasques que falten del pla i el bucle `/run-tasks`, que acaba l'aplicació (és la pràctica) | Tasca programada, `DECISIONS.md` i `HANDOFF.md` |
 | [T4](../enunciats/04%20-%20Tasca%20T4.md) | L'eina `cli/` feta pas a pas, amb el proxy (és la pràctica) | El mateix amb Ollama; més funcions i tests |
 | [T5](../enunciats/05%20-%20Tasca%20T5.md) | Una issue de principi a fi (creada, implementada i tancada), una captura amb Playwright i l'MCP propi `deliveries` (és la pràctica) | Més issues, el `reviewer` amb Playwright i una eina més a `deliveries` |
-| [T6](../enunciats/06%20-%20Tasca%20T6.md) | Resum per alumne a Google Sheets (és la pràctica) | Notes ponderades i Gmail |
+| [T6](../enunciats/06%20-%20Tasca%20T6.md) | Resum per alumne a Google Sheets, amb els MCP configurats a l'activitat guiada | Regles del full a `AGENTS.md` i Gmail |
 | [T7](../enunciats/07%20-%20Tasca%20T7.md) | El RAG al projecte i `docs/normativa.md` amb cada regla citada i enllaçada a la pàgina | L'agent `consulta` al projecte; penalitzacions amb `/next-task` |
 | [T8](../enunciats/08%20-%20Tasca%20T8.md) | Comparativa de dos models a `docs/models.md` | KV cache, TensorFold o Strata |
 

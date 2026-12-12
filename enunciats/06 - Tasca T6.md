@@ -4,26 +4,35 @@
 
 **Objectiu:** que l'agent publiqui el resum per alumne en un full de càlcul.
 
-**Temps:** 35 min a classe, comptant-hi la configuració del compte de servei. Si portes fets de casa els passos de la consola de Google (veure [Compte de servei (Sheets i Drive)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-compte-de-servei-sheets-i-drive)), hi arribes amb marge; si no, la pots acabar fora de classe.
+**Temps:** 10 min a classe, amb els MCP de Google Drive i Google Sheets ja configurats i provats a l'activitat guiada (veure [MCP de Google Drive i Google Sheets](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#2-mcp-de-google-drive-i-google-sheets)). Si a classe no has acabat la configuració del client OAuth, la pots acabar fora de classe.
 
-La T6 **és el resultat de la pràctica** de Google Sheets (veure [Compte de servei (Sheets i Drive)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-compte-de-servei-sheets-i-drive) i [MCP de Google Sheets](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#2-mcp-de-google-sheets)): com que l'has fet al repositori `lliuraments`, no hi ha feina a part.
+> 📋 Els prompts de la T6 són a [`assets/prompts-06-google.md`](../teoria/assets/prompts-06-google.md), apartat T6.
 
-1. Comprova que el full «Lliuraments» té una fila per alumne i que els números són correctes.
-2. Comparteix el full amb el professor (només lectura).
+1. **Crea i omple el full «Lliuraments».** Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
+
+   ```text
+   Fes servir els MCP de Google Drive i Google Sheets. Crea a Google Drive un full de càlcul nou anomenat "Lliuraments".
+   Llegeix data/lliuraments.json i escriu-hi una fila per alumne amb: nom, pràctiques lliurades dins del termini, lliurades tard i pendents.
+   La fila 1 és la capçalera: Alumne, Lliurades, Tard, Pendents. Els alumnes van a partir de la fila 2.
+   Quan acabis, dona'm l'enllaç del full.
+   ```
+
+   Obre l'enllaç i comprova que el full té una fila per alumne: tria'n un i compara els seus tres números amb `data/lliuraments.json`.
+
+2. Comparteix el full amb el professor (només lectura): a Google Sheets, botó «Comparteix».
 3. **Actualitza `AGENTS.md`.** Cada tasca que afegeix una peça al projecte l'ha de deixar documentada, perquè `AGENTS.md` és sempre al context dels agents. Amb OpenCode obert a l'arrel del projecte `lliuraments`, executa aquest prompt:
 
    ```text
    Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
    ```
 
-   Comprova que hi surt l'MCP de Google Sheets a la secció `# MCPs` i quin full fa servir el projecte.
+   Comprova que hi surten els MCP de Google Drive i Google Sheets a la secció `# MCPs` i quin full fa servir el projecte. Comprova també que l'`opencode.json` conserva les dues regles de `permissions` de l'MCP de Drive (veure [On es defineixen els permisos](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#on-es-defineixen-els-permisos)).
 
-4. Demana a l'agent el commit, l'etiqueta `t6` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-service-account.json` que el `.gitignore` la ignora: la clau del compte de servei no es puja mai.
+4. Demana a l'agent el commit, l'etiqueta `t6` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-client-secret.txt` que el `.gitignore` la ignora: el secret del client OAuth no es puja mai.
 
-**Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb l'MCP de Google Sheets a `opencode.json` i la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
+**Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb els MCP de Google Drive i Google Sheets i les seves regles de `permissions` a `opencode.json`, la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
 
 **Ampliació (opcional):**
 
-- Crea un segon full, «Notes», i demana a l'agent dades d'exemple per a 5 alumnes amb les notes «Ex, Pr1, Pr2, Obs», els pesos a la fila 2 (40%, 20%, 20%, 20%) i una columna «Total» amb la mitjana ponderada calculada amb una **fórmula** del full.
-- Posa les regles del full a `AGENTS.md`: quines columnes té, que no s'esborren files i que es pregunta abans de sobreescriure una cel·la amb dades. Serveixen igual per a l'MCP que per al navegador integrat.
+- Posa les regles del full a `AGENTS.md`: quines columnes té, que no s'esborren files i que es pregunta abans de sobreescriure una cel·la amb dades. Serveixen igual per als MCP que per al navegador integrat.
 - Fes la part de Gmail amb OAuth (veure de [OAuth (Gmail)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-oauth-gmail) a [Una comanda per a Gmail](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#5-una-comanda-per-a-gmail)).
