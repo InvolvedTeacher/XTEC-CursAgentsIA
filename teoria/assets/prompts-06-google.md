@@ -6,39 +6,79 @@ Prompts de [06 - Serveis de Google per a agents](../06%20-%20Serveis%20de%20Goog
 
 - Els blocs `text` van a **OpenCode**, obert dins la carpeta del repositori on treballes. Els blocs `bash` i `powershell` van al **terminal**.
 - Enganxa **un prompt cada vegada** i revisa el resultat abans del següent.
-- Abans de començar, fes els passos de la consola de Google de la lliçó (veure [Client OAuth a Google Cloud](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-client-oauth-a-google-cloud); per a l'ampliació de Gmail, també [OAuth (Gmail)](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-oauth-gmail)): els prompts necessiten l'identificador i el secret del client OAuth a `.secrets/`.
-- No cal instal·lar res: els MCP de Google són remots. L'ampliació de Gmail necessita Node.js 24.18 o superior (`node --version`).
+- Abans de començar, fes els passos de la consola de Google de la lliçó (veure [Client OAuth a Google Cloud](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#1-client-oauth-a-google-cloud)).
+- No cal instal·lar res: els MCP de Google són remots.
 
 ---
 
 ## Activitat guiada · Repositori `lliuraments`
 
-Es fa directament al repositori del projecte, i els passos porten el mateix número que a les diapositives. Els passos 0 a 2 no tenen prompt: obre OpenCode a `lliuraments` i crea el client OAuth a la consola de Google. Abans del pas 3, desa l'*ID de cliente* a `.secrets/google-client-id.txt` i el *Secreto del cliente* a `.secrets/google-client-secret.txt`: un valor a cada fitxer, sense res més.
+Es fa amb OpenCode obert al repositori `lliuraments`, i els passos porten el mateix número que a les diapositives. Els passos 0 i 1 no tenen prompt: obre OpenCode a `lliuraments` i activa les API a la consola de Google. Al pas 2 es crea el client OAuth i se'n desen l'identificador i el secret a `~/.secrets/`.
 
-### Pas 3 · Configura els MCP de Google
+### Pas 2 · Desa l'ID i el secret (terminal)
 
-```text
-Afegeix a l'opencode.json d'aquest projecte els dos MCP oficials de Google, a mcp.servers:
-- google-drive: remot, amb la URL https://drivemcp.googleapis.com/mcp/v1
-- google-sheets: remot, amb la URL https://sheetsmcp.googleapis.com/mcp/v1
-A tots dos posa-hi el mateix bloc oauth, amb aquests tres camps:
-- client_id: {file:.secrets/google-client-id.txt}
-- client_secret: {file:.secrets/google-client-secret.txt}
-- scope: https://www.googleapis.com/auth/drive.file
-Escriu les referències {file:...} tal com estan: no obris els fitxers de .secrets ni en copiïs el contingut.
-Afegeix a permissions, després de les regles que ja hi hagi i en aquest ordre, aquestes dues:
-- { "action": "google-drive_*", "resource": "*", "effect": "deny" }
-- { "action": "google-drive_create_file", "resource": "*", "effect": "allow" }
-Conserva la resta de configuració d'opencode.json.
-Afegeix a AGENTS.md (crea'l si no existeix) la secció # MCPs, si encara no hi és, i dins seu aquesta línia, exactament en anglès:
-- Google Drive and Google Sheets MCPs: act on my Google account with OAuth (drive.file scope). The Drive MCP can only create files; its other tools are denied in opencode.json.
+Per a cada valor: enganxa l'ordre al terminal **sense prémer Intro**, copia el valor al diàleg de Google amb el seu botó i torna al terminal a prémer Intro. Primer l'identificador del client, després el secret.
+
+macOS:
+
+```bash
+pbpaste > ~/.secrets/google-client-id.txt
 ```
 
-Escriu `/reload` a OpenCode. Les dues regles de `permissions` deixen que l'MCP de Drive només creï fitxers (veure [On es defineixen els permisos](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#on-es-defineixen-els-permisos)).
+```bash
+pbpaste > ~/.secrets/google-client-secret.txt
+```
+
+Windows (PowerShell):
+
+```powershell
+[IO.File]::WriteAllText("$HOME\.secrets\google-client-id.txt", (Get-Clipboard).Trim())
+```
+
+```powershell
+[IO.File]::WriteAllText("$HOME\.secrets\google-client-secret.txt", (Get-Clipboard).Trim())
+```
+
+Linux (amb X11, canvia `wl-paste -n` per `xclip -selection clipboard -o`):
+
+```bash
+wl-paste -n > ~/.secrets/google-client-id.txt
+```
+
+```bash
+wl-paste -n > ~/.secrets/google-client-secret.txt
+```
+
+**Comprova-ho:** `cat ~/.secrets/google-client-id.txt` mostra un sol valor que acaba en `.apps.googleusercontent.com`.
+
+### Pas 3 · Configura els MCP de Google (global)
+
+```text
+Configura de manera global els tres MCP oficials de Google. Afegeix-los a la configuració global d'OpenCode (~/.config/opencode/opencode.json, o opencode.jsonc si és el fitxer que hi ha), dins de "mcp" > "servers", i conserva'n la resta de configuració i els comentaris:
+- google-drive: "type": "remote", "url": "https://drivemcp.googleapis.com/mcp/v1", amb l'abast https://www.googleapis.com/auth/drive.file
+- google-sheets: "type": "remote", "url": "https://sheetsmcp.googleapis.com/mcp/v1", amb l'abast https://www.googleapis.com/auth/drive.file
+- gmail: "type": "remote", "url": "https://gmailmcp.googleapis.com/mcp/v1", amb l'abast https://www.googleapis.com/auth/gmail.readonly
+A tots tres posa-hi un bloc "oauth" amb tres camps: "client_id": "{file:~/.secrets/google-client-id.txt}", "client_secret": "{file:~/.secrets/google-client-secret.txt}" i "scope", amb l'abast de cada un.
+Escriu les referències {file:...} tal com estan: no obris els fitxers de ~/.secrets ni en copiïs el contingut.
+Al mateix fitxer, afegeix a "permissions" (crea la llista si no existeix), després de les regles que ja hi hagi i en aquest ordre, aquestes set:
+- { "action": "google-drive_*", "resource": "*", "effect": "deny" }
+- { "action": "google-drive_create_file", "resource": "*", "effect": "allow" }
+- { "action": "gmail_*", "resource": "*", "effect": "deny" }
+- { "action": "gmail_search_threads", "resource": "*", "effect": "allow" }
+- { "action": "gmail_get_thread", "resource": "*", "effect": "allow" }
+- { "action": "gmail_get_message", "resource": "*", "effect": "allow" }
+- { "action": "gmail_list_labels", "resource": "*", "effect": "allow" }
+Mostra'm les seccions "mcp" i "permissions" del fitxer tal com han quedat.
+Després afegeix a l'AGENTS.md d'aquest projecte (crea'l si no existeix) la secció # MCPs, si encara no hi és, i dins seu aquestes dues línies, exactament en anglès:
+- Google Drive and Google Sheets MCPs: configured globally; act on my Google account with OAuth (drive.file scope). The Drive MCP can only create files.
+- Gmail MCP: configured globally; read-only access to my inbox (gmail.readonly scope). It cannot send, label or trash emails.
+```
+
+No has d'editar cap fitxer a mà. **Comprova el resultat** que et mostra l'agent: tres MCP (`google-drive`, `google-sheets` i `gmail`) amb el seu bloc `oauth`, i set regles noves a `permissions` (veure [On es defineixen els permisos](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#on-es-defineixen-els-permisos)). Si el teu fitxer global és `opencode.jsonc`, ha de ser aquest el que ha canviat. Després escriu `/reload` a OpenCode.
 
 ### Pas 4 · Autoritza l'accés (terminal)
 
-Des de `lliuraments`, una ordre cada vegada. S'obre el navegador: tria el teu compte i prem «Permet».
+Una ordre cada vegada. S'obre el navegador: tria el teu compte i prem «Permet».
 
 ```bash
 opencode mcp auth google-drive
@@ -48,7 +88,11 @@ opencode mcp auth google-drive
 opencode mcp auth google-sheets
 ```
 
-**Comprova-ho:** `opencode mcp list` mostra `google-drive` i `google-sheets` amb `connected`. Si la llista surt buida, torna a executar l'ordre.
+```bash
+opencode mcp auth gmail
+```
+
+**Comprova-ho:** `opencode mcp list` mostra `google-drive`, `google-sheets` i `gmail` amb `connected`. Si la llista surt buida, torna a executar l'ordre.
 
 ### Pas 5 · Prova'l: un full de notes
 
@@ -61,7 +105,17 @@ Quan acabis, dona'm l'enllaç del full.
 
 **Comprova-ho:** obre l'enllaç. Les notes finals són fórmules: canvia un percentatge de la fila 2 i mira com canvien totes. Demana després a l'agent que cerqui fitxers al teu Drive: ha de respondre que no té cap eina per fer-ho.
 
-### Pas 6 · El mateix full, al navegador integrat (demostració)
+### Pas 6 · Prova'l: un resum del correu
+
+Fes-ho amb un compte sense correus amb dades d'alumnes: el que l'agent llegeix s'envia al proveïdor del model.
+
+```text
+Fes servir l'MCP de Gmail per resumir els 10 correus més importants dels dos últims dies. Mostra'n l'assumpte.
+```
+
+**Comprova-ho:** demana-li que marqui un correu com a llegit. Ha de respondre que no té cap eina per fer-ho.
+
+### Pas 7 · El mateix full, al navegador integrat (demostració)
 
 Cal l'aplicació d'escriptori d'OpenCode. Obre el full «Notes» al navegador integrat, amb la sessió de Google iniciada, i demana-ho conversant. Exemples:
 
@@ -73,53 +127,11 @@ Fes-la amb dades inventades: el que l'agent llegeix s'envia al proveïdor del mo
 
 ---
 
-## Ampliació (opcional) · Gmail amb OAuth
+## Ampliació (opcional) · Comanda `/gmail-important`
 
-Els passos G1 a G4 no es fan a classe.
+No es fa a classe.
 
-### Pas G1 · Autoritzar Gmail (terminal)
-
-Des de `lliuraments`. S'obre el navegador per autoritzar l'accés, només de lectura.
-
-```bash
-export GMAIL_OAUTH_PATH="$PWD/.secrets/google-client-secret.json"
-export GMAIL_CREDENTIALS_PATH="$PWD/.secrets/gmail-credentials.json"
-npx -y @klodr/gmail-mcp auth --scopes=gmail.readonly
-```
-
-A Windows (PowerShell):
-
-```powershell
-$env:GMAIL_OAUTH_PATH = "$PWD\.secrets\google-client-secret.json"
-$env:GMAIL_CREDENTIALS_PATH = "$PWD\.secrets\gmail-credentials.json"
-npx -y @klodr/gmail-mcp auth --scopes=gmail.readonly
-```
-
-### Pas G2 · MCP de Gmail
-
-```text
-Afegeix a l'opencode.json d'aquest projecte l'MCP de Gmail @klodr/gmail-mcp (https://github.com/klodr/gmail-mcp), seguint-ne la documentació. Arrenca'l amb npx -y @klodr/gmail-mcp. Registra'l a mcp.servers amb la clau gmail.
-Posa a environment les rutes absolutes (fes servir pwd; l'MCP no accepta rutes relatives):
-- GMAIL_OAUTH_PATH: .secrets/google-client-secret.json
-- GMAIL_CREDENTIALS_PATH: .secrets/gmail-credentials.json
-No executis l'autorització: ja l'he feta al terminal. Conserva la resta de configuració d'opencode.json.
-Afegeix a la secció # MCPs d'AGENTS.md aquesta línia, exactament en anglès:
-- Gmail MCP: read-only access to my inbox (gmail.readonly scope). Never try to send, modify or delete emails.
-```
-
-Escriu `/reload` a OpenCode. **Comprova-ho:** `opencode mcp list` mostra `gmail` connectat.
-
-### Pas G3 · Resum del correu
-
-```text
-Fes servir l'MCP de Gmail per resumir els 10 correus més importants dels dos últims dies. Mostra'n l'assumpte.
-```
-
-**Comprova-ho:** demana-li que marqui un correu com a llegit. Ha de respondre que no té cap eina per fer-ho.
-
-### Pas G4 · Comanda `/gmail-important`
-
-Crea `.agents/commands/gmail-important.md` amb el contingut de la lliçó (veure [Una comanda per a Gmail](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#5-una-comanda-per-a-gmail)), o demana-ho a l'agent:
+Crea `.agents/commands/gmail-important.md` amb el contingut de la lliçó (veure [Una comanda per a Gmail](../06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-una-comanda-per-a-gmail)), o demana-ho a l'agent:
 
 ```text
 Crea l'arxiu .agents/commands/gmail-important.md amb exactament aquest contingut:
@@ -156,7 +168,7 @@ Quan acabis, dona'm l'enllaç del full.
 
 **Comprova-ho:** tria un alumne i compara els seus tres números amb `data/lliuraments.json`.
 
-Comparteix el full «Lliuraments» amb el professor (només lectura) i comprova amb `git status` que `.secrets/` no hi apareix. Abans de tancar la tasca, actualitza `AGENTS.md`:
+Comparteix el full «Lliuraments» amb el professor (només lectura). Abans de tancar la tasca, actualitza `AGENTS.md`:
 
 ```text
 Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.

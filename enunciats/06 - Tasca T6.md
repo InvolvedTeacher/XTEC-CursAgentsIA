@@ -4,7 +4,7 @@
 
 **Objectiu:** que l'agent publiqui el resum per alumne en un full de càlcul.
 
-**Temps:** 10 min a classe, amb els MCP de Google Drive i Google Sheets ja configurats i provats a l'activitat guiada (veure [MCP de Google Drive i Google Sheets](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#2-mcp-de-google-drive-i-google-sheets)). Si a classe no has acabat la configuració del client OAuth, la pots acabar fora de classe.
+**Temps:** 10 min a classe, amb els MCP de Google ja configurats i provats a l'activitat guiada (veure [MCP de Google: Drive, Sheets i Gmail](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#2-mcp-de-google-drive-sheets-i-gmail)). Si a classe no has acabat la configuració del client OAuth, la pots acabar fora de classe.
 
 > 📋 Els prompts de la T6 són a [`assets/prompts-06-google.md`](../teoria/assets/prompts-06-google.md), apartat T6.
 
@@ -26,13 +26,13 @@
    Revisa AGENTS.md comparant-lo amb l'estat actual del projecte (carpetes, arnès de .agents/, opencode.json i package.json, inclosos els arxius nous que encara no són a git) i actualitza'l perquè reflecteixi el que hem afegit en aquesta tasca. Canvia només el que ja no sigui cert o hi falti; no reescriguis la resta. Escriu-lo en anglès.
    ```
 
-   Comprova que hi surten els MCP de Google Drive i Google Sheets a la secció `# MCPs` i quin full fa servir el projecte. Comprova també que l'`opencode.json` conserva les dues regles de `permissions` de l'MCP de Drive (veure [On es defineixen els permisos](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#on-es-defineixen-els-permisos)).
+   Comprova que a la secció `# MCPs` hi surten els MCP de Google, que diu que estan configurats de manera global i quin full fa servir el projecte.
 
-4. Demana a l'agent el commit, l'etiqueta `t6` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Comprova abans amb `git status` que `.secrets/` no hi apareix, i amb `git check-ignore -v .secrets/google-client-secret.txt` que el `.gitignore` la ignora: el secret del client OAuth no es puja mai.
+4. Demana a l'agent el commit, l'etiqueta `t6` i el push (veure [Git sense comandes](../teoria/01%20-%20Agents%20IA%20i%20OpenCode.md#17-git-sense-comandes)). Al repositori no hi ha res de Google: els MCP són a la configuració global d'OpenCode i les credencials a `~/.secrets/`. Del pas guiat, al repositori només hi queden les línies d'`AGENTS.md`.
 
-**Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb els MCP de Google Drive i Google Sheets i les seves regles de `permissions` a `opencode.json`, la seva línia a la secció `# MCPs` d'`AGENTS.md`, i `AGENTS.md` actualitzat.
+**Lliurable:** enllaç al full i enllaç a l'etiqueta `t6` de `lliuraments`, amb `AGENTS.md` actualitzat i els MCP de Google a la secció `# MCPs`.
 
 **Ampliació (opcional):**
 
 - Posa les regles del full a `AGENTS.md`: quines columnes té, que no s'esborren files i que es pregunta abans de sobreescriure una cel·la amb dades. Serveixen igual per als MCP que per al navegador integrat.
-- Fes la part de Gmail amb OAuth (veure de [OAuth (Gmail)](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-oauth-gmail) a [Una comanda per a Gmail](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#5-una-comanda-per-a-gmail)).
+- Crea la comanda `/gmail-important`, que mostra els 10 correus més importants (veure [Una comanda per a Gmail](../teoria/06%20-%20Serveis%20de%20Google%20per%20a%20agents.md#3-una-comanda-per-a-gmail)).

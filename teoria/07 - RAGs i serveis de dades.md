@@ -6,7 +6,7 @@
 > - Fer-lo de fiar: un agent que només consulta, respostes amb la cita i l'enllaç a la pàgina, i un joc de proves.
 > - Saber quan fer servir RAG, una base de dades o simplement el context.
 >
-> Cal haver fet la [sessió 06](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md). Com els MCPs de Google, el RAG va **al projecte** (`opencode.json` del repositori), amb rutes absolutes. Requisit: Node.js 24.22 o superior (`node --version`), com a la sessió 06.
+> Cal haver fet la [sessió 06](06%20-%20Serveis%20de%20Google%20per%20a%20agents.md). A diferència dels MCP de Google, que són globals, el RAG va **al projecte** (`opencode.json` del repositori), amb rutes absolutes. Requisit: Node.js 24.22 o superior (`node --version`), com a la sessió 06.
 
 > 📋 Tots els prompts d'aquesta sessió, en ordre, són a [`assets/prompts-07-rag.md`](assets/prompts-07-rag.md).
 
