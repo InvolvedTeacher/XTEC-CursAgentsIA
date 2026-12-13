@@ -38,14 +38,17 @@ Aquest tema té una sessió sencera. El [tema 06](06%20-%20Serveis%20de%20Google
 
 ## 2. Què és un RAG
 
-**RAG** (*Retrieval Augmented Generation*) dona al model una base de coneixement privada **sense entrenar-lo**: abans de respondre, es busquen els fragments rellevants i s'afegeixen al context.
+El model sap moltes coses, però no ha llegit els documents del teu centre. Si li preguntes «a partir de quants minuts es considera un retard a classe?», o diu que no ho sap o s'inventa una resposta versemblant.
 
-![Pipeline RAG](assets/images/diagrames/pipeline-rag.svg)
+Un **RAG** (*Retrieval Augmented Generation*) ho resol en tres passos:
 
-Té dues fases:
+1. **Buscar** (*retrieval*): es troben els fragments dels documents que parlen del que es pregunta.
+2. **Afegir** (*augmented*): aquests fragments es posen al context, amb la pregunta.
+3. **Respondre** (*generation*): el model respon amb els fragments al davant.
 
-1. **Indexar** (un cop): els documents es divideixen en fragments, es converteixen en vectors i es guarden en una base de dades vectorial.
-2. **Consultar** (a cada pregunta): la pregunta també es converteix en vector, es busquen els fragments més propers i s'envien al model juntament amb la pregunta.
+És com un examen amb el llibre obert: el model no s'ha après els documents, els consulta. Per això un RAG dona al model una base de coneixement privada **sense entrenar-lo**.
+
+Els dos apartats següents expliquen com es troba el fragment que toca: els documents es tallen en [fragments](#3-fragments-chunks) i es busquen amb [embeddings](#4-embeddings-i-dimensions).
 
 ## 3. Fragments (*chunks*)
 
@@ -60,25 +63,24 @@ Quan un fragment no és suficient, es poden demanar els fragments veïns (a `mcp
 
 ## 4. Embeddings i dimensions
 
-Un **embedding** és una representació numèrica d'un text en forma de vector. Textos amb significat semblant tenen vectors propers.
+Un **embedding** és un vector: una llista de números que representa el significat d'un text. Es pot pensar com un punt en un mapa de significats, on els textos que volen dir coses semblants queden a prop.
 
-- Les **dimensions** són el nombre de valors de cada vector (habitualment 384, 768, 1024, 1536…).
-- Cada dimensió capta un aspecte abstracte del significat; no són conceptes llegibles un per un.
-- Es calculen amb un **model d'embeddings**, diferent del model de xat i molt més petit. Pot funcionar en local.
+![Mapa de significats](assets/images/diagrames/mapa-embeddings.svg)
 
-```mermaid
-flowchart LR
-  T1["«falta greu»"] --> E[Model d'embeddings]
-  T2["«infracció important»"] --> E
-  T4["«horari del menjador»"] --> E
-  E --> V1["[0.12, -0.40, 0.88, …]"]
-  E --> V2["[0.10, -0.37, 0.85, …]"]
-  E --> V3["[-0.71, 0.22, 0.05, …]"]
-```
+«Falta greu» i «infracció important» no comparteixen cap paraula, però queden junts. «Horari del menjador» queda lluny. La pregunta també es converteix en un punt, i **buscar és mirar quins fragments té més a prop**.
 
-V1 i V2 són propers; V3 queda lluny.
+- Els embeddings es calculen amb un **model d'embeddings**, diferent del model de xat i molt més petit. Pot funcionar en local.
+- El mapa és una simplificació. El real no té dues dimensions sinó centenars: les **dimensions** són el nombre de valors de cada vector (habitualment 384, 768, 1024, 1536…), i no són conceptes llegibles un per un.
+- Per decidir què és «a prop» es fa servir una funció de **distància**. La més habitual és la similitud del cosinus; algunes bases de dades vectorials permeten escollir-ne d'altres (euclidiana, producte escalar).
 
-**Distància**: es fa servir una funció matemàtica per decidir si dos vectors són prou propers. La més habitual és la **similitud del cosinus**; algunes bases de dades vectorials permeten escollir-ne d'altres (euclidiana, producte escalar).
+### Tot junt: indexar i consultar
+
+![Pipeline RAG](assets/images/diagrames/pipeline-rag.svg)
+
+Un RAG té dues fases:
+
+1. **Indexar** (un cop, i cada vegada que canvien els documents): els documents es tallen en fragments, cada fragment es converteix en un vector i es guarda en una base de dades vectorial, l'índex.
+2. **Consultar** (a cada pregunta): la pregunta també es converteix en vector, es busquen a l'índex els fragments més propers i s'envien al model juntament amb la pregunta.
 
 > Important: els documents i les preguntes s'han de vectoritzar **amb el mateix model**. Vectors de models diferents no es poden comparar, encara que tinguin les mateixes dimensions. Si canvies de model d'embeddings, cal un índex nou.
 
